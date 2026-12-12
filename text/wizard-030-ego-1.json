@@ -1,214 +1,210 @@
 {
-  "source": "out/wizard-030-ego-1.png",
+  "source": "images/wizard-030-ego-1.png",
   "title": "",
   "paragraphs": [
-    "LEGION OF SUPE Sochs ond Vaclees fooks ot 168 $ 233 19S QUASAR #53 169’ 170 19.4 DEATHS HEAD Il #13 170. 122 194 DRACULA VS. ZORRO #1 171? 193 187 LEGHON 93 #61 172: 187 18.7 BLOODRUSH #1 173. 130 18.7 TEENAGE MUTANT NINJA",
-    "174 53 194 156 OUTSIDERS #2",
-    "127 182 LAW: LA",
-    "3 149 180 CLASSIC STAR WABS #14",
-    "STAR CORPS #2 PSs To afl the retorers that I offended 1 Wizard #27’s EGO column, I went back ond remad ok thea f they’ve got ony Jock Kirby comics they soy, “Who? then they are pigs The equo: Kon ws simple: Todd’s “pigs” =“Jock whoF” £60, 7.0 Bex 5001, Marsey, HY 10752-9001"
+    "by Tadd McFarlane In response to Peter Dovid and George Perez’ Above Feter David’s column “But! Digress “ shows a.",
+    "Hutk punching Spawn through a 7 George Pérez drawing of the cement wall as Lf Sachs from. Perera Sachs ond Violens fooks on oe aEAD 11 #13",
+    "Now we’re even!",
+    "PS Taal the retatlers that I affended »n Wizord #27’s EG O column, I went back and reread",
+    "it, and found 1 did not make my point clear as ta what retarlers I was colling “pigs * Use tis as",
+    "yaur barometer of what a “pig” 1s to Todd McFarlane Go up to yaur focal dealer of comics, and",
+    "ask them if they’ve gat any Jack Kirby comics. If they soy, *Who” then they are pigs The equo-",
+    "tian is simple: Todd’s “pigs” =”Jack who8”",
+    "Any industry professionel who wishes to respond to the oplmens stoled here, should wate to",
+    "£GO,?9 Box 5001, Monsey, NY 10957-8001 z’s comments in Comics Buyer’s Guide #1042, my response is such DRACULA VS ZORRO #1 LEGHEO.N 93 #61 BLOODRUSH #1 TEENAGE MUTANT NINJA TU OUTSIDERS #2 PINHEAD-MARSHAL CLASSIC STAR WARS #14 ST AR CORPS #2 SACHS & VIOLENS #2",
+    "FEOAUARY 1994 209"
   ],
-  "text": "LEGION OF SUPE Sochs ond Vaclees fooks ot 168 $ 233 19S QUASAR #53 169’ 170 19.4 DEATHS HEAD Il #13 170. 122 194 DRACULA VS. ZORRO #1 171? 193 187 LEGHON 93 #61 172: 187 18.7 BLOODRUSH #1 173. 130 18.7 TEENAGE MUTANT NINJA\n\n174 53 194 156 OUTSIDERS #2\n\n127 182 LAW: LA\n\n3 149 180 CLASSIC STAR WABS #14\n\nSTAR CORPS #2 PSs To afl the retorers that I offended 1 Wizard #27’s EGO column, I went back ond remad ok thea f they’ve got ony Jock Kirby comics they soy, “Who? then they are pigs The equo: Kon ws simple: Todd’s “pigs” =“Jock whoF” £60, 7.0 Bex 5001, Marsey, HY 10752-9001",
-  "drop_cap": null,
-  "mean_confidence": 73.8,
-  "words": 120,
-  "low_confidence_words": 31,
+  "text": "by Tadd McFarlane In response to Peter Dovid and George Perez’ Above Feter David’s column “But! Digress “ shows a.\n\nHutk punching Spawn through a 7 George Pérez drawing of the cement wall as Lf Sachs from. Perera Sachs ond Violens fooks on oe aEAD 11 #13\n\nNow we’re even!\n\nPS Taal the retatlers that I affended »n Wizord #27’s EG O column, I went back and reread\n\nit, and found 1 did not make my point clear as ta what retarlers I was colling “pigs * Use tis as\n\nyaur barometer of what a “pig” 1s to Todd McFarlane Go up to yaur focal dealer of comics, and\n\nask them if they’ve gat any Jack Kirby comics. If they soy, *Who” then they are pigs The equo-\n\ntian is simple: Todd’s “pigs” =”Jack who8”\n\nAny industry professionel who wishes to respond to the oplmens stoled here, should wate to\n\n£GO,?9 Box 5001, Monsey, NY 10957-8001 z’s comments in Comics Buyer’s Guide #1042, my response is such DRACULA VS ZORRO #1 LEGHEO.N 93 #61 BLOODRUSH #1 TEENAGE MUTANT NINJA TU OUTSIDERS #2 PINHEAD-MARSHAL CLASSIC STAR WARS #14 ST AR CORPS #2 SACHS & VIOLENS #2\n\nFEOAUARY 1994 209",
+  "drop_cap": "Q",
+  "mean_confidence": 80.1,
+  "words": 200,
+  "low_confidence_words": 32,
   "low_confidence": [
     {
-      "word": "Vaclees",
-      "confidence": 0,
-      "line": "Sochs ond Vaclees fooks ot 168 $ 233 19S QUASAR #53"
+      "word": "response",
+      "confidence": 41,
+      "line": "z's comments in Comics Buyer's Guide #1042, my response is such"
     },
     {
-      "word": "19S",
-      "confidence": 56,
-      "line": "Sochs ond Vaclees fooks ot 168 $ 233 19S QUASAR #53"
-    },
-    {
-      "word": "’",
-      "confidence": 0,
-      "line": "169 ’ 170 19.4 DEATHS HEAD Il #13"
-    },
-    {
-      "word": "Il",
-      "confidence": 52,
-      "line": "169 ’ 170 19.4 DEATHS HEAD Il #13"
-    },
-    {
-      "word": ".",
-      "confidence": 0,
-      "line": "170 . 122 194 DRACULA VS. ZORRO #1"
-    },
-    {
-      "word": "?",
-      "confidence": 13,
-      "line": "171 ? 193 187 LEGHON 93 #61"
-    },
-    {
-      "word": ":",
-      "confidence": 1,
-      "line": "172 : 187 18.7 BLOODRUSH #1"
-    },
-    {
-      "word": ".",
-      "confidence": 52,
-      "line": "173 . 130 18.7 TEENAGE MUTANT NINJA"
-    },
-    {
-      "word": "TEENAGE",
-      "confidence": 55,
-      "line": "173 . 130 18.7 TEENAGE MUTANT NINJA"
-    },
-    {
-      "word": "53",
+      "word": "David's",
       "confidence": 58,
-      "line": "174 53 194 156 OUTSIDERS #2"
+      "line": "Above Feter David's column"
     },
     {
-      "word": "WABS",
-      "confidence": 57,
-      "line": "3 149 180 CLASSIC STAR WABS #14"
+      "word": "Digress",
+      "confidence": 36,
+      "line": "“But! Digress “ shows a ."
     },
     {
-      "word": "retorers",
-      "confidence": 5,
-      "line": "PSs To afl the retorers that | offended 1 Wizard #27’s EGO column, | went back ond remad"
+      "word": "“",
+      "confidence": 36,
+      "line": "“But! Digress “ shows a ."
     },
     {
-      "word": "1",
-      "confidence": 18,
-      "line": "PSs To afl the retorers that | offended 1 Wizard #27’s EGO column, | went back ond remad"
-    },
-    {
-      "word": "Wizard",
+      "word": "Spawn",
       "confidence": 40,
-      "line": "PSs To afl the retorers that | offended 1 Wizard #27’s EGO column, | went back ond remad"
+      "line": "Hutk punching Spawn through a 7"
     },
     {
-      "word": "#27’s",
-      "confidence": 27,
-      "line": "PSs To afl the retorers that | offended 1 Wizard #27’s EGO column, | went back ond remad"
+      "word": "7",
+      "confidence": 20,
+      "line": "Hutk punching Spawn through a 7"
     },
     {
-      "word": "column,",
+      "word": "Lf",
+      "confidence": 38,
+      "line": "cement wall as Lf Sachs from . Perera"
+    },
+    {
+      "word": ".",
+      "confidence": 19,
+      "line": "cement wall as Lf Sachs from . Perera"
+    },
+    {
+      "word": "Perera",
       "confidence": 0,
-      "line": "PSs To afl the retorers that | offended 1 Wizard #27’s EGO column, | went back ond remad"
+      "line": "cement wall as Lf Sachs from . Perera"
     },
     {
-      "word": "|",
-      "confidence": 60,
-      "line": "PSs To afl the retorers that | offended 1 Wizard #27’s EGO column, | went back ond remad"
+      "word": "oe",
+      "confidence": 26,
+      "line": "Sachs ond Violens fooks on oe aEAD 11 #13"
     },
     {
-      "word": "ok",
-      "confidence": 21,
-      "line": "ok thea f they've got ony Jock Kirby comics they soy, “Who? then they are pigs The equo:"
+      "word": "aEAD",
+      "confidence": 0,
+      "line": "Sachs ond Violens fooks on oe aEAD 11 #13"
     },
     {
-      "word": "thea",
-      "confidence": 45,
-      "line": "ok thea f they've got ony Jock Kirby comics they soy, “Who? then they are pigs The equo:"
+      "word": "11",
+      "confidence": 48,
+      "line": "Sachs ond Violens fooks on oe aEAD 11 #13"
+    },
+    {
+      "word": "LEGHEO.N",
+      "confidence": 39,
+      "line": "LEGHEO.N 93 #61"
+    },
+    {
+      "word": "Taal",
+      "confidence": 28,
+      "line": "PS Taal the retatlers that | affended »n Wizord #27’s EG O column, | went back and reread"
+    },
+    {
+      "word": "reread",
+      "confidence": 54,
+      "line": "PS Taal the retatlers that | affended »n Wizord #27’s EG O column, | went back and reread"
+    },
+    {
+      "word": "what",
+      "confidence": 53,
+      "line": "it, and found 1 did not make my point clear as ta what retarlers | was colling “pigs * Use tis as"
+    },
+    {
+      "word": "*",
+      "confidence": 33,
+      "line": "it, and found 1 did not make my point clear as ta what retarlers | was colling “pigs * Use tis as"
+    },
+    {
+      "word": "tis",
+      "confidence": 12,
+      "line": "it, and found 1 did not make my point clear as ta what retarlers | was colling “pigs * Use tis as"
+    },
+    {
+      "word": "focal",
+      "confidence": 38,
+      "line": "yaur barometer of what a “pig” 1s to Todd McFarlane Go up to yaur focal dealer of comics, and"
     },
     {
       "word": "they've",
-      "confidence": 59,
-      "line": "ok thea f they've got ony Jock Kirby comics they soy, “Who? then they are pigs The equo:"
+      "confidence": 24,
+      "line": "ask them if they've gat any Jack Kirby comics. If they soy, *Who” then they are pigs The equo-"
     },
     {
-      "word": "they",
-      "confidence": 18,
-      "line": "ok thea f they've got ony Jock Kirby comics they soy, “Who? then they are pigs The equo:"
-    },
-    {
-      "word": "“Who?",
-      "confidence": 50,
-      "line": "ok thea f they've got ony Jock Kirby comics they soy, “Who? then they are pigs The equo:"
-    },
-    {
-      "word": "ws",
-      "confidence": 34,
-      "line": "Kon ws simple: Todd's “pigs” =“Jock whoF”"
+      "word": "*Who”",
+      "confidence": 29,
+      "line": "ask them if they've gat any Jack Kirby comics. If they soy, *Who” then they are pigs The equo-"
     },
     {
       "word": "simple:",
-      "confidence": 59,
-      "line": "Kon ws simple: Todd's “pigs” =“Jock whoF”"
+      "confidence": 40,
+      "line": "tian is simple: Todd’s “pigs” =\"Jack who8”"
     },
     {
       "word": "“pigs”",
+      "confidence": 32,
+      "line": "tian is simple: Todd’s “pigs” =\"Jack who8”"
+    },
+    {
+      "word": "=\"Jack",
+      "confidence": 32,
+      "line": "tian is simple: Todd’s “pigs” =\"Jack who8”"
+    },
+    {
+      "word": "who8”",
+      "confidence": 18,
+      "line": "tian is simple: Todd’s “pigs” =\"Jack who8”"
+    },
+    {
+      "word": "professionel",
+      "confidence": 48,
+      "line": "Any industry professionel who wishes to respond to the oplmens stoled here, should wate to"
+    },
+    {
+      "word": "oplmens",
       "confidence": 38,
-      "line": "Kon ws simple: Todd's “pigs” =“Jock whoF”"
+      "line": "Any industry professionel who wishes to respond to the oplmens stoled here, should wate to"
     },
     {
-      "word": "=“Jock",
-      "confidence": 38,
-      "line": "Kon ws simple: Todd's “pigs” =“Jock whoF”"
+      "word": "stoled",
+      "confidence": 40,
+      "line": "Any industry professionel who wishes to respond to the oplmens stoled here, should wate to"
     },
     {
-      "word": "whoF”",
-      "confidence": 8,
-      "line": "Kon ws simple: Todd's “pigs” =“Jock whoF”"
+      "word": "wate",
+      "confidence": 45,
+      "line": "Any industry professionel who wishes to respond to the oplmens stoled here, should wate to"
     },
     {
-      "word": "£60,",
-      "confidence": 38,
-      "line": "£60, 7.0 Bex 5001, Marsey, HY 10752-9001"
+      "word": "£GO,?9",
+      "confidence": 39,
+      "line": "£GO,?9 Box 5001, Monsey, NY 10957-8001"
     },
     {
-      "word": "7.0",
-      "confidence": 38,
-      "line": "£60, 7.0 Bex 5001, Marsey, HY 10752-9001"
+      "word": "Monsey,",
+      "confidence": 5,
+      "line": "£GO,?9 Box 5001, Monsey, NY 10957-8001"
     },
     {
-      "word": "Marsey,",
-      "confidence": 24,
-      "line": "£60, 7.0 Bex 5001, Marsey, HY 10752-9001"
-    },
-    {
-      "word": "10752-9001",
-      "confidence": 49,
-      "line": "£60, 7.0 Bex 5001, Marsey, HY 10752-9001"
+      "word": "FEOAUARY",
+      "confidence": 21,
+      "line": "FEOAUARY 1994 209"
     }
   ],
   "left_out": [
     {
       "reason": "different type size (caption, ad or art)",
-      "text": "ee BSE BOE t—™S dd"
+      "text": "y"
     },
     {
       "reason": "different type size (caption, ad or art)",
-      "text": "———————"
-    },
-    {
-      "reason": "very low confidence (22), probably artwork",
-      "text": "Auk psscheig Spoun Araxi 0"
-    },
-    {
-      "reason": "above the column text (masthead or byline art)",
-      "text": "cement wad as) Socks fm 167 199 METAL MEN 8&3"
+      "text": "®"
     },
     {
       "reason": "different type size (caption, ad or art)",
-      "text": "Sno aia erer make my point ler oo what rtaders {wos cola \"Pay Ems"
+      "text": "COMNC BOOK RANWINZS REPAINTE® HIRD Diao OALcOLie Cc omen 10a"
     },
     {
       "reason": "different type size (caption, ad or art)",
-      "text": "barometer of whet o “1g” $ to Tadd MeForione Go up to yaur local dealer of cones, ond"
+      "text": "Sache 6 eC ee eee JJ"
     },
     {
-      "reason": "different type size (caption, ad or art)",
-      "text": "dey arcbessnel vo wets io oped to the eps std Nase, Sol ws TP"
-    },
-    {
-      "reason": "different type size (caption, ad or art)",
-      "text": "The oprcns expressed thes clea arene hese of ized The Gude to Conates, Ws edddorcl sie, ar nage Camécs"
-    },
-    {
-      "reason": "very low confidence (25), probably artwork",
-      "text": "FLERUARY 1924 ZOD"
+      "reason": "disclaimer",
+      "text": "The opinions expressed in thys column ore nal Those of Wizord The Guide to Comics, tis editonal stoff, or tmoge Corics"
     }
   ],
   "needs_attention": [
+    "Drop cap read as 'Q' but no line was found beside it: add it by hand.",
     "Title not detected: type it in by hand."
   ]
 }
