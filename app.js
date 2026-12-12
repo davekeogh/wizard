@@ -462,6 +462,9 @@ function proseHTML(sections) {
 // Letters and editor's notes about Todd in Wizard's "Magic Words" after the column ended,
 // typed from the scans. page: the scan in img/. Each item: from (writer, as printed),
 // text (paragraphs), reply (Wizard's answer). An item with no from is an editor's note.
+// Introduction at the top of the "Todd in the letters" page: a list of paragraphs (HTML,
+// like the profiles). Until it has one, the page shows "Not written yet".
+const TODD_LETTERS_INTRO = [];
 const TODD_LETTERS = [
   { no: 61, date: "September 1996", page: "wizard-061-p013", items: [
     { text: ["So there you have it. The real story. I’d like to hear what Mr. McFarlane thinks now that I’ve uncovered the secret of his best-selling comic book!"],
@@ -524,7 +527,10 @@ function renderToddLetters() {
         <h2>Todd in the letters</h2>
         <div class="sub"><span>Wizard #${TODD_LETTERS[0].no}–#${TODD_LETTERS.at(-1).no}</span><span>${TODD_LETTERS[0].date} – ${TODD_LETTERS.at(-1).date}</span></div>
       </header>
-      <div class="text"><div class="letters later tl">${toddLettersHTML()}</div></div>
+      <div class="text">
+        ${TODD_LETTERS_INTRO.length ? `<div class="column tl-intro">${TODD_LETTERS_INTRO.map(t => `<p>${t}</p>`).join("")}</div>` : `<p class="pending tl-intro">Not written yet.</p>`}
+        <div class="letters later tl">${toddLettersHTML()}</div>
+      </div>
     </article>`;
   $("#back").onclick = () => { location.hash = ""; };
   window.scrollTo(0, 0);
