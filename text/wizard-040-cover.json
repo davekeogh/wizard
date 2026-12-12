@@ -1,0 +1,113 @@
+{
+  "source": "out/wizard-040-cover.png",
+  "title": "",
+  "paragraphs": [
+    "DC’S ANIMATED DARK KNIGHT -- ON SANDMAN, ANGELA, AND HIS NEW HERO “1 tae 8 FANON."
+  ],
+  "text": "DC’S ANIMATED DARK KNIGHT -- ON SANDMAN, ANGELA, AND HIS NEW HERO “1 tae 8 FANON.",
+  "drop_cap": "L",
+  "mean_confidence": 74.4,
+  "words": 16,
+  "low_confidence_words": 5,
+  "low_confidence": [
+    {
+      "word": "--",
+      "confidence": 34,
+      "line": "DC’S ANIMATED DARK KNIGHT -- ON SANDMAN, ANGELA, AND HIS NEW HERO “1 tae 8"
+    },
+    {
+      "word": "“1",
+      "confidence": 4,
+      "line": "DC’S ANIMATED DARK KNIGHT -- ON SANDMAN, ANGELA, AND HIS NEW HERO “1 tae 8"
+    },
+    {
+      "word": "tae",
+      "confidence": 34,
+      "line": "DC’S ANIMATED DARK KNIGHT -- ON SANDMAN, ANGELA, AND HIS NEW HERO “1 tae 8"
+    },
+    {
+      "word": "8",
+      "confidence": 29,
+      "line": "DC’S ANIMATED DARK KNIGHT -- ON SANDMAN, ANGELA, AND HIS NEW HERO “1 tae 8"
+    },
+    {
+      "word": "FANON.",
+      "confidence": 45,
+      "line": "FANON."
+    }
+  ],
+  "left_out": [
+    {
+      "reason": "letter-spaced banner or byline",
+      "text": "aS en ke ee"
+    },
+    {
+      "reason": "letter-spaced banner or byline",
+      "text": "te 4 F"
+    },
+    {
+      "reason": "letter-spaced banner or byline",
+      "text": ". - e “"
+    },
+    {
+      "reason": "letter-spaced banner or byline",
+      "text": "ce. ee se rr ee ee | 7 | .:"
+    },
+    {
+      "reason": "letter-spaced banner or byline",
+      "text": "i Wi ("
+    },
+    {
+      "reason": "letter-spaced banner or byline",
+      "text": "ay em NN"
+    },
+    {
+      "reason": "letter-spaced banner or byline",
+      "text": "‘ a . 2 ae L,"
+    },
+    {
+      "reason": "letter-spaced banner or byline",
+      "text": "a Me - 8 Be et bt twee Oe eee Mes ."
+    },
+    {
+      "reason": "different type size (caption, ad or art)",
+      "text": "4p BE BATMAN & NEIL GAIMAN"
+    },
+    {
+      "reason": "letter-spaced banner or byline",
+      "text": "Pl ( Ne"
+    },
+    {
+      "reason": "stray marks",
+      "text": "\\"
+    },
+    {
+      "reason": "letter-spaced banner or byline",
+      "text": "a , Nui pS eS,"
+    },
+    {
+      "reason": "letter-spaced banner or byline",
+      "text": "iz is 4"
+    },
+    {
+      "reason": "letter-spaced banner or byline",
+      "text": "= wt - - ¥ : = a yet X \" a ee"
+    },
+    {
+      "reason": "different type size (caption, ad or art)",
+      "text": "TOHBED"
+    },
+    {
+      "reason": "different type size (caption, ad or art)",
+      "text": "( Wy"
+    },
+    {
+      "reason": "different type size (caption, ad or art)",
+      "text": "NY"
+    }
+  ],
+  "needs_attention": [
+    "Drop cap read as 'L' but no line was found beside it: add it by hand.",
+    "Title not detected: type it in by hand."
+  ]
+}

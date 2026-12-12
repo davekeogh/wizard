@@ -1,0 +1,214 @@
+{
+  "source": "out/wizard-030-ego-1.png",
+  "title": "",
+  "paragraphs": [
+    "LEGION OF SUPE Sochs ond Vaclees fooks ot 168 $ 233 19S QUASAR #53 169’ 170 19.4 DEATHS HEAD Il #13 170. 122 194 DRACULA VS. ZORRO #1 171? 193 187 LEGHON 93 #61 172: 187 18.7 BLOODRUSH #1 173. 130 18.7 TEENAGE MUTANT NINJA",
+    "174 53 194 156 OUTSIDERS #2",
+    "127 182 LAW: LA",
+    "3 149 180 CLASSIC STAR WABS #14",
+    "STAR CORPS #2 PSs To afl the retorers that I offended 1 Wizard #27’s EGO column, I went back ond remad ok thea f they’ve got ony Jock Kirby comics they soy, “Who? then they are pigs The equo: Kon ws simple: Todd’s “pigs” =“Jock whoF” £60, 7.0 Bex 5001, Marsey, HY 10752-9001"
+  ],
+  "text": "LEGION OF SUPE Sochs ond Vaclees fooks ot 168 $ 233 19S QUASAR #53 169’ 170 19.4 DEATHS HEAD Il #13 170. 122 194 DRACULA VS. ZORRO #1 171? 193 187 LEGHON 93 #61 172: 187 18.7 BLOODRUSH #1 173. 130 18.7 TEENAGE MUTANT NINJA\n\n174 53 194 156 OUTSIDERS #2\n\n127 182 LAW: LA\n\n3 149 180 CLASSIC STAR WABS #14\n\nSTAR CORPS #2 PSs To afl the retorers that I offended 1 Wizard #27’s EGO column, I went back ond remad ok thea f they’ve got ony Jock Kirby comics they soy, “Who? then they are pigs The equo: Kon ws simple: Todd’s “pigs” =“Jock whoF” £60, 7.0 Bex 5001, Marsey, HY 10752-9001",
+  "drop_cap": null,
+  "mean_confidence": 73.8,
+  "words": 120,
+  "low_confidence_words": 31,
+  "low_confidence": [
+    {
+      "word": "Vaclees",
+      "confidence": 0,
+      "line": "Sochs ond Vaclees fooks ot 168 $ 233 19S QUASAR #53"
+    },
+    {
+      "word": "19S",
+      "confidence": 56,
+      "line": "Sochs ond Vaclees fooks ot 168 $ 233 19S QUASAR #53"
+    },
+    {
+      "word": "’",
+      "confidence": 0,
+      "line": "169 ’ 170 19.4 DEATHS HEAD Il #13"
+    },
+    {
+      "word": "Il",
+      "confidence": 52,
+      "line": "169 ’ 170 19.4 DEATHS HEAD Il #13"
+    },
+    {
+      "word": ".",
+      "confidence": 0,
+      "line": "170 . 122 194 DRACULA VS. ZORRO #1"
+    },
+    {
+      "word": "?",
+      "confidence": 13,
+      "line": "171 ? 193 187 LEGHON 93 #61"
+    },
+    {
+      "word": ":",
+      "confidence": 1,
+      "line": "172 : 187 18.7 BLOODRUSH #1"
+    },
+    {
+      "word": ".",
+      "confidence": 52,
+      "line": "173 . 130 18.7 TEENAGE MUTANT NINJA"
+    },
+    {
+      "word": "TEENAGE",
+      "confidence": 55,
+      "line": "173 . 130 18.7 TEENAGE MUTANT NINJA"
+    },
+    {
+      "word": "53",
+      "confidence": 58,
+      "line": "174 53 194 156 OUTSIDERS #2"
+    },
+    {
+      "word": "WABS",
+      "confidence": 57,
+      "line": "3 149 180 CLASSIC STAR WABS #14"
+    },
+    {
+      "word": "retorers",
+      "confidence": 5,
+      "line": "PSs To afl the retorers that | offended 1 Wizard #27’s EGO column, | went back ond remad"
+    },
+    {
+      "word": "1",
+      "confidence": 18,
+      "line": "PSs To afl the retorers that | offended 1 Wizard #27’s EGO column, | went back ond remad"
+    },
+    {
+      "word": "Wizard",
+      "confidence": 40,
+      "line": "PSs To afl the retorers that | offended 1 Wizard #27’s EGO column, | went back ond remad"
+    },
+    {
+      "word": "#27’s",
+      "confidence": 27,
+      "line": "PSs To afl the retorers that | offended 1 Wizard #27’s EGO column, | went back ond remad"
+    },
+    {
+      "word": "column,",
+      "confidence": 0,
+      "line": "PSs To afl the retorers that | offended 1 Wizard #27’s EGO column, | went back ond remad"
+    },
+    {
+      "word": "|",
+      "confidence": 60,
+      "line": "PSs To afl the retorers that | offended 1 Wizard #27’s EGO column, | went back ond remad"
+    },
+    {
+      "word": "ok",
+      "confidence": 21,
+      "line": "ok thea f they've got ony Jock Kirby comics they soy, “Who? then they are pigs The equo:"
+    },
+    {
+      "word": "thea",
+      "confidence": 45,
+      "line": "ok thea f they've got ony Jock Kirby comics they soy, “Who? then they are pigs The equo:"
+    },
+    {
+      "word": "they've",
+      "confidence": 59,
+      "line": "ok thea f they've got ony Jock Kirby comics they soy, “Who? then they are pigs The equo:"
+    },
+    {
+      "word": "they",
+      "confidence": 18,
+      "line": "ok thea f they've got ony Jock Kirby comics they soy, “Who? then they are pigs The equo:"
+    },
+    {
+      "word": "“Who?",
+      "confidence": 50,
+      "line": "ok thea f they've got ony Jock Kirby comics they soy, “Who? then they are pigs The equo:"
+    },
+    {
+      "word": "ws",
+      "confidence": 34,
+      "line": "Kon ws simple: Todd's “pigs” =“Jock whoF”"
+    },
+    {
+      "word": "simple:",
+      "confidence": 59,
+      "line": "Kon ws simple: Todd's “pigs” =“Jock whoF”"
+    },
+    {
+      "word": "“pigs”",
+      "confidence": 38,
+      "line": "Kon ws simple: Todd's “pigs” =“Jock whoF”"
+    },
+    {
+      "word": "=“Jock",
+      "confidence": 38,
+      "line": "Kon ws simple: Todd's “pigs” =“Jock whoF”"
+    },
+    {
+      "word": "whoF”",
+      "confidence": 8,
+      "line": "Kon ws simple: Todd's “pigs” =“Jock whoF”"
+    },
+    {
+      "word": "£60,",
+      "confidence": 38,
+      "line": "£60, 7.0 Bex 5001, Marsey, HY 10752-9001"
+    },
+    {
+      "word": "7.0",
+      "confidence": 38,
+      "line": "£60, 7.0 Bex 5001, Marsey, HY 10752-9001"
+    },
+    {
+      "word": "Marsey,",
+      "confidence": 24,
+      "line": "£60, 7.0 Bex 5001, Marsey, HY 10752-9001"
+    },
+    {
+      "word": "10752-9001",
+      "confidence": 49,
+      "line": "£60, 7.0 Bex 5001, Marsey, HY 10752-9001"
+    }
+  ],
+  "left_out": [
+    {
+      "reason": "different type size (caption, ad or art)",
+      "text": "ee BSE BOE t—™S dd"
+    },
+    {
+      "reason": "different type size (caption, ad or art)",
+      "text": "———————"
+    },
+    {
+      "reason": "very low confidence (22), probably artwork",
+      "text": "Auk psscheig Spoun Araxi 0"
+    },
+    {
+      "reason": "above the column text (masthead or byline art)",
+      "text": "cement wad as) Socks fm 167 199 METAL MEN 8&3"
+    },
+    {
+      "reason": "different type size (caption, ad or art)",
+      "text": "Sno aia erer make my point ler oo what rtaders {wos cola \"Pay Ems"
+    },
+    {
+      "reason": "different type size (caption, ad or art)",
+      "text": "barometer of whet o “1g” $ to Tadd MeForione Go up to yaur local dealer of cones, ond"
+    },
+    {
+      "reason": "different type size (caption, ad or art)",
+      "text": "dey arcbessnel vo wets io oped to the eps std Nase, Sol ws TP"
+    },
+    {
+      "reason": "different type size (caption, ad or art)",
+      "text": "The oprcns expressed thes clea arene hese of ized The Gude to Conates, Ws edddorcl sie, ar nage Camécs"
+    },
+    {
+      "reason": "very low confidence (25), probably artwork",
+      "text": "FLERUARY 1924 ZOD"
+    }
+  ],
+  "needs_attention": [
+    "Title not detected: type it in by hand."
+  ]
+}

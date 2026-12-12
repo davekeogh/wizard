@@ -1,0 +1,76 @@
+{
+  "source": "out/wizard-029-ego-2.png",
+  "title": "Ackiinto",
+  "paragraphs": [
+    "Nie Bows, Co aye OF ny = c Wiffle.",
+    "COLLECTOR’S SPORTSLOOKTAKE YOU BACK"
+  ],
+  "text": "Nie Bows, Co aye OF ny = c Wiffle.\n\nCOLLECTOR’S SPORTSLOOKTAKE YOU BACK",
+  "drop_cap": null,
+  "mean_confidence": 59.9,
+  "words": 13,
+  "low_confidence_words": 6,
+  "low_confidence": [
+    {
+      "word": "Nie",
+      "confidence": 13,
+      "line": "Nie Bows, Co"
+    },
+    {
+      "word": "Bows,",
+      "confidence": 57,
+      "line": "Nie Bows, Co"
+    },
+    {
+      "word": "aye",
+      "confidence": 12,
+      "line": "aye OF ny = c Wiffle."
+    },
+    {
+      "word": "=",
+      "confidence": 26,
+      "line": "aye OF ny = c Wiffle."
+    },
+    {
+      "word": "c",
+      "confidence": 46,
+      "line": "aye OF ny = c Wiffle."
+    },
+    {
+      "word": "COLLECTOR'S",
+      "confidence": 54,
+      "line": "COLLECTOR'S SPORTSLOOKTAKE YOU BACK"
+    }
+  ],
+  "left_out": [
+    {
+      "reason": "different type size (caption, ad or art)",
+      "text": "odfloabarctal"
+    },
+    {
+      "reason": "different type size (caption, ad or art)",
+      "text": "SPOR TSO"
+    },
+    {
+      "reason": "different type size (caption, ad or art)",
+      "text": "‘UTITING"
+    },
+    {
+      "reason": "different type size (caption, ad or art)",
+      "text": "HEIEUN"
+    },
+    {
+      "reason": "letter-spaced banner or byline",
+      "text": "f a | ae"
+    },
+    {
+      "reason": "very low confidence (38), probably artwork",
+      "text": "“Cinel. Eet’s = afk s house"
+    },
+    {
+      "reason": "different type size (caption, ad or art)",
+      "text": "Oe“"
+    }
+  ],
+  "needs_attention": []
+}

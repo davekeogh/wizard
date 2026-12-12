@@ -1,0 +1,129 @@
+{
+  "source": "out/wizard-038-ego-1.png",
+  "title": "&  Topo MCFARLANE PRODUCTIONS Artwork",
+  "paragraphs": [
+    "ime to have a little fun. In a",
+    "recent Bullpen Bulletins page that",
+    "ran through several Marvel",
+    "comics, Marvel Group Editor",
+    "Ralph Macchio gave some",
+    "twisted Marvel propoganda",
+    "slants on facts of our industry.",
+    "It’s actually a humorous piece filled with assorted misinformation..and skewed viewpoints. Instead of going over every piece bit by bit, I thought I’d doa quick drawing that shows my feelings of how he comes about making these revelations. (Go read the article yourself for all the further funny comments he makes.)",
+    "From Ralph’s column, I quote: “The good news is you, the ever-discriminating, can‘t-+take-’em-for-granted reader, have been avoiding this mush as if it were the plague. Way to go. Despite the intense competition, Marvel titles are being purchased in increasing numbers by story-starved consumers.” ‘i",
+    "Here’s my guess on how he comes",
+    "Piece Share of the Comic Book Companies for February 1992 DARK HORSE",
+    "Piece Share of the Co",
+    "MARVEL \\",
+    "Book Companies for July 1994 mi"
+  ],
+  "text": "ime to have a little fun. In a\n\nrecent Bullpen Bulletins page that\n\nran through several Marvel\n\ncomics, Marvel Group Editor\n\nRalph Macchio gave some\n\ntwisted Marvel propoganda\n\nslants on facts of our industry.\n\nIt’s actually a humorous piece filled with assorted misinformation..and skewed viewpoints. Instead of going over every piece bit by bit, I thought I’d doa quick drawing that shows my feelings of how he comes about making these revelations. (Go read the article yourself for all the further funny comments he makes.)\n\nFrom Ralph’s column, I quote: “The good news is you, the ever-discriminating, can‘t-+take-’em-for-granted reader, have been avoiding this mush as if it were the plague. Way to go. Despite the intense competition, Marvel titles are being purchased in increasing numbers by story-starved consumers.” ‘i\n\nHere’s my guess on how he comes\n\nPiece Share of the Comic Book Companies for February 1992 DARK HORSE\n\nPiece Share of the Co\n\nMARVEL \\\n\nBook Companies for July 1994 mi",
+  "drop_cap": null,
+  "mean_confidence": 93.0,
+  "words": 164,
+  "low_confidence_words": 5,
+  "low_confidence": [
+    {
+      "word": "misinformation..and",
+      "confidence": 51,
+      "line": "filled with assorted misinformation..and"
+    },
+    {
+      "word": "going",
+      "confidence": 52,
+      "line": "skewed viewpoints. Instead of going over"
+    },
+    {
+      "word": "can‘t-+take-’em-for-granted",
+      "confidence": 2,
+      "line": "can‘t-+take-’em-for-granted reader, have"
+    },
+    {
+      "word": "‘i",
+      "confidence": 2,
+      "line": "starved consumers.” ‘i"
+    },
+    {
+      "word": "\\",
+      "confidence": 46,
+      "line": "MARVEL \\"
+    }
+  ],
+  "left_out": [
+    {
+      "reason": "different type size (caption, ad or art)",
+      "text": "© CapitaL City DistRIBUTION 1994"
+    },
+    {
+      "reason": "very low confidence (0), probably artwork",
+      "text": "ae"
+    },
+    {
+      "reason": "different type size (caption, ad or art)",
+      "text": "Ly al"
+    },
+    {
+      "reason": "stray marks",
+      "text": "57.1%"
+    },
+    {
+      "reason": "different type size (caption, ad or art)",
+      "text": "!"
+    },
+    {
+      "reason": "byline",
+      "text": "by Todd McFarlane"
+    },
+    {
+      "reason": "stray marks",
+      "text": "5.32%"
+    },
+    {
+      "reason": "different type size (caption, ad or art)",
+      "text": "<a"
+    },
+    {
+      "reason": "letter-spaced banner or byline",
+      "text": "ee = os"
+    },
+    {
+      "reason": "different type size (caption, ad or art)",
+      "text": "EH SEPP ae"
+    },
+    {
+      "reason": "very low confidence (29), probably artwork",
+      "text": "a"
+    },
+    {
+      "reason": "stray marks",
+      "text": "LA"
+    },
+    {
+      "reason": "stray marks",
+      "text": "33.62%"
+    },
+    {
+      "reason": "very low confidence (12), probably artwork",
+      "text": "C"
+    },
+    {
+      "reason": "reader address notice",
+      "text": "Any industry professional who wishes to respond to the opinions stated here should write to: £.6.0., 151 Wells Ave., Congers, NY 10920-2064."
+    },
+    {
+      "reason": "stray marks",
+      "text": "I"
+    },
+    {
+      "reason": "disclaimer",
+      "text": "The opinions expressed in this column are not necessarily those of Wizard: The Guide to Comics, its editorial staff, or Image Comics."
+    },
+    {
+      "reason": "page footer",
+      "text": "OCTOBER 1994 271"
+    }
+  ],
+  "needs_attention": [
+    "Drop cap found but its letter could not be read: check the first word."
+  ]
+}

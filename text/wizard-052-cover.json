@@ -1,0 +1,54 @@
+{
+  "source": "out/wizard-052-cover.png",
+  "title": "",
+  "paragraphs": [
+    "Mit S-52 MONSTERS! HOW TO CREATE THE ULTIMATE SUPERVILLAIN Er 55 DECEMBER usa 1955 $5.99 cao o i"
+  ],
+  "text": "Mit S-52 MONSTERS! HOW TO CREATE THE ULTIMATE SUPERVILLAIN Er 55 DECEMBER usa 1955 $5.99 cao o i",
+  "drop_cap": "F",
+  "mean_confidence": 68.8,
+  "words": 18,
+  "low_confidence_words": 6,
+  "low_confidence": [
+    {
+      "word": "S-52",
+      "confidence": 32,
+      "line": "Mit S-52 MONSTERS! HOW TO CREATE THE ULTIMATE SUPERVILLAIN"
+    },
+    {
+      "word": "SUPERVILLAIN",
+      "confidence": 45,
+      "line": "Mit S-52 MONSTERS! HOW TO CREATE THE ULTIMATE SUPERVILLAIN"
+    },
+    {
+      "word": "Er",
+      "confidence": 23,
+      "line": "Er 55 DECEMBER usa 1955 $5.99 cao o i"
+    },
+    {
+      "word": "DECEMBER",
+      "confidence": 31,
+      "line": "Er 55 DECEMBER usa 1955 $5.99 cao o i"
+    },
+    {
+      "word": "cao",
+      "confidence": 56,
+      "line": "Er 55 DECEMBER usa 1955 $5.99 cao o i"
+    },
+    {
+      "word": "i",
+      "confidence": 0,
+      "line": "Er 55 DECEMBER usa 1955 $5.99 cao o i"
+    }
+  ],
+  "left_out": [
+    {
+      "reason": "different type size (caption, ad or art)",
+      "text": "te aS"
+    }
+  ],
+  "needs_attention": [
+    "Drop cap read as 'F' but no line was found beside it: add it by hand.",
+    "Title not detected: type it in by hand."
+  ]
+}

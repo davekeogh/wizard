@@ -1,0 +1,63 @@
+{
+  "source": "out/wizard-034-cover.png",
+  "title": "",
+  "paragraphs": [
+    "fo TELLS YOU HOW TO BREAK INTO Comics ON BONE AND DISNEY ee"
+  ],
+  "text": "fo TELLS YOU HOW TO BREAK INTO Comics ON BONE AND DISNEY ee",
+  "drop_cap": null,
+  "mean_confidence": 76.9,
+  "words": 13,
+  "low_confidence_words": 3,
+  "low_confidence": [
+    {
+      "word": "fo",
+      "confidence": 0,
+      "line": "fo TELLS YOU HOW TO BREAK INTO Comics ON BONE AND DISNEY"
+    },
+    {
+      "word": "Comics",
+      "confidence": 25,
+      "line": "fo TELLS YOU HOW TO BREAK INTO Comics ON BONE AND DISNEY"
+    },
+    {
+      "word": "ee",
+      "confidence": 25,
+      "line": "ee"
+    }
+  ],
+  "left_out": [
+    {
+      "reason": "different type size (caption, ad or art)",
+      "text": "a"
+    },
+    {
+      "reason": "different type size (caption, ad or art)",
+      "text": "£1 OC TODD McFARLANE (JEFF SMITHUA“"
+    },
+    {
+      "reason": "letter-spaced banner or byline",
+      "text": "hs) yy 1"
+    },
+    {
+      "reason": "letter-spaced banner or byline",
+      "text": "4% _, y ©"
+    },
+    {
+      "reason": "different type size (caption, ad or art)",
+      "text": "\\ ‘"
+    },
+    {
+      "reason": "very low confidence (22), probably artwork",
+      "text": "ves"
+    },
+    {
+      "reason": "different type size (caption, ad or art)",
+      "text": "een"
+    }
+  ],
+  "needs_attention": [
+    "Drop cap found but its letter could not be read: check the first word.",
+    "Title not detected: type it in by hand."
+  ]
+}

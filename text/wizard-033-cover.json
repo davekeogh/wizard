@@ -1,0 +1,102 @@
+{
+  "source": "out/wizard-033-cover.png",
+  "title": "",
+  "paragraphs": [
+    "as ‘ae 0Y BIZ; X-MEN GIVEAWAY!",
+    "hart"
+  ],
+  "text": "as ‘ae 0Y BIZ; X-MEN GIVEAWAY!\n\nhart",
+  "drop_cap": null,
+  "mean_confidence": 50.9,
+  "words": 7,
+  "low_confidence_words": 5,
+  "low_confidence": [
+    {
+      "word": "hart",
+      "confidence": 56,
+      "line": "hart"
+    },
+    {
+      "word": "‘ae",
+      "confidence": 34,
+      "line": "as ‘ae 0Y BIZ;"
+    },
+    {
+      "word": "0Y",
+      "confidence": 18,
+      "line": "as ‘ae 0Y BIZ;"
+    },
+    {
+      "word": "BIZ;",
+      "confidence": 52,
+      "line": "as ‘ae 0Y BIZ;"
+    },
+    {
+      "word": "X-MEN",
+      "confidence": 33,
+      "line": "X-MEN GIVEAWAY!"
+    }
+  ],
+  "left_out": [
+    {
+      "reason": "different type size (caption, ad or art)",
+      "text": "yz DAVE oT) \"Wi MIKE ALLRED re"
+    },
+    {
+      "reason": "different type size (caption, ad or art)",
+      "text": "2: BEFORE, DURING, AND AFTER X-MEN om MADMAN AND SANDMAN 4% &"
+    },
+    {
+      "reason": "very low confidence (33), probably artwork",
+      "text": "dur"
+    },
+    {
+      "reason": "letter-spaced banner or byline",
+      "text": "ma i yin"
+    },
+    {
+      "reason": "different type size (caption, ad or art)",
+      "text": "wp"
+    },
+    {
+      "reason": "different type size (caption, ad or art)",
+      "text": "it"
+    },
+    {
+      "reason": "different type size (caption, ad or art)",
+      "text": "yw"
+    },
+    {
+      "reason": "different type size (caption, ad or art)",
+      "text": "——"
+    },
+    {
+      "reason": "different type size (caption, ad or art)",
+      "text": "="
+    },
+    {
+      "reason": "different type size (caption, ad or art)",
+      "text": "="
+    },
+    {
+      "reason": "different type size (caption, ad or art)",
+      "text": "<="
+    },
+    {
+      "reason": "very low confidence (28), probably artwork",
+      "text": "as an"
+    },
+    {
+      "reason": "different type size (caption, ad or art)",
+      "text": "Z"
+    },
+    {
+      "reason": "different type size (caption, ad or art)",
+      "text": "et stem LF le"
+    }
+  ],
+  "needs_attention": [
+    "Drop cap found but its letter could not be read: check the first word.",
+    "Title not detected: type it in by hand."
+  ]
+}

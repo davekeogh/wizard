@@ -1,0 +1,41 @@
+{
+  "source": "out/wizard-042-cover.png",
+  "title": "",
+  "paragraphs": [
+    "[FEBRUARY 1995 $3.95 USA $5.35 Gu"
+  ],
+  "text": "[FEBRUARY 1995 $3.95 USA $5.35 Gu",
+  "drop_cap": null,
+  "mean_confidence": 72.5,
+  "words": 6,
+  "low_confidence_words": 1,
+  "low_confidence": [
+    {
+      "word": "Gu",
+      "confidence": 43,
+      "line": "$3.95 USA $5.35 Gu"
+    }
+  ],
+  "left_out": [
+    {
+      "reason": "different type size (caption, ad or art)",
+      "text": "{All charactors ™ & © Marvel Entertainment Group. All rights reserved."
+    },
+    {
+      "reason": "letter-spaced banner or byline",
+      "text": "5 ' ,"
+    },
+    {
+      "reason": "different type size (caption, ad or art)",
+      "text": "y"
+    },
+    {
+      "reason": "different type size (caption, ad or art)",
+      "text": "> 4"
+    }
+  ],
+  "needs_attention": [
+    "Drop cap found but its letter could not be read: check the first word.",
+    "Title not detected: type it in by hand."
+  ]
+}

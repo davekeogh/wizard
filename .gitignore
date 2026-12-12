@@ -1,0 +1,16 @@
+# Source scans: too large for GitHub, kept locally
+pdfs/
+
+# OCR working files
+*.review.txt
+*.debug.png
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+Desktop.ini

@@ -1,0 +1,76 @@
+{
+  "source": "out/wizard-028-ego-1.png",
+  "title": "",
+  "paragraphs": [
+    "The secret origins at the Milestone universe and the super- wered pes beings who reside there have remained hidden in the shadows:",
+    "until now.",
+    "MIT’S ALL"
+  ],
+  "text": "The secret origins at the Milestone universe and the super- wered pes beings who reside there have remained hidden in the shadows:\n\nuntil now.\n\nMIT’S ALL",
+  "drop_cap": null,
+  "mean_confidence": 87.2,
+  "words": 26,
+  "low_confidence_words": 3,
+  "low_confidence": [
+    {
+      "word": "pes",
+      "confidence": 46,
+      "line": "The secret origins at the Milestone universe and the super- wered pes"
+    },
+    {
+      "word": "shadows:",
+      "confidence": 57,
+      "line": "beings who reside there have remained hidden in the shadows:"
+    },
+    {
+      "word": "MIT'S",
+      "confidence": 32,
+      "line": "MIT'S ALL"
+    }
+  ],
+  "left_out": [
+    {
+      "reason": "different type size (caption, ad or art)",
+      "text": "THE BIG BANGS"
+    },
+    {
+      "reason": "different type size (caption, ad or art)",
+      "text": "WAS JUST THE BEGINNING Sscc"
+    },
+    {
+      "reason": "different type size (caption, ad or art)",
+      "text": "————"
+    },
+    {
+      "reason": "letter-spaced banner or byline",
+      "text": "2, - MT HARDWARE *] 9"
+    },
+    {
+      "reason": "letter-spaced banner or byline",
+      "text": "yi ~ ‘*"
+    },
+    {
+      "reason": "different type size (caption, ad or art)",
+      "text": "GP, mot ~ J COMING"
+    },
+    {
+      "reason": "very low confidence (20), probably artwork",
+      "text": ". yj i SSS BTOGETHER™"
+    },
+    {
+      "reason": "different type size (caption, ad or art)",
+      "text": "\"er icon ”9"
+    },
+    {
+      "reason": "very low confidence (22), probably artwork",
+      "text": "a xomei70"
+    },
+    {
+      "reason": "letter-spaced banner or byline",
+      "text": "YN fp ca a» 7"
+    }
+  ],
+  "needs_attention": [
+    "Title not detected: type it in by hand."
+  ]
+}

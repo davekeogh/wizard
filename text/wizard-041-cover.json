@@ -1,0 +1,37 @@
+{
+  "source": "out/wizard-041-cover.png",
+  "title": "",
+  "paragraphs": [],
+  "text": "",
+  "drop_cap": "S",
+  "mean_confidence": 0.0,
+  "words": 0,
+  "low_confidence_words": 0,
+  "low_confidence": [],
+  "left_out": [
+    {
+      "reason": "different type size (caption, ad or art)",
+      "text": "ie"
+    },
+    {
+      "reason": "very low confidence (33), probably artwork",
+      "text": "3"
+    },
+    {
+      "reason": "different type size (caption, ad or art)",
+      "text": "=,"
+    },
+    {
+      "reason": "very low confidence (24), probably artwork",
+      "text": "int >."
+    },
+    {
+      "reason": "very low confidence (34), probably artwork",
+      "text": "te -.."
+    }
+  ],
+  "needs_attention": [
+    "Drop cap read as 'S' but no line was found beside it: add it by hand.",
+    "Title not detected: type it in by hand."
+  ]
+}

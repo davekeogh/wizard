@@ -1,0 +1,53 @@
+{
+  "source": "out/wizard-049-cover.png",
+  "title": "",
+  "paragraphs": [],
+  "text": "",
+  "drop_cap": "Z",
+  "mean_confidence": 0.0,
+  "words": 0,
+  "low_confidence_words": 0,
+  "low_confidence": [],
+  "left_out": [
+    {
+      "reason": "different type size (caption, ad or art)",
+      "text": "556164999"
+    },
+    {
+      "reason": "page footer",
+      "text": "§ 54.55 uss SEPTEMBER 1995 55.99 cmos ett whe"
+    },
+    {
+      "reason": "letter-spaced banner or byline",
+      "text": "4 oe — 5 a > ="
+    },
+    {
+      "reason": "different type size (caption, ad or art)",
+      "text": "= ="
+    },
+    {
+      "reason": "different type size (caption, ad or art)",
+      "text": "4 _—"
+    },
+    {
+      "reason": "different type size (caption, ad or art)",
+      "text": "—"
+    },
+    {
+      "reason": "different type size (caption, ad or art)",
+      "text": "s \"e"
+    },
+    {
+      "reason": "different type size (caption, ad or art)",
+      "text": "2"
+    },
+    {
+      "reason": "different type size (caption, ad or art)",
+      "text": "casatl /"
+    }
+  ],
+  "needs_attention": [
+    "Drop cap read as 'Z' but no line was found beside it: add it by hand.",
+    "Title not detected: type it in by hand."
+  ]
+}
