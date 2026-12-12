@@ -710,9 +710,9 @@ window.addEventListener("hashchange", route);
 route();
 loadAll();
 
-// Floating "↑ Top" link: issue pages only, once scrolled past the first screen.
+// Floating "↑ Top" link: every page, once scrolled past the first screen.
 function updateToTop() {
-  $("#to-top").hidden = !(/^#issue-\d+/.test(location.hash) && window.scrollY > window.innerHeight * 0.8);
+  $("#to-top").hidden = !(window.scrollY > window.innerHeight * 0.8);
 }
 $("#to-top").addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
 window.addEventListener("scroll", updateToTop, { passive: true });
