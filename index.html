@@ -1,3 +1,8 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>E.G.O. archive</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="claude:search" content="An archive of Todd McFarlane's E.G.O. (Everyone's Got Opinions) column from Wizard magazine, issues 27 to 52, with the letters pages that answered it. Browse a grid of magazine covers, open an issue to read the column and its responses, and search the full text. Looks like a back-issue box of 1990s comics magazines.">
@@ -148,7 +153,7 @@ footer { border-top: 2px solid var(--ink); padding-block: 22px 40px; font-family
 footer p { margin: 0; max-width: 72ch; }
 .email { font-family: var(--mono); font-size: 13px; color: var(--ink); user-select: all; }
 
-/* Buttons, correction form, owner inbox */
+/* Buttons, correction form */
 .btn { font: 700 14px var(--narrow); text-transform: uppercase; letter-spacing: .05em; border: 2px solid var(--ink); background: var(--ink); color: var(--paper); padding: 9px 14px; cursor: pointer; }
 .btn:hover { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 .btn[disabled] { opacity: .5; cursor: default; }
@@ -164,14 +169,10 @@ dialog#fix::backdrop { background: rgba(10, 12, 18, .55); }
 .fix-row { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; margin-top: 18px; }
 .fix-note, .fix-lede { font-family: var(--read); font-size: 15px; color: var(--muted); margin: 6px 0; }
 #fix-status { font: 500 13px var(--mono); color: var(--muted); }
-.inbox { display: grid; gap: 14px; padding-top: 18px; max-width: 72ch; }
-.inbox .entry { background: var(--card); border: 1px solid var(--rule); padding: 14px; display: grid; gap: 8px; }
-.inbox .entry.done { opacity: .55; }
-.inbox .entry p { margin: 0; font-family: var(--read); }
-.inbox .entry .q { font-style: italic; color: var(--muted); }
 @media (prefers-reduced-motion: reduce) { .cover { transition: none; } }
 </style>
-
+</head>
+<body>
 <div class="wrap">
   <section class="mast" id="mast">
     <div class="kicker">Wizard: The Guide to Comics · 1993–1996</div>
@@ -186,9 +187,9 @@ dialog#fix::backdrop { background: rgba(10, 12, 18, .55); }
 
   <footer>
     <p><strong>Rights.</strong> All text and images are the property of their respective owners, including Todd McFarlane and Wizard magazine. This is a non-commercial archival project. Any material will be removed at the owner's request.</p>
-    <p><strong>AI disclosure.</strong> All additional writing is done by David Keogh. AI was used to capture text from the PDFs, and develop the website.</p>
+    <p><strong>AI disclosure.</strong> All additional writing is done by David Keogh. Text was captured from the PDFs with Tesseract OCR. AI was used to help write the OCR scripts and to develop the website.</p>
     <p><strong>Corrections.</strong> All text has been read and edited by David Keogh. There may be some errors in the text. Any corrections are welcome.</p>
-    <p class="foot-actions"><button class="btn" data-correct="">Submit a correction</button> <a id="inbox-link" href="#inbox" hidden>Corrections inbox</a></p>
+    <p class="foot-actions"><button class="btn" data-correct="">Submit a correction</button></p>
   </footer>
 </div>
 
@@ -208,11 +209,11 @@ dialog#fix::backdrop { background: rgba(10, 12, 18, .55); }
     <textarea id="fix-text" rows="4" maxlength="4000" required></textarea>
     <label for="fix-name">Your name <span class="opt">(optional, for credit)</span></label>
     <input id="fix-name" type="text" maxlength="120" autocomplete="name">
-    <div class="fix-row"><button type="submit" class="btn" id="fix-send">Send correction</button><button type="button" class="link-btn" id="fix-cancel">Cancel</button><span id="fix-status" role="status"></span></div>
+    <div class="fix-row"><button type="submit" class="btn" id="fix-send">Next: email it</button><button type="button" class="link-btn" id="fix-cancel">Cancel</button><span id="fix-status" role="status"></span></div>
   </form>
   <div id="fix-fallback" hidden>
     <h2>Email your correction</h2>
-    <p class="fix-note">This page can't save corrections for you here, so copy this and email it to <span class="email" id="fix-addr"></span>.</p>
+    <p class="fix-note">Copy this and email it to <span class="email" id="fix-addr"></span>, or open it in your email app.</p>
     <textarea id="fix-draft" rows="8" readonly></textarea>
     <div class="fix-row"><button type="button" class="btn" id="fix-copy">Copy text</button><a id="fix-mail" href="#">Open in your email app</a><button type="button" class="link-btn" id="fix-done">Close</button></div>
   </div>
@@ -263,34 +264,17 @@ const LINKS = {
   51: [{ kind: "article", src: CBR_SRC, title: "Wizard #51 (November 1995)", url: CBR(51, "november-1995") }]
 };
 // ---- Corrections --------------------------------------------------------
-// Submissions are saved to the page's database at
-//   corrections/<viewer id>/items/<auto id>
-// Each person writes only their own; only the owner (and editors) read them.
-// Visitors who can't save (signed out, or view-only access) get a
-// copy-and-email fallback instead.
+// The form builds an email to the editor; nothing is stored on the site.
 const EMAIL = "davidtkeogh@gmail.com";
-const store = { db: null, user: null, uid: null, canWrite: null, isOwner: false, ready: false };
-async function initStore() {
-  try {
-    const [db, user] = await Promise.all([claude.use("db"), claude.use("user")]);
-    store.db = db; store.user = user;
-    if (user) {
-      store.uid = await user.id();
-      store.canWrite = await user.can("data.write");
-      store.isOwner = !!(await user.canEdit());
-    }
-  } catch (e) { /* leave as unavailable */ }
-  store.ready = true;
-  renderInboxLink();
-}
-function canSave() { return !!(store.db && store.uid && store.canWrite !== false); }
 // ---- Issues and where their files live ---------------------------------
-// Images:  images/wizard-027-cover.png, images/wizard-027-ego-1.png, images/wizard-053-letters-1.png ...
+// Images:  img/wizard-027-cover.webp (+ -cover-sm.webp for the grid, -cover-spread.webp for gatefolds),
+//          img/wizard-027-ego-1.webp, img/wizard-053-letters-1.webp ... (made from the PNG archive in images/)
 // Text:    text/wizard-027-ego-1.txt, text/wizard-053-letters-1.txt ...
 // The page looks for ego-1, ego-2, ... and letters-1, letters-2, ... on its own, so adding
 // files is all it takes. A text file starts with the title on its own line, then a blank line,
 // then paragraphs separated by blank lines (what ocr_pages.py writes).
-const IMG_DIR = "images/", TXT_DIR = "text/", MAX_PAGES = 8;
+const IMG_DIR = "img/", TXT_DIR = "text/", MAX_PAGES = 8;
+const SPREADS = new Set([31, 38, 39, 40, 42, 43, 45]);   // gatefold covers: -cover-spread.webp exists
 const ISSUES = [];
 for (let n = 27; n <= 53; n++) {
   const m = (10 + (n - 27)) % 12;           // #27 = November 1993
@@ -300,7 +284,9 @@ for (let n = 27; n <= 53; n++) {
     no: n, month: MONTHS[m], year: y, pad,
     kind: n === 53 ? "letters" : "column",
     note: NOTES[n] || "",
-    cover: `${IMG_DIR}wizard-${pad}-cover.png`,
+    cover: `${IMG_DIR}wizard-${pad}-cover.webp`,
+    coverSm: `${IMG_DIR}wizard-${pad}-cover-sm.webp`,
+    coverFull: `${IMG_DIR}wizard-${pad}-cover${SPREADS.has(n) ? "-spread" : ""}.webp`,
     links: LINKS[n] || [],
     source: `https://archive.org/download/wizard-magazine/Wizard%20Magazine%20${pad}.cbz`,
     loaded: false,
@@ -334,9 +320,9 @@ async function discover(i, kind) {
   const out = [];
   for (let k = 1; k <= MAX_PAGES; k++) {
     const base = `wizard-${i.pad}-${kind}-${k}`;
-    const [hasImg, raw] = await Promise.all([imgOK(`${IMG_DIR}${base}.png`), getText(`${TXT_DIR}${base}.txt`)]);
+    const [hasImg, raw] = await Promise.all([imgOK(`${IMG_DIR}${base}.webp`), getText(`${TXT_DIR}${base}.txt`)]);
     if (!hasImg && raw === null) break;
-    out.push({ k, img: hasImg ? `${IMG_DIR}${base}.png` : "", ...parseText(raw, kind, k) });
+    out.push({ k, img: hasImg ? `${IMG_DIR}${base}.webp` : "", ...parseText(raw, kind, k) });
   }
   return out;
 }
@@ -357,7 +343,7 @@ async function loadAll(limit = 4) {
   await Promise.all(Array.from({ length: limit }, async () => { while (queue.length) await loadIssue(queue.shift()); }));
   state.allLoaded = true;
   renderFacts();
-  if (!/^#issue-\d+$/.test(location.hash) && location.hash !== "#inbox") renderBody();
+  if (!/^#issue-\d+$/.test(location.hash)) renderBody();
 }
 // ---- Helpers ------------------------------------------------------------
 const $ = (s, el = document) => el.querySelector(s);
@@ -369,7 +355,7 @@ function slot(i) {
   return `<div class="slot"><span class="w">WIZARD</span><span class="n">#${i.no}</span><span class="s">${i.month.slice(0,3)} ${i.year} · cover scan pending</span></div>`;
 }
 function coverHTML(i) {
-  return `<div class="cover">${slot(i)}<img src="${i.cover}" alt="Wizard #${i.no} cover, ${i.month} ${i.year}" loading="lazy" onerror="this.remove()"></div>`;
+  return `<div class="cover">${slot(i)}<img src="${i.coverSm}" srcset="${i.coverSm} 400w, ${i.cover} 800w" sizes="(max-width: 760px) 45vw, 360px" alt="Wizard #${i.no} cover, ${i.month} ${i.year}" loading="lazy" onerror="this.remove()"></div>`;
 }
 function badge(i) {
   if (i.no === 27) return `<span class="tag first">First</span>`;
@@ -489,10 +475,7 @@ function openForm(no) {
   $("#fix-quote").value = ""; $("#fix-text").value = ""; $("#fix-name").value = "";
   $("#fix-status").textContent = "";
   $("#fix-fallback").hidden = true; $("#fix-form").hidden = false;
-  $("#fix-send").disabled = false;
-  $("#fix-note").textContent = canSave() || !store.ready
-    ? "Corrections are sent privately to the editor."
-    : "This page can't save your correction from here, so the next step will give you a copy to email instead.";
+  $("#fix-note").textContent = "The next step gives you an email to send to the editor.";
   dlg.showModal();
   $(no ? "#fix-text" : "#fix-issue").focus();
 }
@@ -505,7 +488,7 @@ function showFallback(c) {
   $("#fix-draft").value = draftText(c);
   $("#fix-mail").href = `mailto:${EMAIL}?subject=${encodeURIComponent("E.G.O. archive correction" + (c.issue ? ": Wizard #" + c.issue : ""))}&body=${encodeURIComponent(draftText(c))}`;
 }
-async function submitForm(ev) {
+function submitForm(ev) {
   ev.preventDefault();
   const c = {
     issue: $("#fix-issue").value ? Number($("#fix-issue").value) : null,
@@ -515,61 +498,7 @@ async function submitForm(ev) {
     name: $("#fix-name").value.trim().slice(0, 120)
   };
   if (!c.text) { $("#fix-status").textContent = "Describe the correction before sending."; $("#fix-text").focus(); return; }
-  if (!canSave()) return showFallback(c);
-  $("#fix-send").disabled = true; $("#fix-status").textContent = "Sending…";
-  try {
-    const now = new Date().toISOString();
-    await store.db.collection(`corrections/${store.uid}/items`).add({ ...c, status: "new", at: now });
-    await store.db.doc(`corrections/${store.uid}`).set({ updated: now });
-    $("#fix-status").textContent = "Thanks! Your correction was sent.";
-    setTimeout(() => { if ($("#fix").open) $("#fix").close(); }, 1600);
-  } catch (e) {
-    $("#fix-send").disabled = false;
-    if (e && (e.code === "invalid_argument" || e.code === "permission_denied")) { store.canWrite = false; return showFallback(c); }
-    $("#fix-status").textContent = "Couldn't send just now. Check your connection and try again.";
-  }
-}
-
-// ---- Owner inbox (#inbox) ----------------------------------------------
-function renderInboxLink() {
-  const slot = $("#inbox-link");
-  if (slot) slot.hidden = !(store.isOwner && store.db);
-}
-async function renderInbox() {
-  document.title = "Corrections inbox · E.G.O. archive";
-  const app = $("#app");
-  app.innerHTML = `<article class="reader"><button class="back" id="back">← All issues</button>
-    <header><div class="kicker">Editor only</div><h2>Corrections inbox</h2><div class="sub" id="inbox-sub">Loading…</div></header>
-    <div id="inbox-list" class="inbox"></div></article>`;
-  $("#back").onclick = () => { location.hash = ""; };
-  if (!store.ready) await new Promise(r => { const t = setInterval(() => { if (store.ready) { clearInterval(t); r(); } }, 100); });
-  if (!store.db || !store.isOwner) { $("#inbox-sub").textContent = "Only the editor can see submitted corrections."; return; }
-  const timer = setTimeout(() => { $("#inbox-sub").textContent = "Still loading. The connection may be slow."; }, 10000);
-  try {
-    const people = await store.db.collection("corrections").get();
-    const lists = await Promise.all(people.docs.map(p => store.db.collection(`corrections/${p.id}/items`).get()
-      .then(s => s.docs.map(d => ({ ref: `corrections/${p.id}/items/${d.id}`, ...d.data() })))));
-    clearTimeout(timer);
-    const items = lists.flat().sort((a, b) => String(b.at).localeCompare(String(a.at)));
-    const open = items.filter(i => i.status !== "done").length;
-    $("#inbox-sub").textContent = items.length ? `${items.length} correction${items.length === 1 ? "" : "s"}, ${open} open` : "No corrections yet.";
-    $("#inbox-list").innerHTML = items.map(it => `
-      <div class="entry ${it.status === "done" ? "done" : ""}">
-        <div class="meta"><b>${it.issue ? "#" + esc(it.issue) : "General"} · ${esc(it.where || "")}</b><span>${esc(String(it.at || "").slice(0, 10))}</span></div>
-        ${it.quote ? `<p class="q">“${esc(it.quote)}”</p>` : ""}
-        <p>${esc(it.text || "")}</p>
-        <div class="meta"><span>${it.name ? "From " + esc(it.name) : "Anonymous"}</span>
-          <button class="chip" data-ref="${esc(it.ref)}" data-done="${it.status === "done" ? "0" : "1"}">${it.status === "done" ? "Reopen" : "Mark fixed"}</button></div>
-      </div>`).join("");
-    $("#inbox-list").querySelectorAll("[data-ref]").forEach(b => b.addEventListener("click", async () => {
-      b.disabled = true;
-      try { await store.db.doc(b.dataset.ref).update({ status: b.dataset.done === "1" ? "done" : "new" }); renderInbox(); }
-      catch (e) { b.disabled = false; b.textContent = "Couldn't update"; }
-    }));
-  } catch (e) {
-    clearTimeout(timer);
-    $("#inbox-sub").textContent = "Couldn't load corrections. Reload the page to try again.";
-  }
+  showFallback(c);
 }
 
 function renderIssue(n) {
@@ -603,7 +532,7 @@ function renderIssue(n) {
       </header>
       <div class="layout">
         <div class="scans">
-          <figure>${coverHTML(i)}<figcaption>Cover · Wizard #${i.no}</figcaption></figure>
+          <figure><a href="${i.coverFull}" target="_blank" rel="noopener" aria-label="Open the Wizard #${i.no} cover full size">${coverHTML(i)}</a><figcaption>Cover · Wizard #${i.no}${SPREADS.has(i.no) ? " · gatefold, open for the full spread" : ""}</figcaption></figure>
           ${i.egoPages.map(p => pageFig(p, `E.G.O. page ${p.k}`)).join("")}
           ${i.letterPages.map(p => pageFig(p, `Letters page ${p.k}`)).join("")}
           <span class="source"><a href="${i.source}" target="_blank" rel="noopener">Source scan (Internet Archive)</a></span>
@@ -634,9 +563,8 @@ function renderIssue(n) {
 
 function route() {
   const m = location.hash.match(/^#issue-(\d+)$/);
-  const inbox = location.hash === "#inbox";
-  $("#mast").hidden = !!m || inbox;
-  if (m) renderIssue(+m[1]); else if (inbox) renderInbox(); else renderIndex();
+  $("#mast").hidden = !!m;
+  if (m) renderIssue(+m[1]); else renderIndex();
 }
 renderFacts();
 document.addEventListener("click", e => {
@@ -654,8 +582,9 @@ $("#fix-copy").onclick = async () => {
   catch (e) { t.focus(); t.select(); $("#fix-copy").textContent = "Selected, press Ctrl+C"; }
 };
 $("#fix-addr").textContent = EMAIL;
-initStore();
 window.addEventListener("hashchange", route);
 route();
 loadAll();
 </script>
+</body>
+</html>
