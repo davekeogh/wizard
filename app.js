@@ -456,6 +456,62 @@ function proseHTML(sections) {
     ? `<div class="column">${paras.map(t => `<p>${t}</p>`).join("")}</div>`
     : `<p class="pending">Not written yet.</p>`)).join("");
 }
+// ---- Todd in the letters after E.G.O. -------------------------------------------
+// Letters and editor's notes about Todd in Wizard's "Magic Words" after the column ended,
+// typed from the scans. page: the scan in img/. Each item: from (writer, as printed),
+// text (paragraphs), reply (Wizard's answer). An item with no from is an editor's note.
+const TODD_LETTERS = [
+  { no: 61, date: "September 1996", page: "wizard-061-p013", items: [
+    { text: ["So there you have it. The real story. I’d like to hear what Mr. McFarlane thinks now that I’ve uncovered the secret of his best-selling comic book!"],
+      from: "Greg DeSantis, Cranston, RI", reply: ["Todd McFarlane could not be reached for comment. I think he was too busy sweatin’ to the oldies."],
+      note: "The end of a letter claiming that fitness guru Richard Simmons is Spawn’s twin brother." }] },
+  { no: 63, date: "November 1996", page: "wizard-063-p009", items: [
+    { text: ["Another thing I’m seeing a lot of lately is a call to oust Todd McFarlane himself from our “Top 10 Hottest Artists” list due to the fact that he has no regular art assignment these days. However, our statistically determined survey tells us that he’s still king o’ the heap, regardless. Any thoughts? Lemme know."] }] },
+  { no: 64, date: "December 1996", page: "wizard-064-p011", items: [
+    { text: ["Do guys who draw and stuff like Todd McFarlane, Jim Lee, Chris Bachalo and Greg Capullo get invited to big rich parties at mansions or something?"],
+      from: "Joseph Jeffers, Lodi, CA", reply: ["It looks like the comic set is not exactly the jet set. Says Jim Lee: “No. The only guy I know with a mansion is John Byrne, and he never invites me over.” …", "Todd McFarlane could not be reached for comment. I think he was at a big rich party at a mansion or something."] },
+    { text: ["Is it just me, or does Todd McFarlane bear an uncanny resemblance to geeky, super-lame comedian Bob Saget from “America’s Funniest Home Videos”?"],
+      from: "Caleb Porter, Yucaipa, CA", reply: ["Yeah, there is a bit of a resemblance there. You ever notice that “America’s Funniest Home Videos” is very highly rated, even though it’s really nothing more than a half-hour of cup shots? Maybe that’s what Spawn needs—more cup shots."] }] },
+  { no: 67, date: "March 1997", page: "wizard-067-p012", items: [
+    { text: ["How come Todd McFarlane can never be reached for comment?"],
+      from: "Frank Koshel, Sanford, FL", reply: ["I tried to reach Todd McFarlane for comment, but he could not be reached for comment on why he can never be reached for comment. Seriously."] }] },
+  { no: 68, date: "April 1997", page: "wizard-068-p015", items: [
+    { text: ["Well, according to Lady Death creator Brian Pulido: “I’m fairly reluctant to do crossovers, but I must admit that there’s a little piece of me that would probably consider Lady Death and Spawn. But I would only do it under the condition that I arm-wrestle Todd McFarlane, with the winner of the match choosing which character would win the battle. My money’s on the Lady.”",
+            "But Spawn creator Todd McFarlane, who could finally be reached for comment, said, “No. Because the next Spawn crossover will be huge. Huge. And people will just have to figure out what that means.”"],
+      note: "Wizard’s answer to a reader asking about a Lady Death/Spawn crossover." }] },
+  { no: 68, date: "April 1997", page: "wizard-068-p165", items: [
+    { text: ["Really wanna talk to the pros? Come online with Wizard World on America Online. Plus, Online E.G.O. heats up in March with Peter Bagge (Hate) and in April with Colleen Doran (A Distant Soil). They write the editorial—you tell them what you think!"],
+      note: "From a Wizard World advertisement, not the letters page." }] },
+  { no: 77, date: "January 1998", page: "wizard-077-p019", items: [
+    { text: ["Jim,", "I’d bet that 75 percent of us who read comics and read Wizard have been into comics for a long time. We’re the believers. We’re the hard-cores. But we don’t last forever. We’ve got to get new people continually coming in to grow. I’m at a bit of a loss as to how to cultivate new comic fans. Where do new comic readers come from? That’s what I want to know.",
+            "Whoever has the answer to this question are the people who have become comic readers in the last year or two. I want to hear from you. I want to know what got you in so we can do more of it. Maybe if this industry gets enough response, we can put two and two together and figure out how to get more people reading and enjoying comics.",
+            "I know there are a few new readers out there. I’d like to make that into an army of new readers. So write in and let me know how."],
+      from: "Todd McFarlane, President, Todd McFarlane Productions",
+      reply: ["Sounds interesting. So to all you newbies out there who are new to the comic scene: Write to “Magic Words” and let us know what drew you into comics. As per usual, I’ll read all your letters. And I’ll pass along any letters addressing this topic to Mr. McFarlane so he can get your thoughts also. Todd’s lookin’ forward to them and even promises “a really neat autographed Spawny thing” to 10 randomly selected readers whose letters he pulls. So grab a drawin’ stick and let us know today."],
+      note: "Todd’s own letter, in “Hey, I Know That Guy!”, a year-end letters page written by comics professionals." }] },
+  { no: 80, date: "April 1998", page: "wizard-080-p012", items: [
+    { text: ["… center stage was grabbed by a simple letter written by Spawn creator Todd McFarlane. In this letter, the Toddler asked why people read comics, and how we can get more people reading. As per my promise, I’ve been forwarding those letters to McFarlane so we can all hopefully learn a thing or two. …", "Ya’d better watch out, or we just might change our tag to Wizard: The Todd Magazine."],
+      note: "From the introduction to “Blood, Sweat…and Todd?”" }] },
+  { no: 80, date: "April 1998", page: "wizard-080-p013", items: [
+    { text: ["If Spawn creator Todd McFarlane was asked to return to Spider-Man in a “Heroes Reborn” kind of deal where he could make all the creative decisions and make lots of money, would he do it?"],
+      from: "Sean Moore, Inverness, FL", reply: ["Hmmm. Good question. We asked Mr. McFarlane himself, who says, “No. Marvel on the whole is something in my past. I think of Spider-Man like I think of high school. I went there and I had a good time, but I’ve moved beyond it. I don’t go to high school reunions, either.”"] }] },
+  { no: 87, date: "November 1998", page: "wizard-087-p022", items: [
+    { text: ["How can an ordinary guy like me get a hold of Todd McFarlane?"],
+      from: "Kyle Saubert, Lake Zurich, IL", reply: ["There are many ways. A sleeper hold is always good. Hammer locks also work nicely when you’re looking to get a hold of someone. But I’d recommend the step-over toe hold. It’s easy to apply to someone, and if they give ya any lip, you can break their ankle from this position. Give it a try and let me know how it went."] }] },
+  { no: 117, date: "June 2001", page: "wizard-117-p018", items: [
+    { text: ["Praise to the almighty Joe Quesada for calling Todd McFarlane out [“Magic Words,” Wizard #115]. McFarlane should be drawing or writing comics, not buying baseballs."],
+      from: "Toney Tapia" }] },
+  { no: 125, date: "February 2002", page: "wizard-125-p014", items: [
+    { text: ["Just saw Barry Bonds hit home run No. 73.", "I bet Todd McFarlane could use that $1,100 I offered him now!"],
+      from: "Joe Quesada, Editor-in-Chief, Marvel Comics",
+      reply: ["Nah. Todd McFarlane—who spent $3 million on Mark McGwire’s 70th home run ball—needs more money like Mariah Carey needs “Glitter 2.”"] }] }
+];
+function toddLettersHTML() {
+  return TODD_LETTERS.map(e => `<div class="tl-entry">
+      <p class="later-src">Wizard #${e.no}, ${e.date} · <a href="img/${e.page}.webp" target="_blank" rel="noopener" data-zoom="Wizard #${e.no}, ${e.date}">See the page</a></p>
+      ${e.items.map(it => `<div class="column">${it.note ? `<p class="tl-note">${esc(it.note)}</p>` : ""}${it.text.map(t => `<p>${esc(t)}</p>`).join("")}${it.from ? `<p class="from">${esc(it.from)}</p>` : ""}${(it.reply || []).map(t => `<p class="reply">${esc(t)}</p>`).join("")}</div>`).join("")}
+    </div>`).join("");
+}
 function renderTodd(scrollTop = true) {
   document.title = "Todd McFarlane · E.G.O. archive";
   const cols = ISSUES.filter(i => i.kind === "column");
@@ -477,6 +533,7 @@ function renderTodd(scrollTop = true) {
           ${TODD_DATES.length ? `<h3>Key dates</h3><ul class="timeline">${TODD_DATES.map(([y, t]) => `<li><b>${esc(y)}</b><span>${t}</span></li>`).join("")}</ul>` : ""}
           <h3>His E.G.O. columns</h3>
           <ul class="col-list">${cols.map(i => `<li><a href="#issue-${i.no}">Wizard #${i.no}${i.title ? ": " + esc(i.title) : ""}</a><br><span>${i.month} ${i.year}</span></li>`).join("")}</ul>
+          <div class="letters later tl"><h3>Todd in the letters after E.G.O.</h3>${toddLettersHTML()}</div>
         </div>
       </div>
     </article>`;

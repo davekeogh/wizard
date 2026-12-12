@@ -221,3 +221,7 @@ dialog#viewer::backdrop { background: #0b0d12; }
 .later-src { font: 700 13px var(--narrow); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 0 0 .8em; }
 .later .from { text-align: right; font-weight: 700; }
 .later .reply { font-style: italic; }
+/* Todd in the letters after E.G.O. (Todd page) */
+.tl-entry { margin-top: 28px; }
+.tl-entry .column + .column { margin-top: 20px; }
+.tl-note { font: 13px var(--narrow); color: var(--muted); }
