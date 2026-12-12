@@ -403,7 +403,7 @@ function renderIssue(n, toLetters = false) {   // toLetters: #issue-N-letters, s
           ${(LATER[i.no] || []).map(r => `<figure><a href="${r.img}" target="_blank" rel="noopener" data-zoom="Letters page · Wizard #${r.no}, ${r.date}" aria-label="Open the Wizard #${r.no} letters page full size"><div class="pagebox"><img src="${r.img}" alt="Wizard #${r.no} letters page scan" loading="lazy"></div></a><figcaption>Letters page · Wizard #${r.no}</figcaption></figure>`).join("")}
           <span class="source"><a href="${i.source}" target="_blank" rel="noopener">Source scan (Internet Archive)</a></span>
           ${linksHTML(i)}
-          <section class="side-fix"><button class="btn" data-correct="${i.no}">Submit a correction</button></section>
+          <section class="side-fix"><p>Spot any errors? Thanks, submit them to improve the archive.</p><button class="btn" data-correct="${i.no}">Submit a correction</button></section>
         </div>
         <div class="text">
           ${column}
@@ -558,7 +558,7 @@ function renderTodd(scrollTop = true) {
           <figure class="photo"><a href="img/todd-mcfarlane-spawn.webp" target="_blank" rel="noopener" data-zoom="Todd McFarlane at Fan Expo Canada, 2019. Photo: GabboT, CC BY-SA 2.0" aria-label="Open the photo of Todd McFarlane full size"><img src="img/todd-mcfarlane-spawn-sm.webp" srcset="img/todd-mcfarlane-spawn-sm.webp 400w, img/todd-mcfarlane-spawn.webp 800w" sizes="360px" alt="Todd McFarlane at his signing table at Fan Expo Canada, holding up a Spawn comic, with a Spawn banner behind him"></a>
             <figcaption>Todd McFarlane at Fan Expo Canada, 2019. Photo: <a href="https://commons.wikimedia.org/wiki/File:Todd_McFarlane_01_(48685903808).jpg" target="_blank" rel="noopener">GabboT</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener">CC BY-SA 2.0</a>, via Wikimedia Commons</figcaption></figure>
           <section class="links"><h3>Links</h3><ul>${TODD_LINKS.map(linkItem).join("")}</ul></section>
-          <section class="side-fix"><button class="btn" data-correct="">Submit a correction</button></section>
+          <section class="side-fix"><p>Spot any errors? Thanks, submit them to improve the archive.</p><button class="btn" data-correct="">Submit a correction</button></section>
         </div>
         <div class="text">
           ${proseHTML(content.todd)}
@@ -608,7 +608,7 @@ function renderWizard() {
         <div class="scans">
           <figure><a href="img/wizard-001-cover.webp" target="_blank" rel="noopener" data-zoom="Wizard #1, September 1991. Cover by Todd McFarlane." aria-label="Open the Wizard #1 cover full size"><div class="cover"><img src="img/wizard-001-cover-sm.webp" srcset="img/wizard-001-cover-sm.webp 400w, img/wizard-001-cover.webp 800w" sizes="360px" alt="Wizard #1 cover, September 1991: Spider-Man in a wizard's robe, drawn by Todd McFarlane"></div></a><figcaption>Wizard #1, September 1991. Cover by Todd McFarlane.</figcaption></figure>
           <section class="links"><h3>Links</h3><ul>${WIZARD_LINKS.map(linkItem).join("")}</ul></section>
-          <section class="side-fix"><button class="btn" data-correct="">Submit a correction</button></section>
+          <section class="side-fix"><p>Spot any errors? Thanks, submit them to improve the archive.</p><button class="btn" data-correct="">Submit a correction</button></section>
         </div>
         <div class="text">
           ${proseHTML(content.wizard)}
