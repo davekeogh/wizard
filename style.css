@@ -65,12 +65,6 @@ body {
   width: 100%; font: 500 16px var(--narrow); color: var(--ink); background: var(--card);
   border: 2px solid var(--ink); border-radius: 0; padding: 10px 12px;
 }
-.filters { display: flex; gap: 6px; flex-wrap: wrap; }
-.chip {
-  font: 700 13px var(--narrow); text-transform: uppercase; letter-spacing: .05em;
-  border: 2px solid var(--ink); background: transparent; color: var(--ink); padding: 8px 12px; cursor: pointer;
-}
-.chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
 .count { font-family: var(--mono); font-size: 13px; color: var(--muted); width: 100%; }
 
 /* Year bands and grid */

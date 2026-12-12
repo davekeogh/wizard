@@ -183,7 +183,7 @@ function loadIssue(i) {
   });
   return i.promise;
 }
-const state = { q: "", filter: "all", allLoaded: false };
+const state = { q: "", allLoaded: false };
 async function loadAll(limit = 4) {
   const queue = ISSUES.slice();
   await Promise.all(Array.from({ length: limit }, async () => { while (queue.length) await loadIssue(queue.shift()); }));
@@ -196,7 +196,7 @@ async function loadAll(limit = 4) {
 const $ = (s, el = document) => el.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
 const byNo = n => ISSUES.find(i => i.no === n);
-try { const f = localStorage.getItem("ego-filter"); if (f) state.filter = f; } catch (e) {}
+try { localStorage.removeItem("ego-filter"); } catch (e) {}   // left over from the old filter buttons
 
 function slot(i) {
   return `<div class="slot"><span class="w">WIZARD</span><span class="n">#${i.no}</span><span class="s">${i.month.slice(0,3)} ${i.year} · cover scan pending</span></div>`;
@@ -229,30 +229,16 @@ function renderIndex() {
   app.innerHTML = `
     <div class="bar">
       <div class="search"><input id="q" type="search" placeholder="Search the columns and letters (e.g. Spawn, Image, creator rights)" aria-label="Search the archive" value="${esc(state.q)}"></div>
-      <div class="filters" role="group" aria-label="Filter">
-        ${["all","transcribed","pending"].map(f => `<button class="chip" data-f="${f}" aria-pressed="${state.filter === f}">${f === "all" ? "All issues" : f === "transcribed" ? "Transcribed" : "Text pending"}</button>`).join("")}
-      </div>
       <div class="count" id="count"></div>
     </div>
     <div id="body"></div>`;
   const q = $("#q");
   q.addEventListener("input", () => { state.q = q.value; renderBody(); });
-  app.querySelectorAll(".chip").forEach(b => b.addEventListener("click", () => {
-    state.filter = b.dataset.f;
-    try { localStorage.setItem("ego-filter", state.filter); } catch (e) {}
-    app.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c === b));
-    renderBody();
-  }));
   renderBody();
 }
 
-function visible() {
-  if (!state.allLoaded) return ISSUES;
-  return ISSUES.filter(i => state.filter === "all" ? true : state.filter === "transcribed" ? i.hasText : !i.hasText);
-}
-
 function renderBody() {
-  const body = $("#body"), list = visible(), q = state.q.trim();
+  const body = $("#body"), list = ISSUES, q = state.q.trim();
   if (q) {
     if (!state.allLoaded) { $("#count").textContent = "Loading the archive text…"; body.innerHTML = ""; return; }
     return renderSearch(body, list, q);
@@ -267,8 +253,8 @@ function renderBody() {
         <div class="meta"><b>#${i.no}</b><span>${i.month.slice(0,3)} ${i.year}</span></div>
         <div class="meta">${status(i)}${badge(i)}</div>
       </button>`).join("")}</div></section>`;
-  }).join("") || `<p class="empty">No issues match this filter.</p>`;
-  if (state.filter === "all") body.insertAdjacentHTML("beforeend", `<section class="year"><h2>${WORDS.afterEgo}<span>1996–2002</span></h2><div class="grid">
+  }).join("");
+  body.insertAdjacentHTML("beforeend", `<section class="year"><h2>${WORDS.afterEgo}<span>1996–2002</span></h2><div class="grid">
       <button class="issue" data-go="todd-letters" aria-label="Open ${WORDS.toddLetters}">
         <div class="cover"><img src="img/wizard-077-p019-sm.webp" alt="Wizard #77 letters page with Todd McFarlane's letter" loading="lazy"></div>
         <div class="meta"><b>${WORDS.toddLetters}</b></div>
