@@ -14,3 +14,6 @@ __pycache__/
 .DS_Store
 Thumbs.db
 Desktop.ini
+
+# Full-size PNG archive; the site uses the WebP copies in img/
+images/
