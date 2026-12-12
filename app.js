@@ -464,7 +464,7 @@ function proseHTML(sections) {
 // text (paragraphs), reply (Wizard's answer). An item with no from is an editor's note.
 // Introduction at the top of the "Todd in the letters" page: a list of paragraphs (HTML,
 // like the profiles). Until it has one, the page shows "Not written yet".
-const TODD_LETTERS_INTRO = [];
+const TODD_LETTERS_INTRO = ["Letters from readers referring to Todd McFarlane or the E.G.O. column, or letters from Todd himself, printed in Wizard after the column ended. The letters are transcribed from the scans, and the editor's replies are included. The letters are sorted by issue number, not by date received."];
 const TODD_LETTERS = [
   { no: 61, date: "September 1996", page: "wizard-061-p013", items: [
     { text: ["So there you have it. The real story. I’d like to hear what Mr. McFarlane thinks now that I’ve uncovered the secret of his best-selling comic book!"],
