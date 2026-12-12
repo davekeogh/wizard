@@ -554,7 +554,8 @@ function renderTodd(scrollTop = true) {
       </header>
       <div class="layout">
         <div class="scans">
-          <figure><a href="#issue-29">${coverHTML(byNo(29))}</a><figcaption>Spawn on the cover of Wizard #29</figcaption></figure>
+          <figure class="photo"><a href="img/todd-mcfarlane-spawn.webp" target="_blank" rel="noopener" data-zoom="Todd McFarlane at Fan Expo Canada, 2019. Photo: GabboT, CC BY-SA 2.0" aria-label="Open the photo of Todd McFarlane full size"><img src="img/todd-mcfarlane-spawn-sm.webp" srcset="img/todd-mcfarlane-spawn-sm.webp 400w, img/todd-mcfarlane-spawn.webp 800w" sizes="360px" alt="Todd McFarlane at his signing table at Fan Expo Canada, holding up a Spawn comic, with a Spawn banner behind him"></a>
+            <figcaption>Todd McFarlane at Fan Expo Canada, 2019. Photo: <a href="https://commons.wikimedia.org/wiki/File:Todd_McFarlane_01_(48685903808).jpg" target="_blank" rel="noopener">GabboT</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener">CC BY-SA 2.0</a>, via Wikimedia Commons</figcaption></figure>
           <section class="links"><h3>Links</h3><ul>${TODD_LINKS.map(linkItem).join("")}</ul></section>
         </div>
         <div class="text">
@@ -710,7 +711,7 @@ document.addEventListener("click", e => {
   const a = e.target.closest("a[data-zoom]");
   if (!a || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
   e.preventDefault();
-  viewer.list = [...document.querySelectorAll("#app a[data-zoom]")];
+  viewer.list = a.closest("#app") ? [...document.querySelectorAll("#app a[data-zoom]")] : [a];   // the masthead cover opens on its own
   showImage(viewer.list.indexOf(a));
   $("#viewer").showModal();
 });

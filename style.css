@@ -229,3 +229,18 @@ dialog#viewer::backdrop { background: #0b0d12; }
 .column li { margin-bottom: .35em; }
 .column h2 { font: 700 13px var(--narrow); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 28px 0 10px; }
 .column h2:first-child { margin-top: 0; }
+/* Masthead art: McFarlane's Wizard #1 cover */
+.mast { position: relative; }
+.mast-art { float: right; width: 280px; margin: 0 0 16px 40px; transform: rotate(2.5deg); display: grid; gap: 10px; text-decoration: none; }
+.mast-art img { width: 100%; aspect-ratio: 8 / 10.9; object-fit: cover; display: block; border: 2px solid var(--ink);
+  box-shadow: 8px 8px 0 var(--accent); transition: transform .15s, box-shadow .15s; }
+.mast-art:hover { text-decoration: none; }
+.mast-art:hover img { transform: translate(-3px, -3px); box-shadow: 11px 11px 0 var(--accent); }
+.mast-art span { font: 11px var(--mono); color: var(--muted); text-align: right; }
+.mast::after { content: ""; display: block; clear: both; }
+@media (max-width: 760px) {
+  .mast-art { width: 120px; margin: 0 0 10px 16px; transform: rotate(3deg); }
+  .mast-art img { box-shadow: 5px 5px 0 var(--accent); }
+  .mast-art span { display: none; }
+}
+.scans .photo img { width: 100%; display: block; border: 2px solid var(--ink); box-shadow: 6px 6px 0 var(--accent); }
