@@ -186,7 +186,7 @@ a, .back, .nav button, .link-btn { color: var(--accent); text-decoration: none; 
 a:hover, .back:hover, .nav button:hover, .link-btn:hover { text-decoration: underline; text-underline-offset: 3px; }
 .back:focus-visible, .nav button:focus-visible, .link-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .back, .nav button, .link-btn { font: 700 14px var(--narrow); text-transform: uppercase; letter-spacing: .05em; }
-.foot-actions { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+.foot-actions { display: flex; gap: 6px 18px; align-items: center; flex-wrap: wrap; max-width: none; }
 dialog#fix { border: 2px solid var(--ink); background: var(--card); color: var(--ink); padding: 22px; width: min(560px, calc(100vw - 32px)); max-height: calc(100vh - 32px); overflow: auto; }
 dialog#fix::backdrop { background: rgba(10, 12, 18, .55); }
 #fix h2 { font-family: var(--display); font-weight: 400; font-size: 26px; margin: 0 0 4px; }
@@ -212,3 +212,12 @@ dialog#viewer::backdrop { background: #0b0d12; }
 .v-stage img { max-width: 100%; max-height: calc(100vh - 110px); object-fit: contain; cursor: zoom-in; display: block; }
 .v-stage.zoomed { display: block; }
 .v-stage.zoomed img { max-width: none; max-height: none; margin: 0 auto; cursor: zoom-out; }
+
+/* Sources page: one column, no scans sidebar */
+.reader.sources .text { max-width: 640px; padding-top: 24px; }
+.reader.sources .links { margin-top: 36px; }
+
+/* Later responses: letters printed after the column ended */
+.later-src { font: 700 13px var(--narrow); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 0 0 .8em; }
+.later .from { text-align: right; font-weight: 700; }
+.later .reply { font-style: italic; }

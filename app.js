@@ -40,6 +40,13 @@ const KAYFABE = {
 const kayfabe = n => (KAYFABE[n] || []).map(([id, title]) =>
   ({ kind: "video", src: "Cartoonist Kayfabe · YouTube", title, id, url: `https://www.youtube.com/watch?v=${id}` }));
 // Other links, per issue: { src, title, url, note? }. Kayfabe videos are added from KAYFABE above.
+// Letters about a column printed after the run ended (shown on that column's page).
+// text: the letter, then from and reply as printed.
+const LATER = {
+  49: [{ no: 54, date: "February 1996", img: "img/wizard-054-response.webp", heading: "You Said It",
+    text: ["Dear Wizard,", "In his “E.G.O.” column in issue #49, Todd McFarlane said he’s “a little bit terrified of dying.” Why? Dying isn’t bad. Unless you were a total ass in life, you’re happy for eternity."],
+    from: "Philip Rodrigues, Antioch, CA", reply: "No comment." }]
+};
 const CBR = (n, slug) => `https://www.cbr.com/the-guide-to-the-guide-to-comics-wizard-${n}-${slug}/`;
 const CBR_SRC = "CBR · The Guide to the Guide to Comics, by Gene Kendall";
 const LINKS = {
@@ -391,6 +398,7 @@ function renderIssue(n, toLetters = false) {   // toLetters: #issue-N-letters, s
           <figure><a href="${i.coverFull}" target="_blank" rel="noopener" data-zoom="Cover · Wizard #${i.no}${SPREADS.has(i.no) ? " (gatefold)" : ""}" aria-label="Open the Wizard #${i.no} cover full size">${coverHTML(i)}</a><figcaption>Cover · Wizard #${i.no}${SPREADS.has(i.no) ? " · gatefold, open for the full spread" : ""}</figcaption></figure>
           ${i.egoPages.map(p => pageFig({ ...p, no: i.no }, `E.G.O. page ${p.k}`)).join("")}
           ${i.letterPages.map(p => pageFig({ ...p, no: i.no }, `Letters page ${p.k}`)).join("")}
+          ${(LATER[i.no] || []).map(r => `<figure><a href="${r.img}" target="_blank" rel="noopener" data-zoom="Letters page · Wizard #${r.no}, ${r.date}" aria-label="Open the Wizard #${r.no} letters page full size"><div class="pagebox"><img src="${r.img}" alt="Wizard #${r.no} letters page scan" loading="lazy"></div></a><figcaption>Letters page · Wizard #${r.no}</figcaption></figure>`).join("")}
           <span class="source"><a href="${i.source}" target="_blank" rel="noopener">Source scan (Internet Archive)</a></span>
           ${linksHTML(i)}
         </div>
@@ -398,6 +406,7 @@ function renderIssue(n, toLetters = false) {   // toLetters: #issue-N-letters, s
           ${column}
           ${letters}
           ${answers ? `<div class="letters"><h3>Responses printed in #${next.no}</h3><p><a href="#issue-${next.no}-letters">Read the letters in Wizard #${next.no} →</a></p></div>` : ""}
+          ${(LATER[i.no] || []).length ? `<div class="letters later"><h3>Later responses</h3>${LATER[i.no].map(r => `<p class="later-src">Wizard #${r.no}, ${r.date} · “${esc(r.heading)}”</p><div class="column">${r.text.map(t => `<p>${hl(esc(t))}</p>`).join("")}<p class="from">${esc(r.from)}</p><p class="reply">${esc(r.reply)}</p></div>`).join("")}</div>` : ""}
         </div>
       </div>
       <nav class="nav">
@@ -523,10 +532,40 @@ function renderWizard() {
   window.scrollTo(0, 0);
 }
 
+// ---- Sources -----------------------------------------------------------------
+// Write the page text here, as with the profiles. A heading with no paragraphs shows "Not written yet".
+const SOURCES_TEXT = {
+  "About the sources": []
+};
+const SOURCES = [
+  { src: "Internet Archive", title: "Wizard Magazine collection (the scans of #27–#52)", url: "https://archive.org/details/wizard-magazine" },
+  { src: "Cartoonist Kayfabe · YouTube", title: "Ed Piskor and Jim Rugg's Wizard videos", url: "https://www.youtube.com/@CartoonistKayfabe" },
+  { src: CBR_SRC, title: "Starting with Wizard #27 (November 1993)", url: CBR(27, "november-1993") },
+  { src: "Wikipedia", title: "Wizard (magazine)", url: "https://en.wikipedia.org/wiki/Wizard_(magazine)" },
+  { src: "Tesseract OCR", title: "Used to transcribe the pages", url: "https://github.com/tesseract-ocr/tesseract" }
+];
+function renderSources() {
+  document.title = "Sources · E.G.O. archive";
+  $("#app").innerHTML = `
+    <article class="reader profile sources">
+      <button class="back" id="back">← All issues</button>
+      <header>
+        <div class="kicker">About this archive</div>
+        <h2>Sources</h2>
+      </header>
+      <div class="text">
+        ${proseHTML(SOURCES_TEXT)}
+        <section class="links"><h3>Sources used</h3><ul>${SOURCES.map(linkItem).join("")}</ul></section>
+      </div>
+    </article>`;
+  $("#back").onclick = () => { location.hash = ""; };
+  window.scrollTo(0, 0);
+}
+
 function route() {
-  const m = location.hash.match(/^#issue-(\d+)(-letters)?$/), todd = location.hash === "#todd", wiz = location.hash === "#wizard";
-  $("#mast").hidden = !!m || todd || wiz;
-  if (m) renderIssue(+m[1], !!m[2]); else if (todd) renderTodd(); else if (wiz) renderWizard(); else renderIndex();
+  const m = location.hash.match(/^#issue-(\d+)(-letters)?$/), todd = location.hash === "#todd", wiz = location.hash === "#wizard", src = location.hash === "#sources";
+  $("#mast").hidden = !!m || todd || wiz || src;
+  if (m) renderIssue(+m[1], !!m[2]); else if (todd) renderTodd(); else if (wiz) renderWizard(); else if (src) renderSources(); else renderIndex();
 }
 renderFacts();
 document.addEventListener("click", e => {
