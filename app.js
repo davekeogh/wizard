@@ -249,7 +249,13 @@ function renderBody() {
         <div class="meta">${status(i)}${badge(i)}</div>
       </button>`).join("")}</div></section>`;
   }).join("") || `<p class="empty">No issues match this filter.</p>`;
-  body.querySelectorAll(".issue").forEach(b => b.addEventListener("click", () => { location.hash = "issue-" + b.dataset.no; }));
+  if (state.filter === "all") body.insertAdjacentHTML("beforeend", `<section class="year"><h2>After E.G.O.<span>1996–2002</span></h2><div class="grid">
+      <button class="issue" data-go="todd-letters" aria-label="Open Todd in the letters after E.G.O.">
+        <div class="cover"><img src="img/wizard-077-p019-sm.webp" alt="Wizard #77 letters page with Todd McFarlane's letter" loading="lazy"></div>
+        <div class="meta"><b>Todd in the letters</b></div>
+        <div class="meta"><span>${TODD_LETTERS.length} pages · #${TODD_LETTERS[0].no}–#${TODD_LETTERS.at(-1).no}</span></div>
+      </button></div></section>`);
+  body.querySelectorAll(".issue").forEach(b => b.addEventListener("click", () => { location.hash = b.dataset.go || "issue-" + b.dataset.no; }));
 }
 
 function renderSearch(body, list, q) {
@@ -512,6 +518,21 @@ function toddLettersHTML() {
       ${e.items.map(it => `<div class="column">${it.note ? `<p class="tl-note">${esc(it.note)}</p>` : ""}${it.text.map(t => `<p>${esc(t)}</p>`).join("")}${it.from ? `<p class="from">${esc(it.from)}</p>` : ""}${(it.reply || []).map(t => `<p class="reply">${esc(t)}</p>`).join("")}</div>`).join("")}
     </div>`).join("");
 }
+function renderToddLetters() {
+  document.title = "Todd in the letters after E.G.O. · E.G.O. archive";
+  $("#app").innerHTML = `
+    <article class="reader profile sources">
+      <button class="back" id="back">← All issues</button>
+      <header>
+        <div class="kicker">After E.G.O.</div>
+        <h2>Todd in the letters</h2>
+        <div class="sub"><span>Wizard #${TODD_LETTERS[0].no}–#${TODD_LETTERS.at(-1).no}</span><span>${TODD_LETTERS[0].date} – ${TODD_LETTERS.at(-1).date}</span></div>
+      </header>
+      <div class="text"><div class="letters later tl">${toddLettersHTML()}</div></div>
+    </article>`;
+  $("#back").onclick = () => { location.hash = ""; };
+  window.scrollTo(0, 0);
+}
 function renderTodd(scrollTop = true) {
   document.title = "Todd McFarlane · E.G.O. archive";
   const cols = ISSUES.filter(i => i.kind === "column");
@@ -533,7 +554,8 @@ function renderTodd(scrollTop = true) {
           ${TODD_DATES.length ? `<h3>Key dates</h3><ul class="timeline">${TODD_DATES.map(([y, t]) => `<li><b>${esc(y)}</b><span>${t}</span></li>`).join("")}</ul>` : ""}
           <h3>His E.G.O. columns</h3>
           <ul class="col-list">${cols.map(i => `<li><a href="#issue-${i.no}">Wizard #${i.no}${i.title ? ": " + esc(i.title) : ""}</a><br><span>${i.month} ${i.year}</span></li>`).join("")}</ul>
-          <div class="letters later tl"><h3>Todd in the letters after E.G.O.</h3>${toddLettersHTML()}</div>
+          <h3>Todd in the letters after E.G.O.</h3>
+          <p><a href="#todd-letters">Letters and notes about Todd from Wizard #61–#125 →</a></p>
         </div>
       </div>
     </article>`;
@@ -620,9 +642,9 @@ function renderSources() {
 }
 
 function route() {
-  const m = location.hash.match(/^#issue-(\d+)(-letters)?$/), todd = location.hash === "#todd", wiz = location.hash === "#wizard", src = location.hash === "#sources";
-  $("#mast").hidden = !!m || todd || wiz || src;
-  if (m) renderIssue(+m[1], !!m[2]); else if (todd) renderTodd(); else if (wiz) renderWizard(); else if (src) renderSources(); else renderIndex();
+  const m = location.hash.match(/^#issue-(\d+)(-letters)?$/), todd = location.hash === "#todd", wiz = location.hash === "#wizard", src = location.hash === "#sources", tl = location.hash === "#todd-letters";
+  $("#mast").hidden = !!m || todd || wiz || src || tl;
+  if (m) renderIssue(+m[1], !!m[2]); else if (todd) renderTodd(); else if (wiz) renderWizard(); else if (src) renderSources(); else if (tl) renderToddLetters(); else renderIndex();
 }
 renderFacts();
 document.addEventListener("click", e => {
