@@ -164,6 +164,7 @@ async function loadAll(limit = 4) {
   state.allLoaded = true;
   renderFacts();
   if (!location.hash || location.hash === "#") renderBody();
+  else if (location.hash === "#todd") renderTodd(false);   // fill in the column titles
 }
 // ---- Helpers ------------------------------------------------------------
 const $ = (s, el = document) => el.querySelector(s);
@@ -354,11 +355,12 @@ function showMatches(first) {
   if (first) go(0); else $("#hl-pos").textContent = `${marks.length} match${marks.length === 1 ? "" : "es"}`;
 }
 
-function renderIssue(n) {
+function renderIssue(n, toLetters = false) {   // toLetters: #issue-N-letters, scroll to the letters
   const i = byNo(n);
   if (!i) { location.hash = ""; return; }
   document.title = `Wizard #${i.no} · E.G.O. archive`;
   const prev = byNo(n - 1), next = byNo(n + 1);
+  let scrolledToLetters = false;
   const draw = first => {
     const egoText = i.egoPages.flatMap(p => p.paras);
     const letterText = i.letterPages.flatMap(p => p.paras);
@@ -372,7 +374,7 @@ function renderIssue(n) {
     }
     let letters = "";
     if (i.loaded && i.letterPages.length) {
-      letters = `<div class="letters"><h3>Letters in this issue</h3>` +
+      letters = `<div class="letters" id="letters"><h3>Letters in this issue</h3>` +
         (!i.loaded ? loading : letterText.length ? `<div class="column">${paras(letterText)}</div>` : `<p class="pending">None of the letters in this issue mention Todd or E.G.O., so they aren't transcribed. The Magic Words pages are with the scans.</p>`) + `</div>`;
     }
     $("#app").innerHTML = `
@@ -395,7 +397,7 @@ function renderIssue(n) {
         <div class="text">
           ${column}
           ${letters}
-          ${answers ? `<div class="letters"><h3>Responses printed in #${next.no}</h3><p><a href="#issue-${next.no}">Read the letters in Wizard #${next.no} →</a></p></div>` : ""}
+          ${answers ? `<div class="letters"><h3>Responses printed in #${next.no}</h3><p><a href="#issue-${next.no}-letters">Read the letters in Wizard #${next.no} →</a></p></div>` : ""}
         </div>
       </div>
       <nav class="nav">
@@ -406,13 +408,18 @@ function renderIssue(n) {
     $("#back").onclick = () => { location.hash = ""; };
     if (prev) $("#prev").onclick = () => { location.hash = "issue-" + prev.no; };
     if (next) $("#next").onclick = () => { location.hash = "issue-" + next.no; };
-    if (first) window.scrollTo(0, 0);
-    showMatches(first);
+    if (first && !toLetters) window.scrollTo(0, 0);
+    showMatches(first && !toLetters);
+    if (toLetters && !scrolledToLetters && $("#letters")) {
+      // wait for the web fonts: until they load, the column text above is a different height
+      scrolledToLetters = true;
+      document.fonts.ready.then(() => requestAnimationFrame(() => { const l = $("#letters"); if (l) l.scrollIntoView({ block: "start" }); }));
+    }
   };
   draw(true);
   const pending = [loadIssue(i)];
   if (next) pending.push(loadIssue(next));   // so the "responses printed in #N+1" link can appear
-  if (!i.loaded || (next && !next.loaded)) Promise.all(pending).then(() => { if (location.hash === `#issue-${n}`) draw(false); });
+  if (!i.loaded || (next && !next.loaded)) Promise.all(pending).then(() => { if (location.hash === `#issue-${n}` || location.hash === `#issue-${n}-letters`) draw(false); });
 }
 
 // ---- Profile: Todd McFarlane (#todd) ------------------------------------
@@ -422,21 +429,25 @@ const TODD_LINKS = [
   { src: "Publisher", title: "Image Comics", url: "https://imagecomics.com/" },
   { src: "Wikipedia", title: "Todd McFarlane", url: "https://en.wikipedia.org/wiki/Todd_McFarlane" }
 ];
-const TODD_DATES = [
-  ["1961", "Born March 16 in Calgary, Alberta, Canada."],
-  ["1984", "First published comics work, a back-up story in Epic Comics' Coyote."],
-  ["1985", "Begins drawing Infinity, Inc. for DC Comics."],
-  ["1987", "Draws The Incredible Hulk with writer Peter David, and Batman: Year Two in Detective Comics."],
-  ["1988", "Takes over The Amazing Spider-Man with writer David Michelinie. Venom makes his first full appearance in #300."],
-  ["1990", "Writes and draws the new Spider-Man #1, one of the best-selling comics ever published."],
-  ["1992", "Co-founds Image Comics with six other artists. Spawn #1 sells about 1.7 million copies."],
-  ["1993", "E.G.O. debuts in Wizard #27 (November 1993)."],
-  ["1994", "Launches the toy company that becomes McFarlane Toys."],
-  ["1995", "The final E.G.O. column runs in Wizard #52 (December 1995)."],
-  ["1997", "Spawn reaches the screen as a live-action film and an Emmy-winning HBO animated series."],
-  ["2019", "Spawn #301 makes Spawn the longest-running creator-owned comic series."]
-];
-function renderTodd() {
+// ---- Write the profile text here ------------------------------------------
+// Each heading maps to a list of paragraphs. Paragraphs are HTML, so you can add
+// links, e.g. 'In <a href="#issue-50">Wizard #50</a> he ...'. Write quotes as \' or
+// use backticks. A heading with no paragraphs shows "Not written yet" on the page.
+const TODD_TEXT = {
+  "Who he is": [],
+  "The E.G.O. years": []
+};
+// Key dates: ["year", "what happened"]. The section is hidden while this is empty.
+const TODD_DATES = [];
+const WIZARD_TEXT = {
+  "The magazine": []
+};
+function proseHTML(sections) {
+  return Object.entries(sections).map(([heading, paras]) => `<h3>${esc(heading)}</h3>` + (paras.length
+    ? `<div class="column">${paras.map(t => `<p>${t}</p>`).join("")}</div>`
+    : `<p class="pending">Not written yet.</p>`)).join("");
+}
+function renderTodd(scrollTop = true) {
   document.title = "Todd McFarlane · E.G.O. archive";
   const cols = ISSUES.filter(i => i.kind === "column");
   $("#app").innerHTML = `
@@ -453,25 +464,15 @@ function renderTodd() {
           <section class="links"><h3>Links</h3><ul>${TODD_LINKS.map(linkItem).join("")}</ul></section>
         </div>
         <div class="text">
-          <h3>Who he is</h3>
-          <div class="column">
-            <p>Todd McFarlane was born in Calgary in 1961 and grew up between Canada and California. He played baseball at Eastern Washington University, and when an injury ended his hopes of a baseball career he put everything into drawing, sending samples to publishers until Marvel and DC started giving him work.</p>
-            <p>By the end of the 1980s he was one of the most popular artists in comics. His run on The Amazing Spider-Man, with its spaghetti webbing and contorted poses, redefined how the character looked, and the Spider-Man #1 he wrote and drew in 1990 sold in the millions.</p>
-            <p>In 1992 he left Marvel with Jim Lee, Rob Liefeld, Marc Silvestri, Erik Larsen, Jim Valentino and Whilce Portacio to start Image Comics, where creators owned what they made. His own book, Spawn, was its biggest hit, and he built a toy company, films and an animated series around it.</p>
-          </div>
-          <h3>The E.G.O. years</h3>
-          <div class="column">
-            <p>From November 1993 to December 1995, McFarlane wrote E.G.O. (Everyone's Got Opinions) for Wizard, the magazine most fans read for news, prices and gossip. These were the years when the speculator boom collapsed, publishers fought over distribution, and Image went from upstart to major publisher. He used the column to take shots at speculators and at Marvel, answer his critics, explain how he ran conventions and toys, and talk shop about the comics he loved as a fan.</p>
-          </div>
-          <h3>Key dates</h3>
-          <ul class="timeline">${TODD_DATES.map(([y, t]) => `<li><b>${y}</b><span>${esc(t)}</span></li>`).join("")}</ul>
+          ${proseHTML(TODD_TEXT)}
+          ${TODD_DATES.length ? `<h3>Key dates</h3><ul class="timeline">${TODD_DATES.map(([y, t]) => `<li><b>${esc(y)}</b><span>${t}</span></li>`).join("")}</ul>` : ""}
           <h3>His E.G.O. columns</h3>
           <ul class="col-list">${cols.map(i => `<li><a href="#issue-${i.no}">Wizard #${i.no}${i.title ? ": " + esc(i.title) : ""}</a><br><span>${i.month} ${i.year}</span></li>`).join("")}</ul>
         </div>
       </div>
     </article>`;
   $("#back").onclick = () => { location.hash = ""; };
-  window.scrollTo(0, 0);
+  if (scrollTop) window.scrollTo(0, 0);
 }
 
 // ---- Profile: Wizard magazine (#wizard) ---------------------------------
@@ -511,12 +512,7 @@ function renderWizard() {
           <section class="links"><h3>Links</h3><ul>${WIZARD_LINKS.map(linkItem).join("")}</ul></section>
         </div>
         <div class="text">
-          <h3>The magazine</h3>
-          <div class="column">
-            <p>Wizard: The Guide to Comics was started by Gareb Shamus, whose family ran a comic and sports card store in New York. The first issue, dated September 1991, had a Todd McFarlane cover of Spider-Man in a wizard's robe and an interview with McFarlane inside. In his E.G.O. column for <a href="#issue-50">Wizard #50</a>, McFarlane remembers drawing it.</p>
-            <p>Wizard arrived just as comics were booming, and it became the magazine fans read every month: news, interviews, previews, a price guide that told collectors what their books were worth, top ten lists of the hottest writers and artists, and a letters page called Magic Words. It was loud, jokey and fan-focused, and for a few years it was where the industry argued with itself in public.</p>
-            <p>That made it the right home for E.G.O., where McFarlane said what he thought about the business from 1993 to 1995. Wizard Press later spun off other magazines and ran the Wizard World conventions, and the print magazine ended in 2011.</p>
-          </div>
+          ${proseHTML(WIZARD_TEXT)}
           <h3>Credits</h3>
           <dl class="credits">${WIZARD_CREDITS.map(([role, names, note]) => `<dt>${esc(role)}</dt><dd>${esc(names)}${note ? ` <span>(${esc(note)})</span>` : ""}</dd>`).join("")}</dl>
           <p class="note">From the staff boxes printed in Wizard #32 to #52, the issues that carried E.G.O. Staff changed from month to month, so not everyone listed worked on every issue. Missing someone? Use Submit a correction at the bottom of the page.</p>
@@ -528,14 +524,17 @@ function renderWizard() {
 }
 
 function route() {
-  const m = location.hash.match(/^#issue-(\d+)$/), todd = location.hash === "#todd", wiz = location.hash === "#wizard";
+  const m = location.hash.match(/^#issue-(\d+)(-letters)?$/), todd = location.hash === "#todd", wiz = location.hash === "#wizard";
   $("#mast").hidden = !!m || todd || wiz;
-  if (m) renderIssue(+m[1]); else if (todd) renderTodd(); else if (wiz) renderWizard(); else renderIndex();
+  if (m) renderIssue(+m[1], !!m[2]); else if (todd) renderTodd(); else if (wiz) renderWizard(); else renderIndex();
 }
 renderFacts();
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-correct]");
-  if (b) openForm(b.dataset.correct ? Number(b.dataset.correct) : null);
+  if (!b) return;
+  // no issue on the button: use the issue being viewed, if any
+  const viewing = location.hash.match(/^#issue-(\d+)/);
+  openForm(b.dataset.correct ? Number(b.dataset.correct) : viewing ? Number(viewing[1]) : null);
 });
 $("#fix-issue").innerHTML = `<option value="">General / not about one issue</option>` +
   ISSUES.map(i => `<option value="${i.no}">Wizard #${i.no} (${i.month.slice(0,3)} ${i.year})</option>`).join("");

@@ -34,7 +34,7 @@ Usage:
 Per page it writes, into the output folder:
   NAME.txt          title, then the column text, one paragraph per blank-line block
   NAME.review.txt   what to check: shaky words, joins, left-out text
-  NAME.json         the same text plus confidence data, for the database
+  NAME.json         the same text plus confidence data, for reference
   NAME.debug.png    (with --debug) the page with boxes colored by what each line was taken for
                     green = body, red = title, blue = other text, gray = ignored, magenta = drop cap
 Name the page images so they say which issue they belong to (e.g. wizard-027-ego-1.png),

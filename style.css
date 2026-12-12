@@ -145,6 +145,10 @@ mark.current { outline: 2px solid var(--accent); outline-offset: 1px; }
 .column { font-family: var(--read); font-size: 18px; line-height: 1.65; max-width: 66ch; }
 .column p { margin: 0 0 1em; }
 .pending { font-family: var(--read); font-style: italic; color: var(--muted); border-left: 3px solid var(--rule); padding: 4px 0 4px 14px; margin: 0 0 28px; max-width: 60ch; }
+#letters { scroll-margin-top: 16px; }
+/* No scroll anchoring on reading pages: sidebar scans loading after a jump to #letters
+   would otherwise nudge the page off the heading. */
+.reader { overflow-anchor: none; }
 .letters { margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--rule); }
 .reader.profile { padding-bottom: 40px; }
 .profile h3 { font: 700 13px var(--narrow); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 32px 0 10px; }

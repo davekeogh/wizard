@@ -17,9 +17,8 @@ We all know who Todd McFarlane is, right? He's one of the founders of Image Comi
  - Cover and article image from every issue (PNG)
  - A section for letter responses only if we find something
  - OCR capture of every article, with human editing by David Keogh
- - Linkify all important terms like Todd McFarlane, Spawn, Image Comics, etc. to Wikipedia or official websites
- - Add all info to a searchable database (SQLite and plain text)
- - Create a form for any corrections to the database or general feedback
+ - Make the articles searchable
+ - Create a form for corrections or general feedback
  - Wizard magazine profile page with credits to contributors to classic issues
  - Sources page, give credit to the Internet Archive
  - Commit everything to GitHub
