@@ -228,12 +228,24 @@ function renderIndex() {
   const app = $("#app");
   app.innerHTML = `
     <div class="bar">
-      <div class="search"><input id="q" type="search" placeholder="Search the columns and letters (e.g. Spawn, Image, creator rights)" aria-label="Search the archive" value="${esc(state.q)}"></div>
+      <div class="search"><input id="q" type="search" placeholder="Search the columns and letters (e.g. Spawn, Image, creator rights)" aria-label="Search the archive" value="${esc(state.q)}"><button type="button" class="search-x" id="q-x" aria-label="Clear the search and go back"${state.q ? "" : " hidden"}>✕</button></div>
       <div class="count" id="count"></div>
     </div>
     <div id="body"></div>`;
   const q = $("#q");
-  q.addEventListener("input", () => { state.q = q.value; renderBody(); });
+  const x = $("#q-x");
+  let before = null;   // where the grid was scrolled to before the search started
+  q.addEventListener("input", () => {
+    if (!state.q && q.value) before = window.scrollY;
+    state.q = q.value; x.hidden = !state.q; renderBody();
+  });
+  const clear = () => {
+    q.value = state.q = ""; x.hidden = true; renderBody();
+    q.focus({ preventScroll: true });
+    if (before !== null) { window.scrollTo(0, before); before = null; }
+  };
+  x.addEventListener("click", clear);
+  q.addEventListener("keydown", e => { if (e.key === "Escape" && state.q) { e.preventDefault(); clear(); } });
   renderBody();
 }
 
