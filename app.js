@@ -440,31 +440,37 @@ const TODD_LINKS = [
   { src: "Publisher", title: "Image Comics", url: "https://imagecomics.com/" },
   { src: "Wikipedia", title: "Todd McFarlane", url: "https://en.wikipedia.org/wiki/Todd_McFarlane" }
 ];
-// ---- Write the profile text here ------------------------------------------
-// Each heading maps to a list of paragraphs. Paragraphs are HTML, so you can add
-// links, e.g. 'In <a href="#issue-50">Wizard #50</a> he ...'. Write quotes as \' or
-// use backticks. A heading with no paragraphs shows "Not written yet" on the page.
-const TODD_TEXT = {
-  "Who he is": [],
-  "The E.G.O. years": []
-};
-// Key dates: ["year", "what happened"]. The section is hidden while this is empty.
-const TODD_DATES = [];
-const WIZARD_TEXT = {
-  "The magazine": []
-};
-function proseHTML(sections) {
-  return Object.entries(sections).map(([heading, paras]) => `<h3>${esc(heading)}</h3>` + (paras.length
-    ? `<div class="column">${paras.map(t => `<p>${t}</p>`).join("")}</div>`
+// ---- Written text: content/*.md -------------------------------------------
+// All the site's own writing is in Markdown files in content/, turned into HTML by
+// Marked (js/marked.min.js). Links: [Todd McFarlane](#todd), [Wizard #49](#issue-49),
+// [Image](https://imagecomics.com/). Italics: *Spawn*. Bold: **Rights.**
+//   home.md, footer.md, todd-letters.md, notes.md   the text as it is (## headings allowed)
+//   todd.md, wizard.md, sources.md        sections, each starting with a "## Heading" line.
+//       A section with nothing under its heading shows "Not written yet".
+const CONTENT_DIR = "content/";
+const content = {};
+const mdHTML = md => marked.parse(md || "");
+function sections(md) {   // "## Heading" sections -> [{ heading, body }]
+  return (md || "").split(/^##\s+/m).slice(1).map(part => {
+    const [first, ...rest] = part.split("\n");
+    return { heading: first.trim(), body: rest.join("\n").trim() };
+  });
+}
+const CONTENT = Promise.all(["home", "footer", "todd-letters", "todd", "wizard", "sources", "notes"].map(name =>
+  getText(`${CONTENT_DIR}${name}.md`).then(t => { content[name] = t || ""; })
+)).then(() => {
+  $("#home-intro").innerHTML = mdHTML(content.home);
+  $("#foot-text").innerHTML = mdHTML(content.footer);
+});
+function proseHTML(md) {
+  return sections(md).map(({ heading, body }) => `<h3>${esc(heading)}</h3>` + (body
+    ? `<div class="column">${mdHTML(body)}</div>`
     : `<p class="pending">Not written yet.</p>`)).join("");
 }
 // ---- Todd in the letters after E.G.O. -------------------------------------------
 // Letters and editor's notes about Todd in Wizard's "Magic Words" after the column ended,
 // typed from the scans. page: the scan in img/. Each item: from (writer, as printed),
 // text (paragraphs), reply (Wizard's answer). An item with no from is an editor's note.
-// Introduction at the top of the "Todd in the letters" page: a list of paragraphs (HTML,
-// like the profiles). Until it has one, the page shows "Not written yet".
-const TODD_LETTERS_INTRO = ["Letters from readers referring to Todd McFarlane or the E.G.O. column, or letters from Todd himself, printed in Wizard after the column ended. The letters are transcribed from the scans, and the editor's replies are included. The letters are sorted by issue number, not by date received."];
 const TODD_LETTERS = [
   { no: 61, date: "September 1996", page: "wizard-061-p013", items: [
     { text: ["So there you have it. The real story. I’d like to hear what Mr. McFarlane thinks now that I’ve uncovered the secret of his best-selling comic book!"],
@@ -528,7 +534,7 @@ function renderToddLetters() {
         <div class="sub"><span>Wizard #${TODD_LETTERS[0].no}–#${TODD_LETTERS.at(-1).no}</span><span>${TODD_LETTERS[0].date} – ${TODD_LETTERS.at(-1).date}</span></div>
       </header>
       <div class="text">
-        ${TODD_LETTERS_INTRO.length ? `<div class="column tl-intro">${TODD_LETTERS_INTRO.map(t => `<p>${t}</p>`).join("")}</div>` : `<p class="pending tl-intro">Not written yet.</p>`}
+        ${content["todd-letters"] ? `<div class="column tl-intro">${mdHTML(content["todd-letters"])}</div>` : `<p class="pending tl-intro">Not written yet.</p>`}
         <div class="letters later tl">${toddLettersHTML()}</div>
       </div>
     </article>`;
@@ -552,8 +558,7 @@ function renderTodd(scrollTop = true) {
           <section class="links"><h3>Links</h3><ul>${TODD_LINKS.map(linkItem).join("")}</ul></section>
         </div>
         <div class="text">
-          ${proseHTML(TODD_TEXT)}
-          ${TODD_DATES.length ? `<h3>Key dates</h3><ul class="timeline">${TODD_DATES.map(([y, t]) => `<li><b>${esc(y)}</b><span>${t}</span></li>`).join("")}</ul>` : ""}
+          ${proseHTML(content.todd)}
           <h3>His E.G.O. columns</h3>
           <ul class="col-list">${cols.map(i => `<li><a href="#issue-${i.no}">Wizard #${i.no}${i.title ? ": " + esc(i.title) : ""}</a><br><span>${i.month} ${i.year}</span></li>`).join("")}</ul>
           <h3>Todd in the letters after E.G.O.</h3>
@@ -602,7 +607,7 @@ function renderWizard() {
           <section class="links"><h3>Links</h3><ul>${WIZARD_LINKS.map(linkItem).join("")}</ul></section>
         </div>
         <div class="text">
-          ${proseHTML(WIZARD_TEXT)}
+          ${proseHTML(content.wizard)}
           <h3>Credits</h3>
           <dl class="credits">${WIZARD_CREDITS.map(([role, names, note]) => `<dt>${esc(role)}</dt><dd>${esc(names)}${note ? ` <span>(${esc(note)})</span>` : ""}</dd>`).join("")}</dl>
           <p class="note">From the staff boxes printed in Wizard #32 to #52, the issues that carried E.G.O. Staff changed from month to month, so not everyone listed worked on every issue. Missing someone? Use Submit a correction at the bottom of the page.</p>
@@ -614,10 +619,6 @@ function renderWizard() {
 }
 
 // ---- Sources -----------------------------------------------------------------
-// Write the page text here, as with the profiles. A heading with no paragraphs shows "Not written yet".
-const SOURCES_TEXT = {
-  "About the sources": []
-};
 const SOURCES = [
   { src: "Internet Archive", title: "Wizard Magazine collection (the scans of #27–#52)", url: "https://archive.org/details/wizard-magazine" },
   { src: "Cartoonist Kayfabe · YouTube", title: "Ed Piskor and Jim Rugg's Wizard videos", url: "https://www.youtube.com/@CartoonistKayfabe" },
@@ -635,7 +636,7 @@ function renderSources() {
         <h2>Sources</h2>
       </header>
       <div class="text">
-        ${proseHTML(SOURCES_TEXT)}
+        ${proseHTML(content.sources)}
         <section class="links"><h3>Sources used</h3><ul>${SOURCES.map(linkItem).join("")}</ul></section>
       </div>
     </article>`;
@@ -643,10 +644,27 @@ function renderSources() {
   window.scrollTo(0, 0);
 }
 
-function route() {
-  const m = location.hash.match(/^#issue-(\d+)(-letters)?$/), todd = location.hash === "#todd", wiz = location.hash === "#wizard", src = location.hash === "#sources", tl = location.hash === "#todd-letters";
-  $("#mast").hidden = !!m || todd || wiz || src || tl;
-  if (m) renderIssue(+m[1], !!m[2]); else if (todd) renderTodd(); else if (wiz) renderWizard(); else if (src) renderSources(); else if (tl) renderToddLetters(); else renderIndex();
+// ---- Notes (#notes): content/notes.md -----------------------------------------
+function renderNotes() {
+  document.title = "Notes · E.G.O. archive";
+  $("#app").innerHTML = `
+    <article class="reader profile sources">
+      <button class="back" id="back">← All issues</button>
+      <header>
+        <div class="kicker">About this archive</div>
+        <h2>Notes</h2>
+      </header>
+      <div class="text">${content.notes.trim() ? `<div class="column notes">${mdHTML(content.notes)}</div>` : `<p class="pending">Not written yet.</p>`}</div>
+    </article>`;
+  $("#back").onclick = () => { location.hash = ""; };
+  window.scrollTo(0, 0);
+}
+
+function route() { CONTENT.then(routeNow); }
+function routeNow() {
+  const m = location.hash.match(/^#issue-(\d+)(-letters)?$/), todd = location.hash === "#todd", wiz = location.hash === "#wizard", src = location.hash === "#sources", tl = location.hash === "#todd-letters", notes = location.hash === "#notes";
+  $("#mast").hidden = !!m || todd || wiz || src || tl || notes;
+  if (m) renderIssue(+m[1], !!m[2]); else if (todd) renderTodd(); else if (wiz) renderWizard(); else if (src) renderSources(); else if (tl) renderToddLetters(); else if (notes) renderNotes(); else renderIndex();
 }
 renderFacts();
 document.addEventListener("click", e => {

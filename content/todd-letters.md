@@ -1,0 +1,1 @@
+Letters from readers referring to Todd McFarlane or the E.G.O. column; or letters from Todd himself. The letters are transcribed from the scans, and the editor's replies are included when possible. The letters are sorted by issue number, not by date received.

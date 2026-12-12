@@ -16,18 +16,15 @@
     <div class="kicker">Wizard: The Guide to Comics · 1993–1995</div>
     <h1>E.G.O<span class="dot">.</span></h1>
     <p class="expand">Everyone's Got Opinions · Todd McFarlane</p>
-    <p class="intro">The complete archive of Todd McFarlane's E.G.O. column from Wizard magazine. <a href="#wizard">Wizard</a> was one of the primary places for comic book discourse during the 90s, before the internet became pervasive. Todd provided his mostly unfiltered commentary on a variety of aspects of the comic book industry during one of its most momentous periods. His column also generated feedback from his peers on occasion, so we've included that too when possible.</p>
-    <p class="intro">We all know who <a href="#todd">Todd McFarlane</a> is, right? He's one of the founders of Image Comics, creator of Spawn, and he drew some of the coolest Spider-Man comics of all time before that too.</p>
+    <div id="home-intro"></div>
     <div class="facts" id="facts"></div>
   </section>
 
   <main id="app"></main>
 
   <footer>
-    <p><strong>Rights.</strong> All text and images are the property of their respective owners, including Todd McFarlane and Wizard magazine. This is a non-commercial archival project. Any material will be removed at the owner's request.</p>
-    <p><strong>AI disclosure.</strong> All additional writing is done by David Keogh. Text was captured from the PDFs with Tesseract OCR. AI was used to help write the OCR scripts and to develop the website.</p>
-    <p><strong>Corrections.</strong> All text has been read and edited by David Keogh. There may be some errors in the text. Any corrections are welcome.</p>
-    <p class="foot-actions"><button class="btn" data-correct="">Submit a correction</button> <span class="foot-links"><a href="#todd">About Todd McFarlane</a> · <a href="#wizard">About Wizard</a> · <a href="#sources">Sources</a></span></p>
+    <div class="foot-text" id="foot-text"></div>
+    <p class="foot-actions"><button class="btn" data-correct="">Submit a correction</button> <span class="foot-links"><a href="#todd">About Todd McFarlane</a> · <a href="#wizard">About Wizard</a> · <a href="#sources">Sources</a> · <a href="#notes">Notes</a></span></p>
   </footer>
 </div>
 
@@ -72,6 +69,7 @@
 </dialog>
 
 <button class="to-top link-btn" id="to-top" hidden aria-label="Back to the top of the page">↑ Top</button>
+<script src="js/marked.min.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
