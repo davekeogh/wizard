@@ -527,16 +527,21 @@ function toddLettersHTML() {
 function renderToddLetters() {
   document.title = "Todd in the letters after E.G.O. · E.G.O. archive";
   $("#app").innerHTML = `
-    <article class="reader profile sources">
+    <article class="reader profile tl-page">
       <button class="back" id="back">← All issues</button>
       <header>
         <div class="kicker">After E.G.O.</div>
         <h2>Todd in the letters</h2>
         <div class="sub"><span>Wizard #${TODD_LETTERS[0].no}–#${TODD_LETTERS.at(-1).no}</span><span>${TODD_LETTERS[0].date} – ${TODD_LETTERS.at(-1).date}</span></div>
       </header>
+      <div class="layout">
+      <div class="scans">
+        ${TODD_LETTERS.map(e => `<figure><a href="img/${e.page}.webp" target="_blank" rel="noopener" data-zoom="Wizard #${e.no}, ${e.date}" aria-label="Open the Wizard #${e.no} page full size"><div class="pagebox"><img src="img/${e.page}.webp" alt="Wizard #${e.no} letters page scan" loading="lazy"></div></a><figcaption>Wizard #${e.no} · ${e.date}</figcaption></figure>`).join("")}
+      </div>
       <div class="text">
         ${content["todd-letters"] ? `<div class="column tl-intro">${mdHTML(content["todd-letters"])}</div>` : `<p class="pending tl-intro">Not written yet.</p>`}
         <div class="letters later tl">${toddLettersHTML()}</div>
+      </div>
       </div>
     </article>`;
   $("#back").onclick = () => { location.hash = ""; };
@@ -715,8 +720,9 @@ document.addEventListener("click", e => {
   const a = e.target.closest("a[data-zoom]");
   if (!a || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
   e.preventDefault();
-  viewer.list = a.closest("#app") ? [...document.querySelectorAll("#app a[data-zoom]")] : [a];   // the masthead cover opens on its own
-  showImage(viewer.list.indexOf(a));
+  const all = a.closest("#app") ? [...document.querySelectorAll("#app a[data-zoom]")] : [a];   // the masthead cover opens on its own
+  viewer.list = all.filter((x, k) => all.findIndex(y => y.getAttribute("href") === x.getAttribute("href")) === k);   // each image once
+  showImage(viewer.list.findIndex(x => x.getAttribute("href") === a.getAttribute("href")));
   $("#viewer").showModal();
 });
 $("#v-prev").onclick = () => showImage(viewer.at - 1);
