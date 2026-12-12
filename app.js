@@ -113,7 +113,7 @@ for (let n = 27; n <= 52; n++) {
 const imgOK = src => new Promise(res => { const im = new Image(); im.onload = () => res(true); im.onerror = () => res(false); im.src = src; });
 async function getText(src) {
   try {
-    const r = await fetch(src);
+    const r = await fetch(src, { cache: "no-cache" });   // check with the server, so a push shows at once
     if (!r.ok) return null;
     const t = await r.text();
     return /^\s*<(!doctype|html)/i.test(t) ? null : t;   // a server's "not found" page, not a text file
@@ -132,7 +132,7 @@ function parseText(raw, kind, k) {
 }
 // pages.json (made by make_manifest.py) lists which pages each issue has, so the site
 // doesn't have to ask for page 1, 2, 3... until one is missing. Without it, it probes.
-const MANIFEST = fetch("pages.json").then(r => r.ok ? r.json() : null).catch(() => null);
+const MANIFEST = fetch("pages.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : null).catch(() => null);
 async function discover(i, kind) {
   const out = [];
   const manifest = await MANIFEST;
