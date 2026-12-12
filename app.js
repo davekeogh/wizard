@@ -1,4 +1,24 @@
 // ---- Data ---------------------------------------------------------------
+// ---- Wording used in more than one place: change it here --------------------
+const WORDS = {
+  back: "← All issues",
+  notWritten: "Not written yet.",
+  fixNote: "Notice any errors? Submit them to improve the archive.",
+  fixButton: "Submit a correction",
+  afterEgo: "After E.G.O.",
+  toddLetters: "Todd in the letters",
+  aboutArchive: "About this archive",
+};
+const SRC = { kayfabe: "Cartoonist Kayfabe · YouTube", archive: "Internet Archive", wikipedia: "Wikipedia" };
+const WIKI_WIZARD = { src: SRC.wikipedia, title: "Wizard (magazine)", url: "https://en.wikipedia.org/wiki/Wizard_(magazine)" };
+const backButton = () => `<button class="back" id="back">${WORDS.back}</button>`;
+const notWritten = (cls = "") => `<p class="pending${cls ? " " + cls : ""}">${WORDS.notWritten}</p>`;
+const sideFix = (no = "") => `<section class="side-fix"><p>${WORDS.fixNote}</p><button class="btn" data-correct="${no}">${WORDS.fixButton}</button></section>`;
+function wireBack(scrollTop = true) {   // after drawing a page: the back button, and start at the top
+  $("#back").onclick = () => { location.hash = ""; };
+  if (scrollTop) window.scrollTo(0, 0);
+}
+
 const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
 const NOTES = {
   27: "First E.G.O. column. Gatefold cover by Jim Lee (WildC.A.T.S.).",
@@ -38,7 +58,7 @@ const KAYFABE = {
   52: [["vIfKMTBRUe4", "Wizard 52, December 1995, X-Files, Pitt, Alan Moore, Batman"]]
 };
 const kayfabe = n => (KAYFABE[n] || []).map(([id, title]) =>
-  ({ kind: "video", src: "Cartoonist Kayfabe · YouTube", title, id, url: `https://www.youtube.com/watch?v=${id}` }));
+  ({ kind: "video", src: SRC.kayfabe, title, id, url: `https://www.youtube.com/watch?v=${id}` }));
 // Other links, per issue: { src, title, url, note? }. Kayfabe videos are added from KAYFABE above.
 // Letters about a column printed after the run ended (shown on that column's page).
 // text: the letter, then from and reply as printed.
@@ -248,10 +268,10 @@ function renderBody() {
         <div class="meta">${status(i)}${badge(i)}</div>
       </button>`).join("")}</div></section>`;
   }).join("") || `<p class="empty">No issues match this filter.</p>`;
-  if (state.filter === "all") body.insertAdjacentHTML("beforeend", `<section class="year"><h2>After E.G.O.<span>1996–2002</span></h2><div class="grid">
-      <button class="issue" data-go="todd-letters" aria-label="Open Todd in the letters after E.G.O.">
+  if (state.filter === "all") body.insertAdjacentHTML("beforeend", `<section class="year"><h2>${WORDS.afterEgo}<span>1996–2002</span></h2><div class="grid">
+      <button class="issue" data-go="todd-letters" aria-label="Open ${WORDS.toddLetters}">
         <div class="cover"><img src="img/wizard-077-p019-sm.webp" alt="Wizard #77 letters page with Todd McFarlane's letter" loading="lazy"></div>
-        <div class="meta"><b>Todd in the letters</b></div>
+        <div class="meta"><b>${WORDS.toddLetters}</b></div>
         <div class="meta"><span>${TODD_LETTERS.length} pages · #${TODD_LETTERS[0].no}–#${TODD_LETTERS.at(-1).no}</span></div>
       </button></div></section>`);
   body.querySelectorAll(".issue").forEach(b => b.addEventListener("click", () => { location.hash = b.dataset.go || "issue-" + b.dataset.no; }));
@@ -388,7 +408,7 @@ function renderIssue(n, toLetters = false) {   // toLetters: #issue-N-letters, s
     }
     $("#app").innerHTML = `
     <article class="reader">
-      <button class="back" id="back">← All issues</button>
+      ${backButton()}
       <header>
         <div class="kicker">E.G.O. column</div>
         <h2>Wizard #${i.no}${i.title ? ": " + hl(esc(i.title)) : ""}</h2>
@@ -403,7 +423,7 @@ function renderIssue(n, toLetters = false) {   // toLetters: #issue-N-letters, s
           ${(LATER[i.no] || []).map(r => `<figure><a href="${r.img}" target="_blank" rel="noopener" data-zoom="Letters page · Wizard #${r.no}, ${r.date}" aria-label="Open the Wizard #${r.no} letters page full size"><div class="pagebox"><img src="${r.img}" alt="Wizard #${r.no} letters page scan" loading="lazy"></div></a><figcaption>Letters page · Wizard #${r.no}</figcaption></figure>`).join("")}
           <span class="source"><a href="${i.source}" target="_blank" rel="noopener">Source scan (Internet Archive)</a></span>
           ${linksHTML(i)}
-          <section class="side-fix"><p>Spot any errors? Thanks, submit them to improve the archive.</p><button class="btn" data-correct="${i.no}">Submit a correction</button></section>
+          ${sideFix(i.no)}
         </div>
         <div class="text">
           ${column}
@@ -417,7 +437,7 @@ function renderIssue(n, toLetters = false) {   // toLetters: #issue-N-letters, s
         <button id="next" ${next ? "" : "disabled"}>#${next ? next.no : ""} →</button>
       </nav>
     </article>`;
-    $("#back").onclick = () => { location.hash = ""; };
+    wireBack(false);
     if (prev) $("#prev").onclick = () => { location.hash = "issue-" + prev.no; };
     if (next) $("#next").onclick = () => { location.hash = "issue-" + next.no; };
     if (first && !toLetters) window.scrollTo(0, 0);
@@ -466,12 +486,13 @@ const CONTENT = Promise.all(["home", "footer", "todd-letters", "todd", "wizard",
 function proseHTML(md) {
   return sections(md).map(({ heading, body }) => `<h3>${esc(heading)}</h3>` + (body
     ? `<div class="column">${mdHTML(body)}</div>`
-    : `<p class="pending">Not written yet.</p>`)).join("");
+    : notWritten())).join("");
 }
 // ---- Todd in the letters after E.G.O. -------------------------------------------
 // Letters and editor's notes about Todd in Wizard's "Magic Words" after the column ended,
 // typed from the scans. page: the scan in img/. Each item: from (writer, as printed),
 // text (paragraphs), reply (Wizard's answer). An item with no from is an editor's note.
+const letterLabel = e => `Wizard #${e.no}, ${e.date}`;
 const TODD_LETTERS = [
   { no: 61, date: "September 1996", page: "wizard-061-p013", items: [
     { text: ["So there you have it. The real story. I’d like to hear what Mr. McFarlane thinks now that I’ve uncovered the secret of his best-selling comic book!"],
@@ -520,39 +541,38 @@ const TODD_LETTERS = [
 ];
 function toddLettersHTML() {
   return TODD_LETTERS.map(e => `<div class="tl-entry">
-      <p class="later-src">Wizard #${e.no}, ${e.date} · <a href="img/${e.page}.webp" target="_blank" rel="noopener" data-zoom="Wizard #${e.no}, ${e.date}">See the page</a></p>
+      <p class="later-src">${letterLabel(e)} · <a href="img/${e.page}.webp" target="_blank" rel="noopener" data-zoom="${letterLabel(e)}">See the page</a></p>
       ${e.items.map(it => `<div class="column">${it.note ? `<p class="tl-note">${esc(it.note)}</p>` : ""}${it.text.map(t => `<p>${esc(t)}</p>`).join("")}${it.from ? `<p class="from">${esc(it.from)}</p>` : ""}${(it.reply || []).map(t => `<p class="reply">${esc(t)}</p>`).join("")}</div>`).join("")}
     </div>`).join("");
 }
 function renderToddLetters() {
-  document.title = "Todd in the letters after E.G.O. · E.G.O. archive";
+  document.title = `${WORDS.toddLetters} · E.G.O. archive`;
   $("#app").innerHTML = `
     <article class="reader profile tl-page">
-      <button class="back" id="back">← All issues</button>
+      ${backButton()}
       <header>
-        <div class="kicker">After E.G.O.</div>
-        <h2>Todd in the letters</h2>
+        <div class="kicker">${WORDS.afterEgo}</div>
+        <h2>${WORDS.toddLetters}</h2>
         <div class="sub"><span>Wizard #${TODD_LETTERS[0].no}–#${TODD_LETTERS.at(-1).no}</span><span>${TODD_LETTERS[0].date} – ${TODD_LETTERS.at(-1).date}</span></div>
       </header>
       <div class="layout">
       <div class="scans">
-        ${TODD_LETTERS.map(e => `<figure><a href="img/${e.page}.webp" target="_blank" rel="noopener" data-zoom="Wizard #${e.no}, ${e.date}" aria-label="Open the Wizard #${e.no} page full size"><div class="pagebox"><img src="img/${e.page}.webp" alt="Wizard #${e.no} letters page scan" loading="lazy"></div></a><figcaption>Wizard #${e.no} · ${e.date}</figcaption></figure>`).join("")}
+        ${TODD_LETTERS.map(e => `<figure><a href="img/${e.page}.webp" target="_blank" rel="noopener" data-zoom="${letterLabel(e)}" aria-label="Open the Wizard #${e.no} page full size"><div class="pagebox"><img src="img/${e.page}.webp" alt="Wizard #${e.no} letters page scan" loading="lazy"></div></a><figcaption>Wizard #${e.no} · ${e.date}</figcaption></figure>`).join("")}
       </div>
       <div class="text">
-        ${content["todd-letters"] ? `<div class="column tl-intro">${mdHTML(content["todd-letters"])}</div>` : `<p class="pending tl-intro">Not written yet.</p>`}
+        ${content["todd-letters"] ? `<div class="column tl-intro">${mdHTML(content["todd-letters"])}</div>` : notWritten("tl-intro")}
         <div class="letters later tl">${toddLettersHTML()}</div>
       </div>
       </div>
     </article>`;
-  $("#back").onclick = () => { location.hash = ""; };
-  window.scrollTo(0, 0);
+  wireBack();
 }
 function renderTodd(scrollTop = true) {
   document.title = "Todd McFarlane · E.G.O. archive";
   const cols = ISSUES;
   $("#app").innerHTML = `
     <article class="reader profile">
-      <button class="back" id="back">← All issues</button>
+      ${backButton()}
       <header>
         <div class="kicker">Profile</div>
         <h2>Todd McFarlane</h2>
@@ -563,26 +583,25 @@ function renderTodd(scrollTop = true) {
           <figure class="photo"><a href="img/todd-mcfarlane-spawn.webp" target="_blank" rel="noopener" data-zoom="Todd McFarlane at Fan Expo Canada, 2019. Photo: GabboT, CC BY-SA 2.0" aria-label="Open the photo of Todd McFarlane full size"><img src="img/todd-mcfarlane-spawn-sm.webp" srcset="img/todd-mcfarlane-spawn-sm.webp 400w, img/todd-mcfarlane-spawn.webp 800w" sizes="360px" alt="Todd McFarlane at his signing table at Fan Expo Canada, holding up a Spawn comic, with a Spawn banner behind him"></a>
             <figcaption>Todd McFarlane at Fan Expo Canada, 2019. Photo: <a href="https://commons.wikimedia.org/wiki/File:Todd_McFarlane_01_(48685903808).jpg" target="_blank" rel="noopener">GabboT</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener">CC BY-SA 2.0</a>, via Wikimedia Commons</figcaption></figure>
           <section class="links"><h3>Links</h3><ul>${TODD_LINKS.map(linkItem).join("")}</ul></section>
-          <section class="side-fix"><p>Notice any errors? Submit them to improve the archive.</p><button class="btn" data-correct="">Submit a correction</button></section>
+          ${sideFix()}
         </div>
         <div class="text">
           ${proseHTML(content.todd)}
           <h3>His E.G.O. columns</h3>
           <ul class="col-list">${cols.map(i => `<li><a href="#issue-${i.no}">Wizard #${i.no}${i.title ? ": " + esc(i.title) : ""}</a><br><span>${i.month} ${i.year}</span></li>`).join("")}</ul>
-          <h3>Todd in the letters after E.G.O.</h3>
+          <h3>${WORDS.toddLetters} after E.G.O.</h3>
           <p><a href="#todd-letters">Letters and notes about Todd from Wizard #61–#125 →</a></p>
         </div>
       </div>
     </article>`;
-  $("#back").onclick = () => { location.hash = ""; };
-  if (scrollTop) window.scrollTo(0, 0);
+  wireBack(scrollTop);
 }
 
 // ---- Profile: Wizard magazine (#wizard) ---------------------------------
 const WIZARD_LINKS = [
-  { src: "Cartoonist Kayfabe · YouTube", title: "Ed Piskor and Jim Rugg's Wizard rereads", url: "https://www.youtube.com/@CartoonistKayfabe/search?query=wizard%20magazine" },
-  { src: "Wikipedia", title: "Wizard (magazine)", url: "https://en.wikipedia.org/wiki/Wizard_(magazine)" },
-  { src: "Internet Archive", title: "Wizard magazine scans", url: "https://archive.org/search?query=wizard+guide+to+comics" }
+  { src: SRC.kayfabe, title: "Ed Piskor and Jim Rugg's Wizard rereads", url: "https://www.youtube.com/@CartoonistKayfabe/search?query=wizard%20magazine" },
+  WIKI_WIZARD,
+  { src: SRC.archive, title: "Wizard magazine scans", url: "https://archive.org/search?query=wizard+guide+to+comics" }
 ];
 // From the staff boxes printed in Wizard #32-#52 (1994-1995). [role, names, note?]
 const WIZARD_CREDITS = [
@@ -603,7 +622,7 @@ function renderWizard() {
   document.title = "Wizard magazine · E.G.O. archive";
   $("#app").innerHTML = `
     <article class="reader profile">
-      <button class="back" id="back">← All issues</button>
+      ${backButton()}
       <header>
         <div class="kicker">Profile</div>
         <h2>Wizard Magazine</h2>
@@ -613,7 +632,7 @@ function renderWizard() {
         <div class="scans">
           <figure><a href="img/wizard-001-cover.webp" target="_blank" rel="noopener" data-zoom="Wizard #1, September 1991. Cover by Todd McFarlane." aria-label="Open the Wizard #1 cover full size"><div class="cover"><img src="img/wizard-001-cover-sm.webp" srcset="img/wizard-001-cover-sm.webp 400w, img/wizard-001-cover.webp 800w" sizes="360px" alt="Wizard #1 cover, September 1991: Spider-Man in a wizard's robe, drawn by Todd McFarlane"></div></a><figcaption>Wizard #1, September 1991. Cover by Todd McFarlane.</figcaption></figure>
           <section class="links"><h3>Links</h3><ul>${WIZARD_LINKS.map(linkItem).join("")}</ul></section>
-          <section class="side-fix"><p>Spot any errors? Thanks, submit them to improve the archive.</p><button class="btn" data-correct="">Submit a correction</button></section>
+          ${sideFix()}
         </div>
         <div class="text">
           ${proseHTML(content.wizard)}
@@ -623,25 +642,24 @@ function renderWizard() {
         </div>
       </div>
     </article>`;
-  $("#back").onclick = () => { location.hash = ""; };
-  window.scrollTo(0, 0);
+  wireBack();
 }
 
 // ---- Sources -----------------------------------------------------------------
 const SOURCES = [
-  { src: "Internet Archive", title: "Wizard Magazine collection (the scans of #27–#52)", url: "https://archive.org/details/wizard-magazine" },
-  { src: "Cartoonist Kayfabe · YouTube", title: "Ed Piskor and Jim Rugg's Wizard videos", url: "https://www.youtube.com/@CartoonistKayfabe" },
+  { src: SRC.archive, title: "Wizard Magazine collection (the scans of #27–#52)", url: "https://archive.org/details/wizard-magazine" },
+  { src: SRC.kayfabe, title: "Ed Piskor and Jim Rugg's Wizard videos", url: "https://www.youtube.com/@CartoonistKayfabe" },
   { src: CBR_SRC, title: "Starting with Wizard #27 (November 1993)", url: CBR(27, "november-1993") },
-  { src: "Wikipedia", title: "Wizard (magazine)", url: "https://en.wikipedia.org/wiki/Wizard_(magazine)" },
+  WIKI_WIZARD,
   { src: "Tesseract OCR", title: "Used to transcribe the pages", url: "https://github.com/tesseract-ocr/tesseract" }
 ];
 function renderSources() {
   document.title = "Sources · E.G.O. archive";
   $("#app").innerHTML = `
     <article class="reader profile sources">
-      <button class="back" id="back">← All issues</button>
+      ${backButton()}
       <header>
-        <div class="kicker">About this archive</div>
+        <div class="kicker">${WORDS.aboutArchive}</div>
         <h2>Sources</h2>
       </header>
       <div class="text">
@@ -649,8 +667,7 @@ function renderSources() {
         <section class="links"><h3>Sources used</h3><ul>${SOURCES.map(linkItem).join("")}</ul></section>
       </div>
     </article>`;
-  $("#back").onclick = () => { location.hash = ""; };
-  window.scrollTo(0, 0);
+  wireBack();
 }
 
 // ---- Notes (#notes): content/notes.md -----------------------------------------
@@ -658,15 +675,14 @@ function renderNotes() {
   document.title = "Notes · E.G.O. archive";
   $("#app").innerHTML = `
     <article class="reader profile sources">
-      <button class="back" id="back">← All issues</button>
+      ${backButton()}
       <header>
-        <div class="kicker">About this archive</div>
+        <div class="kicker">${WORDS.aboutArchive}</div>
         <h2>Notes</h2>
       </header>
-      <div class="text">${content.notes.trim() ? `<div class="column notes">${mdHTML(content.notes)}</div>` : `<p class="pending">Not written yet.</p>`}</div>
+      <div class="text">${content.notes.trim() ? `<div class="column notes">${mdHTML(content.notes)}</div>` : notWritten()}</div>
     </article>`;
-  $("#back").onclick = () => { location.hash = ""; };
-  window.scrollTo(0, 0);
+  wireBack();
 }
 
 function route() { CONTENT.then(routeNow); }
@@ -695,6 +711,7 @@ $("#fix-copy").onclick = async () => {
   catch (e) { t.focus(); t.select(); $("#fix-copy").textContent = "Selected, press Ctrl+C"; }
 };
 $("#fix-addr").textContent = EMAIL;
+$("#fix-title").textContent = WORDS.fixButton;
 // ---- Image viewer ---------------------------------------------------------
 // Scans and covers open in a full-window viewer instead of a new tab. Links marked
 // data-zoom take part; Ctrl/Cmd/Shift-click or middle-click still open a new tab.
