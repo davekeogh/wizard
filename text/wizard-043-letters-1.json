@@ -1,0 +1,71 @@
+{
+  "source": "images/wizard-043-letters-1.png",
+  "title": "The Retum of Doug",
+  "paragraphs": [
+    "I remember the last time I wrote Magic Words. It must have been over a year ago (Douglas Gold- Stein here, now moved up in rank from mere typist to Production Director). I had just proven to everyone’s satisfaction how Iron Man could single-handedly defeat all the X-Men, and I was getting kinda sick of reading everyone’s theories on how so-and-so was the X-Traitor and it made sense for such-and-such a cockamamie reason. But then my job around these parts changed and I could no longer enjoy the glorious task of handling this letters page. Sigh.",
+    "Recently, Pat McCallum came to me and explained how Jumpin’ Jim McLauchlin was going to be out of state doing an interview this month (That would be the Howard Chaykin interview in this very ish, on page 80.), and needed a replacement writer this month for Magic Words. What the hell, I thought, since Marvel hasn’t touched upon its X-Traitor storyline in a while, we couldn’t possibly still get letters on the subject, so I agreed. I hope I’m doing the right thing.",
+    "Hey, Wizards,",
+    "If Eddie Brock let one rip as Venom, would it just pass on through, dropping half the population of New York like flies, or would everybody catch the lethal protector with a big black bubble on his butt?",
+    "So these are the kinds of letters we’re getting nowadays, huh? I’d have to go with the bubble idea and hope it’s just filled with gas.",
+    "Dear Wizard,",
+    "Why do comic characters age so slowly? I mean, look at heroes like Batman, Superman, and Spider-Man. Mr.",
+    "SILENT BUT",
+    "DEADLY.",
+    "Levi Haske Skandia, MI Fantastic has had that gray strip on the sides of his hair since the comic came out! And look at Bruce Wayne’s servant, Alfred. This guy should be a @* $%@ fossil by now!!",
+    "Chris Bissonette",
+    "Clifton Park, NY Age is pretty weird in comics. Dick Grayson grew up, but Bruce Wayne stayed about the same age. Archie Andrews is the youngest 60-year-old I’ve ever seen. Maybe there’s a reason for that. When Marvel put out a series where the lives of the characters progressed one month with each monthly issue, not too many people were interested. (Wonder how old those kids from Woifpack are right now?)",
+    "Todd,",
+    "After reading the last two installments of your E.G.O. column (Wizards #39 & #40}, I must admit I’m slightly perplexed. When the column first appeared, you treated readers to your ideas, expressions, and opinions, delivered with the twisted Toddy Bon Bast we’ve grown to know and love (or hate}.",
+    "But I digress. The columns were designed fo entertain us and, most importantly, to make us think. Lately, however, you’ve given us nothing but breakdowns",
+    "MARCH 1995 9"
+  ],
+  "text": "I remember the last time I wrote Magic Words. It must have been over a year ago (Douglas Gold- Stein here, now moved up in rank from mere typist to Production Director). I had just proven to everyone’s satisfaction how Iron Man could single-handedly defeat all the X-Men, and I was getting kinda sick of reading everyone’s theories on how so-and-so was the X-Traitor and it made sense for such-and-such a cockamamie reason. But then my job around these parts changed and I could no longer enjoy the glorious task of handling this letters page. Sigh.\n\nRecently, Pat McCallum came to me and explained how Jumpin’ Jim McLauchlin was going to be out of state doing an interview this month (That would be the Howard Chaykin interview in this very ish, on page 80.), and needed a replacement writer this month for Magic Words. What the hell, I thought, since Marvel hasn’t touched upon its X-Traitor storyline in a while, we couldn’t possibly still get letters on the subject, so I agreed. I hope I’m doing the right thing.\n\nHey, Wizards,\n\nIf Eddie Brock let one rip as Venom, would it just pass on through, dropping half the population of New York like flies, or would everybody catch the lethal protector with a big black bubble on his butt?\n\nSo these are the kinds of letters we’re getting nowadays, huh? I’d have to go with the bubble idea and hope it’s just filled with gas.\n\nDear Wizard,\n\nWhy do comic characters age so slowly? I mean, look at heroes like Batman, Superman, and Spider-Man. Mr.\n\nSILENT BUT\n\nDEADLY.\n\nLevi Haske Skandia, MI Fantastic has had that gray strip on the sides of his hair since the comic came out! And look at Bruce Wayne’s servant, Alfred. This guy should be a @* $%@ fossil by now!!\n\nChris Bissonette\n\nClifton Park, NY Age is pretty weird in comics. Dick Grayson grew up, but Bruce Wayne stayed about the same age. Archie Andrews is the youngest 60-year-old I’ve ever seen. Maybe there’s a reason for that. When Marvel put out a series where the lives of the characters progressed one month with each monthly issue, not too many people were interested. (Wonder how old those kids from Woifpack are right now?)\n\nTodd,\n\nAfter reading the last two installments of your E.G.O. column (Wizards #39 & #40}, I must admit I’m slightly perplexed. When the column first appeared, you treated readers to your ideas, expressions, and opinions, delivered with the twisted Toddy Bon Bast we’ve grown to know and love (or hate}.\n\nBut I digress. The columns were designed fo entertain us and, most importantly, to make us think. Lately, however, you’ve given us nothing but breakdowns\n\nMARCH 1995 9",
+  "drop_cap": "O",
+  "mean_confidence": 94.6,
+  "words": 464,
+  "low_confidence_words": 5,
+  "low_confidence": [
+    {
+      "word": "hasn't",
+      "confidence": 22,
+      "line": "| thought, since Marvel hasn't touched upon its X-Traitor storyline in a while, we couldn't possibly"
+    },
+    {
+      "word": "couldn't",
+      "confidence": 40,
+      "line": "| thought, since Marvel hasn't touched upon its X-Traitor storyline in a while, we couldn't possibly"
+    },
+    {
+      "word": "we're",
+      "confidence": 48,
+      "line": "So these are the kinds of letters we're getting"
+    },
+    {
+      "word": "Woif-",
+      "confidence": 51,
+      "line": "ested. (Wonder how old those kids from Woif-"
+    },
+    {
+      "word": "we've",
+      "confidence": 49,
+      "line": "twisted Toddy Bon Bast we've grown to"
+    }
+  ],
+  "left_out": [
+    {
+      "reason": "different type size (caption, ad or art)",
+      "text": "Venom _ & OO MaRVEL"
+    },
+    {
+      "reason": "different type size (caption, ad or art)",
+      "text": "Groupe"
+    },
+    {
+      "reason": "different type size (caption, ad or art)",
+      "text": "EnrertAItNMENST"
+    }
+  ],
+  "needs_attention": [
+    "Drop cap read as 'O' but no line was found beside it: add it by hand."
+  ]
+}
