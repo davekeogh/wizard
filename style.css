@@ -244,3 +244,6 @@ dialog#viewer::backdrop { background: #0b0d12; }
   .mast-art span { display: none; }
 }
 .scans .photo img { width: 100%; display: block; border: 2px solid var(--ink); box-shadow: 6px 6px 0 var(--accent); }
+.fix-x { position: absolute; top: 12px; right: 14px; font-size: 20px; line-height: 1; padding: 4px 6px; background: none; border: 0; }
+.fix-x:hover { text-decoration: none; color: var(--ink); }
+#fix h2 { padding-right: 32px; }

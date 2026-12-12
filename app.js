@@ -679,6 +679,7 @@ $("#fix-issue").innerHTML = `<option value="">General / not about one issue</opt
   ISSUES.map(i => `<option value="${i.no}">Wizard #${i.no} (${i.month.slice(0,3)} ${i.year})</option>`).join("");
 $("#fix-form").addEventListener("submit", submitForm);
 $("#fix-cancel").onclick = () => $("#fix").close();
+$("#fix-x").onclick = () => $("#fix").close();
 $("#fix-done").onclick = () => $("#fix").close();
 $("#fix-copy").onclick = async () => {
   const t = $("#fix-draft");
