@@ -1,0 +1,594 @@
+// ---- Data ---------------------------------------------------------------
+const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+const NOTES = {
+  27: "First E.G.O. column. Gatefold cover by Jim Lee (WildC.A.T.S.).",
+  28: "Bartman cover.",
+  29: "Also: Wizard Profile on Stan Lee.",
+  43: "Cover art by Scott Clark & Sal Regla.",
+  50: "Spider-Man cover.",
+  52: "Final E.G.O. column.",
+};
+// Cartoonist Kayfabe (Ed Piskor and Jim Rugg) video on each issue: [YouTube id, video title]
+const KAYFABE = {
+  27: [["W9N5_8uL1D8", "Wizard Magazine 27, November 1993"]],
+  28: [["mOwqahxJf4U", "Wizard Magazine issue 28! A live episode!"], ["vqjTvQ0y534", "Wizard Magazine 28 part 2"]],
+  29: [["M7L2vwJ-_mQ", "Wizard 29, January 1994"]],
+  30: [["zh-4-1heUIc", "Wizard Magazine 30 February 1994"]],
+  31: [["r2uKorAVuzM", "Wizard Magazine issue 31, March 1994"]],
+  32: [["EsQOaNL_vzE", "WIZARD 32 April 1994"]],
+  33: [["t_5T-SVmL6M", "Wizard Magazine 33, May 1994"]],
+  34: [["Pq25uxpfVNk", "Wizard 34 June 1994"]],
+  35: [["1t5wb4avCl4", "Wizard Magazine 35, July 1994"]],
+  36: [["JLjryKq4ZLk", "Wizard 36 August 1994"]],
+  37: [["ny8pOhMg2ww", "Wizard Magazine 37, September 1994"]],
+  38: [["IMewq5ibFbs", "Wizard 38 October 1994"]],
+  39: [["fFGzQnZoQDY", "Wizard 39 November 1994, Today's the 2nd Anniversary of Cartoonist Kayfabe!"]],
+  40: [["om2n6W9MsHE", "Wizard Magazine, Issue 40, December 1994"]],
+  41: [["tRd0OVTG89Q", "Wizard 41 January 1995"]],
+  42: [["-QuJPxfscmY", "Wizard Magazine 42, February 1995"]],
+  43: [["H_0BTx9YpjU", "Wizard 43 March 1995"]],
+  44: [["75aJiYmHOv0", "Wizard 44 - April 1995: Ed Talks about his time at the Joe Kubert School, Gen13, Scud, Birthquake"]],
+  45: [["Dl1UWYc_VMU", "Wizard Magazine 45, The April Fools Issue, 1995"]],
+  46: [["Ij9SiqGVi5E", "Wizard Magazine issue 46. May 1995! The Comic Boom Officially Goes BUST!"]],
+  47: [["5cY0klhoQwk", "The Sandman movie cast! John Byrne's Wonder Woman! Dredd! Ryan Ottley's Maxx! Wizard 47, June 1995"]],
+  48: [["32e3Na1yvpY", "Wizard Magazine 48, August 1995"]],
+  49: [["E_wi-WRlApk", "Wizard 49 - Sep 1995: X-Men, Joe Madureira, Deodato, Vertigo writers, and artist portfolios"]],
+  50: [["TzwpuH7lwfQ", "Wizard Magazine issue 50, October 1995. Victory Lap or Flop? Cartoonist Kayfabe 4th Anniversary!"]],
+  51: [["yru74c-cnyc", "Comic Books Are Dying in November 1995 -- Wizard 51"]],
+  52: [["vIfKMTBRUe4", "Wizard 52, December 1995, X-Files, Pitt, Alan Moore, Batman"]]
+};
+const kayfabe = n => (KAYFABE[n] || []).map(([id, title]) =>
+  ({ kind: "video", src: "Cartoonist Kayfabe · YouTube", title, id, url: `https://www.youtube.com/watch?v=${id}` }));
+// Other links, per issue: { src, title, url, note? }. Kayfabe videos are added from KAYFABE above.
+const CBR = (n, slug) => `https://www.cbr.com/the-guide-to-the-guide-to-comics-wizard-${n}-${slug}/`;
+const CBR_SRC = "CBR · The Guide to the Guide to Comics, by Gene Kendall";
+const LINKS = {
+  27: [{ kind: "article", src: CBR_SRC, title: "Wizard #27 (November 1993)", url: CBR(27, "november-1993"),
+         note: "Covers McFarlane's debut column, where he calls speculators the “pigs of the industry” and has no sympathy for retailers stuck with unsold Image books." }],
+  28: [{ kind: "article", src: "Chris Pearce (blog)", title: "Thrift store finds: Wizard: The Guide to Comics #28", url: "https://chrispearce.wordpress.com/2012/03/24/thrift-store-finds-wizard-the-guide-to-comics-28/" }],
+  29: [{ kind: "article", src: CBR_SRC, title: "Wizard #29 (January 1994)", url: CBR(29, "january-1994"),
+         note: "McFarlane looks back on the good news of 1993: Dark Horse's Legend imprint, Topps publishing Jack Kirby, and Marvel keeping its Spider-Man and X-Men lines relevant." }],
+  30: [{ kind: "article", src: CBR_SRC, title: "Wizard #30 (February 1994)", url: CBR(30, "february-1994"),
+         note: "Mentions McFarlane's shoe-store analogy, which John Byrne later revised, and his reply to Peter David's “But I Digress” using Spawn's sales chart positions." }],
+  33: [{ kind: "article", src: CBR_SRC, title: "Wizard #33 (May 1994)", url: CBR(33, "may-1994") }],
+  34: [{ kind: "article", src: CBR_SRC, title: "Wizard #34 (June 1994)", url: CBR(34, "june-1994") }],
+  36: [{ kind: "article", src: CBR_SRC, title: "Wizard #36 (August 1994)", url: CBR(36, "august-1994"),
+         note: "McFarlane asks readers how to improve his convention autograph system of one ticket, one signature." }],
+  37: [{ kind: "article", src: CBR_SRC, title: "Wizard #37 (September 1994)", url: CBR(37, "september-1994"),
+         note: "McFarlane responds to the claim that female action figures don't sell, and points to his upcoming Angela figure." }],
+  38: [{ kind: "article", src: CBR_SRC, title: "Wizard #38 (October 1994)", url: CBR(38, "october-1994"),
+         note: "McFarlane draws a cartoon mocking a Ralph Macchio editorial that praised fans for avoiding Marvel's competitors “like the plague.”" }],
+  40: [{ kind: "article", src: CBR_SRC, title: "Wizard #40 (December 1994)", url: CBR(40, "december-1994") }],
+  41: [{ kind: "article", src: "Palmer's Picks", title: "Wizard #41: The Best of 1994", url: "https://www.palmerspicks.com/wizard-41-best-of-1994/" }],
+  42: [{ kind: "article", src: CBR_SRC, title: "Wizard #42 (February 1995)", url: CBR(42, "february-1995") }],
+  43: [{ kind: "article", src: CBR_SRC, title: "Wizard #43 (March 1995)", url: CBR(43, "march-1995"),
+         note: "In the letters page, Joe Quesada teases McFarlane for turning E.G.O. into a monthly ad for McFarlane products, while plugging his own book, Ash." }],
+  46: [{ kind: "article", src: CBR_SRC, title: "Wizard #46 (June 1995)", url: CBR(46, "june-1995") }],
+  47: [{ kind: "article", src: CBR_SRC, title: "Wizard #47 (July 1995)", url: CBR(47, "july-1995"),
+         note: "McFarlane offers Spawn merchandise for the best reader letter praising their favorite comic shop." }],
+  48: [{ kind: "article", src: CBR_SRC, title: "Wizard #48 (August 1995)", url: CBR(48, "august-1995"),
+         note: "With distribution splitting between Marvel/Heroes World and DC/Diamond, McFarlane invites worried independent creators to join Jeff Smith at Image." }],
+  50: [{ kind: "article", src: CBR_SRC, title: "Wizard #50 (October 1995)", url: CBR(50, "october-1995") }],
+  51: [{ kind: "article", src: CBR_SRC, title: "Wizard #51 (November 1995)", url: CBR(51, "november-1995") }]
+};
+// ---- Corrections --------------------------------------------------------
+// The form builds an email to the editor; nothing is stored on the site.
+const EMAIL = "davidtkeogh@gmail.com";
+// ---- Issues and where their files live ---------------------------------
+// Images:  img/wizard-027-cover.webp (+ -cover-sm.webp for the grid, -cover-spread.webp for gatefolds),
+//          img/wizard-027-ego-1.webp, img/wizard-030-letters-1.webp ... (made from the PNG archive in images/)
+// Text:    text/wizard-027-ego-1.txt, text/wizard-030-letters-1.txt ...
+// The page looks for ego-1, ego-2, ... and letters-1, letters-2, ... on its own, so adding
+// files is all it takes. A text file starts with the title on its own line, then a blank line,
+// then paragraphs separated by blank lines (what ocr_pages.py writes).
+const IMG_DIR = "img/", TXT_DIR = "text/", MAX_PAGES = 8;
+const SPREADS = new Set([31, 38, 39, 40, 42, 43, 45]);   // gatefold covers: -cover-spread.webp exists
+const ISSUES = [];
+for (let n = 27; n <= 52; n++) {
+  const m = (10 + (n - 27)) % 12;           // #27 = November 1993
+  const y = 1993 + Math.floor((10 + (n - 27)) / 12);
+  const pad = String(n).padStart(3, "0");
+  ISSUES.push({
+    no: n, month: MONTHS[m], year: y, pad,
+    kind: "column",
+    note: NOTES[n] || "",
+    cover: `${IMG_DIR}wizard-${pad}-cover.webp`,
+    coverSm: `${IMG_DIR}wizard-${pad}-cover-sm.webp`,
+    coverFull: `${IMG_DIR}wizard-${pad}-cover${SPREADS.has(n) ? "-spread" : ""}.webp`,
+    links: [...(LINKS[n] || []), ...kayfabe(n)],
+    source: `https://archive.org/download/wizard-magazine/Wizard%20Magazine%20${pad}.cbz`,
+    loaded: false,
+    egoPages: [], letterPages: [],      // filled by loadIssue(): { k, img, title, paras }
+    title: "", hasText: false, egoSearch: "", lettersSearch: ""
+  });
+}
+
+// ---- Loading images and text --------------------------------------------
+const imgOK = src => new Promise(res => { const im = new Image(); im.onload = () => res(true); im.onerror = () => res(false); im.src = src; });
+async function getText(src) {
+  try {
+    const r = await fetch(src);
+    if (!r.ok) return null;
+    const t = await r.text();
+    return /^\s*<(!doctype|html)/i.test(t) ? null : t;   // a server's "not found" page, not a text file
+  } catch (e) { return null; }
+}
+function parseText(raw, kind, k) {
+  if (raw === null) return { title: "", paras: [] };
+  const blocks = raw.replace(/\r/g, "").split(/\n\s*\n/).map(b => b.replace(/\s*\n\s*/g, " ").trim()).filter(Boolean);
+  let title = "";
+  if (blocks.length) {
+    const first = blocks[0];
+    if (/^\[TITLE NOT DETECTED\]$/i.test(first)) blocks.shift();
+    else if (kind === "ego" && k === 1 && first.length <= 100 && !/[.!?”"]$/.test(first) && blocks.length > 1) title = blocks.shift();
+  }
+  return { title, paras: blocks };
+}
+// pages.json (made by make_manifest.py) lists which pages each issue has, so the site
+// doesn't have to ask for page 1, 2, 3... until one is missing. Without it, it probes.
+const MANIFEST = fetch("pages.json").then(r => r.ok ? r.json() : null).catch(() => null);
+async function discover(i, kind) {
+  const out = [];
+  const manifest = await MANIFEST;
+  if (manifest) {
+    for (const p of (manifest[i.no] || {})[kind] || []) {
+      const base = `wizard-${i.pad}-${kind}-${p.k}`;
+      const raw = p.txt ? await getText(`${TXT_DIR}${base}.txt`) : null;
+      out.push({ k: p.k, img: p.img ? `${IMG_DIR}${base}.webp` : "", ...parseText(raw, kind, p.k) });
+    }
+    return out;
+  }
+  for (let k = 1; k <= MAX_PAGES; k++) {
+    const base = `wizard-${i.pad}-${kind}-${k}`;
+    const [hasImg, raw] = await Promise.all([imgOK(`${IMG_DIR}${base}.webp`), getText(`${TXT_DIR}${base}.txt`)]);
+    if (!hasImg && raw === null) break;
+    out.push({ k, img: hasImg ? `${IMG_DIR}${base}.webp` : "", ...parseText(raw, kind, k) });
+  }
+  return out;
+}
+function loadIssue(i) {
+  if (!i.promise) i.promise = Promise.all([discover(i, "ego"), discover(i, "letters")]).then(([ego, letters]) => {
+    i.egoPages = ego; i.letterPages = letters;
+    i.title = (ego[0] && ego[0].title) || "";
+    i.egoSearch = ego.map(p => p.paras.join("\n")).join("\n");
+    i.lettersSearch = letters.map(p => p.paras.join("\n")).join("\n");
+    i.hasText = !!(i.egoSearch || i.lettersSearch);
+    i.loaded = true;
+  });
+  return i.promise;
+}
+const state = { q: "", filter: "all", allLoaded: false };
+async function loadAll(limit = 4) {
+  const queue = ISSUES.slice();
+  await Promise.all(Array.from({ length: limit }, async () => { while (queue.length) await loadIssue(queue.shift()); }));
+  state.allLoaded = true;
+  renderFacts();
+  if (!location.hash || location.hash === "#") renderBody();
+}
+// ---- Helpers ------------------------------------------------------------
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+const byNo = n => ISSUES.find(i => i.no === n);
+try { const f = localStorage.getItem("ego-filter"); if (f) state.filter = f; } catch (e) {}
+
+function slot(i) {
+  return `<div class="slot"><span class="w">WIZARD</span><span class="n">#${i.no}</span><span class="s">${i.month.slice(0,3)} ${i.year} · cover scan pending</span></div>`;
+}
+function coverHTML(i) {
+  return `<div class="cover">${slot(i)}<img src="${i.coverSm}" srcset="${i.coverSm} 400w, ${i.cover} 800w" sizes="(max-width: 760px) 45vw, 360px" alt="Wizard #${i.no} cover, ${i.month} ${i.year}" loading="lazy" onerror="this.remove()"></div>`;
+}
+function badge(i) {
+  if (i.no === 27) return `<span class="tag first">First</span>`;
+  if (i.no === 52) return `<span class="tag final">Final</span>`;
+  return "";
+}
+function status(i) {
+  if (!i.loaded) return `<span class="status"><i></i>…</span>`;
+  return `<span class="status"><i class="${i.hasText ? "on" : ""}"></i>${i.hasText ? "Transcribed" : "Text pending"}</span>`;
+}
+
+// ---- Views --------------------------------------------------------------
+function renderFacts() {
+  const cols = ISSUES.filter(i => i.kind === "column").length;
+  const done = ISSUES.filter(i => i.kind === "column" && i.egoSearch).length;
+  $("#facts").innerHTML =
+    `<span><b>${cols}</b> columns</span><span><b>#27–#52</b> Nov 1993 – Dec 1995</span>` +
+    `<span><b>${state.allLoaded ? done : "…"}/${cols}</b> transcribed</span>`;
+}
+
+function renderIndex() {
+  document.title = "E.G.O. archive";
+  const app = $("#app");
+  app.innerHTML = `
+    <div class="bar">
+      <div class="search"><input id="q" type="search" placeholder="Search the columns and letters (e.g. Spawn, Image, creator rights)" aria-label="Search the archive" value="${esc(state.q)}"></div>
+      <div class="filters" role="group" aria-label="Filter">
+        ${["all","transcribed","pending"].map(f => `<button class="chip" data-f="${f}" aria-pressed="${state.filter === f}">${f === "all" ? "All issues" : f === "transcribed" ? "Transcribed" : "Text pending"}</button>`).join("")}
+      </div>
+      <div class="count" id="count"></div>
+    </div>
+    <div id="body"></div>`;
+  const q = $("#q");
+  q.addEventListener("input", () => { state.q = q.value; renderBody(); });
+  app.querySelectorAll(".chip").forEach(b => b.addEventListener("click", () => {
+    state.filter = b.dataset.f;
+    try { localStorage.setItem("ego-filter", state.filter); } catch (e) {}
+    app.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c === b));
+    renderBody();
+  }));
+  renderBody();
+}
+
+function visible() {
+  if (!state.allLoaded) return ISSUES;
+  return ISSUES.filter(i => state.filter === "all" ? true : state.filter === "transcribed" ? i.hasText : !i.hasText);
+}
+
+function renderBody() {
+  const body = $("#body"), list = visible(), q = state.q.trim();
+  if (q) {
+    if (!state.allLoaded) { $("#count").textContent = "Loading the archive text…"; body.innerHTML = ""; return; }
+    return renderSearch(body, list, q);
+  }
+  $("#count").textContent = `${list.length} issue${list.length === 1 ? "" : "s"}`;
+  const years = [...new Set(list.map(i => i.year))];
+  body.innerHTML = years.map(y => {
+    const items = list.filter(i => i.year === y);
+    return `<section class="year"><h2>${y}<span>${items.length} ISSUE${items.length === 1 ? "" : "S"}</span></h2><div class="grid">${
+      items.map(i => `<button class="issue" data-no="${i.no}" aria-label="Open Wizard #${i.no}, ${i.month} ${i.year}">
+        ${coverHTML(i)}
+        <div class="meta"><b>#${i.no}</b><span>${i.month.slice(0,3)} ${i.year}</span></div>
+        <div class="meta">${status(i)}${badge(i)}</div>
+      </button>`).join("")}</div></section>`;
+  }).join("") || `<p class="empty">No issues match this filter.</p>`;
+  body.querySelectorAll(".issue").forEach(b => b.addEventListener("click", () => { location.hash = "issue-" + b.dataset.no; }));
+}
+
+function renderSearch(body, list, q) {
+  const re = new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi");
+  const hits = [];
+  list.forEach(i => {
+    [["Column", i.title + "\n" + i.egoSearch], ["Letters", i.lettersSearch], ["Notes", i.note],
+     ["Further reading", i.links.map(l => l.title + ". " + (l.note || "")).join(" ")]].forEach(([where, t]) => {
+      if (!t) return;
+      re.lastIndex = 0;
+      const m = re.exec(t);
+      if (m) {
+        const a = Math.max(0, m.index - 90), b = Math.min(t.length, m.index + q.length + 90);
+        const snip = (a ? "…" : "") + t.slice(a, b) + (b < t.length ? "…" : "");
+        hits.push({ i, where, html: esc(snip).replace(new RegExp(esc(q).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi"), s => `<mark>${s}</mark>`) });
+      }
+    });
+  });
+  $("#count").textContent = `${hits.length} match${hits.length === 1 ? "" : "es"} for “${q}”`;
+  body.innerHTML = hits.length
+    ? `<div class="results">${hits.map(h => `<button class="hit" data-no="${h.i.no}"><span class="no">#${h.i.no}</span><span><span class="meta"><span>${h.where} · ${h.i.month} ${h.i.year}</span></span><p>${h.html}</p></span></button>`).join("")}</div>`
+    : `<p class="empty">Nothing matches “${esc(q)}” yet. Only transcribed issues are searchable; ${ISSUES.filter(i => i.kind === "column" && !i.egoSearch).length} columns are still waiting for text.</p>`;
+  body.querySelectorAll(".hit").forEach(b => b.addEventListener("click", () => { location.hash = "issue-" + b.dataset.no; }));
+}
+
+// Highlight the current search (state.q) in text that is already escaped.
+function hl(html) {
+  const q = state.q.trim();
+  if (!q) return html;
+  const re = new RegExp(esc(q).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi");
+  // leave escape codes such as &amp; alone, so a search for "amp" can't break them
+  if (esc(q) !== q) return html.replace(re, m => `<mark>${m}</mark>`);   // the search itself has & ' " < >
+  return html.split(/(&[#\w]+;)/).map((part, k) => k % 2 ? part : part.replace(re, m => `<mark>${m}</mark>`)).join("");
+}
+function paras(list) { return list.map(p => `<p>${hl(esc(p))}</p>`).join(""); }
+function pageFig(p, label) {
+  if (!p.img) return "";
+  return `<figure><a href="${p.img}" target="_blank" rel="noopener" data-zoom="${esc(label)} · Wizard #${p.no}" aria-label="Open the ${esc(label)} scan full size"><div class="pagebox"><img src="${p.img}" alt="${esc(label)} scan" loading="lazy"></div></a><figcaption>${esc(label)}</figcaption></figure>`;
+}
+
+function linkItem(l) {
+  if (l.kind === "video" && l.id) return `<li><span class="src">${esc(l.src)}</span>
+    <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${esc(l.id)}" title="${esc(l.title)}" loading="lazy"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+    <a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.title)} ↗</a></li>`;
+  return `<li><span class="src">${esc(l.src)}</span><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.title)} ↗</a>${l.note ? `<p>${esc(l.note)}</p>` : ""}</li>`;
+}
+function linksHTML(i) {
+  return i.links.length ? `<section class="links"><h3>Links</h3><ul>${i.links.map(linkItem).join("")}</ul></section>` : "";
+}
+
+
+// ---- Correction form ----------------------------------------------------
+function openForm(no) {
+  const dlg = $("#fix");
+  $("#fix-issue").value = no ? String(no) : "";
+  $("#fix-where").value = "Column";
+  $("#fix-quote").value = ""; $("#fix-text").value = ""; $("#fix-name").value = "";
+  $("#fix-status").textContent = "";
+  $("#fix-fallback").hidden = true; $("#fix-form").hidden = false;
+  $("#fix-note").textContent = "The next step gives you an email to send to the editor.";
+  dlg.showModal();
+  $(no ? "#fix-text" : "#fix-issue").focus();
+}
+function draftText(c) {
+  return `E.G.O. archive correction\nIssue: ${c.issue ? "Wizard #" + c.issue : "General"}\nWhere: ${c.where}\n` +
+    (c.quote ? `Text on the site: ${c.quote}\n` : "") + `Correction: ${c.text}\n` + (c.name ? `From: ${c.name}\n` : "");
+}
+function showFallback(c) {
+  $("#fix-form").hidden = true; $("#fix-fallback").hidden = false;
+  $("#fix-draft").value = draftText(c);
+  $("#fix-mail").href = `mailto:${EMAIL}?subject=${encodeURIComponent("E.G.O. archive correction" + (c.issue ? ": Wizard #" + c.issue : ""))}&body=${encodeURIComponent(draftText(c))}`;
+}
+function submitForm(ev) {
+  ev.preventDefault();
+  const c = {
+    issue: $("#fix-issue").value ? Number($("#fix-issue").value) : null,
+    where: $("#fix-where").value,
+    quote: $("#fix-quote").value.trim().slice(0, 2000),
+    text: $("#fix-text").value.trim().slice(0, 4000),
+    name: $("#fix-name").value.trim().slice(0, 120)
+  };
+  if (!c.text) { $("#fix-status").textContent = "Describe the correction before sending."; $("#fix-text").focus(); return; }
+  showFallback(c);
+}
+
+// The bar under an issue's header: how many search matches, step through them, or clear.
+function showMatches(first) {
+  const bar = $("#hl-bar"), marks = [...document.querySelectorAll(".reader h2 mark, .text mark")], q = state.q.trim();
+  if (!bar || !q || !marks.length) return;
+  let at = 0;
+  const go = k => {
+    marks.forEach(m => m.classList.remove("current"));
+    at = (k + marks.length) % marks.length;
+    marks[at].classList.add("current");
+    marks[at].scrollIntoView({ block: "center", behavior: first ? "auto" : "smooth" });
+    first = false;
+    $("#hl-pos").textContent = `${at + 1} of ${marks.length}`;
+  };
+  bar.innerHTML = `<span>Highlighting “${esc(q)}” · <span id="hl-pos"></span></span>
+    <button type="button" class="link-btn" id="hl-next">Next match ↓</button>
+    <button type="button" class="link-btn" id="hl-clear">Clear</button>`;
+  bar.hidden = false;
+  $("#hl-next").onclick = () => go(at + 1);
+  $("#hl-clear").onclick = () => {
+    state.q = "";
+    marks.forEach(m => m.replaceWith(document.createTextNode(m.textContent)));
+    bar.hidden = true;
+  };
+  if (first) go(0); else $("#hl-pos").textContent = `${marks.length} match${marks.length === 1 ? "" : "es"}`;
+}
+
+function renderIssue(n) {
+  const i = byNo(n);
+  if (!i) { location.hash = ""; return; }
+  document.title = `Wizard #${i.no} · E.G.O. archive`;
+  const prev = byNo(n - 1), next = byNo(n + 1);
+  const draw = first => {
+    const egoText = i.egoPages.flatMap(p => p.paras);
+    const letterText = i.letterPages.flatMap(p => p.paras);
+    const answers = next && next.loaded && next.letterPages.some(p => p.paras.length) ? next : null;
+    const loading = `<p class="pending">Loading…</p>`;
+    let column = "";
+    if (i.kind === "column") {
+      column = `<h3>The column</h3>` + (!i.loaded ? loading : egoText.length
+        ? `<div class="column">${paras(egoText)}</div>`
+        : `<p class="pending">The column text for this issue hasn't been transcribed yet.${i.egoPages.some(p => p.img) ? " The page scans are on the left." : ""}</p>`);
+    }
+    let letters = "";
+    if (i.loaded && i.letterPages.length) {
+      letters = `<div class="letters"><h3>Letters in this issue</h3>` +
+        (!i.loaded ? loading : letterText.length ? `<div class="column">${paras(letterText)}</div>` : `<p class="pending">None of the letters in this issue mention Todd or E.G.O., so they aren't transcribed. The Magic Words pages are with the scans.</p>`) + `</div>`;
+    }
+    $("#app").innerHTML = `
+    <article class="reader">
+      <button class="back" id="back">← All issues</button>
+      <header>
+        <div class="kicker">E.G.O. column</div>
+        <h2>Wizard #${i.no}${i.title ? ": " + hl(esc(i.title)) : ""}</h2>
+        <div class="sub"><span>${i.month} ${i.year}</span>${i.note ? `<span>${esc(i.note)}</span>` : ""}</div>
+        <div class="hl-bar" id="hl-bar" hidden></div>
+      </header>
+      <div class="layout">
+        <div class="scans">
+          <figure><a href="${i.coverFull}" target="_blank" rel="noopener" data-zoom="Cover · Wizard #${i.no}${SPREADS.has(i.no) ? " (gatefold)" : ""}" aria-label="Open the Wizard #${i.no} cover full size">${coverHTML(i)}</a><figcaption>Cover · Wizard #${i.no}${SPREADS.has(i.no) ? " · gatefold, open for the full spread" : ""}</figcaption></figure>
+          ${i.egoPages.map(p => pageFig({ ...p, no: i.no }, `E.G.O. page ${p.k}`)).join("")}
+          ${i.letterPages.map(p => pageFig({ ...p, no: i.no }, `Letters page ${p.k}`)).join("")}
+          <span class="source"><a href="${i.source}" target="_blank" rel="noopener">Source scan (Internet Archive)</a></span>
+          ${linksHTML(i)}
+        </div>
+        <div class="text">
+          ${column}
+          ${letters}
+          ${answers ? `<div class="letters"><h3>Responses printed in #${next.no}</h3><p><a href="#issue-${next.no}">Read the letters in Wizard #${next.no} →</a></p></div>` : ""}
+        </div>
+      </div>
+      <nav class="nav">
+        <button id="prev" ${prev ? "" : "disabled"}>← #${prev ? prev.no : ""}</button>
+        <button id="next" ${next ? "" : "disabled"}>#${next ? next.no : ""} →</button>
+      </nav>
+    </article>`;
+    $("#back").onclick = () => { location.hash = ""; };
+    if (prev) $("#prev").onclick = () => { location.hash = "issue-" + prev.no; };
+    if (next) $("#next").onclick = () => { location.hash = "issue-" + next.no; };
+    if (first) window.scrollTo(0, 0);
+    showMatches(first);
+  };
+  draw(true);
+  const pending = [loadIssue(i)];
+  if (next) pending.push(loadIssue(next));   // so the "responses printed in #N+1" link can appear
+  if (!i.loaded || (next && !next.loaded)) Promise.all(pending).then(() => { if (location.hash === `#issue-${n}`) draw(false); });
+}
+
+// ---- Profile: Todd McFarlane (#todd) ------------------------------------
+const TODD_LINKS = [
+  { src: "Official site", title: "Todd McFarlane", url: "https://mcfarlane.com/" },
+  { src: "Official site", title: "Spawn", url: "https://www.spawn.com/" },
+  { src: "Publisher", title: "Image Comics", url: "https://imagecomics.com/" },
+  { src: "Wikipedia", title: "Todd McFarlane", url: "https://en.wikipedia.org/wiki/Todd_McFarlane" }
+];
+const TODD_DATES = [
+  ["1961", "Born March 16 in Calgary, Alberta, Canada."],
+  ["1984", "First published comics work, a back-up story in Epic Comics' Coyote."],
+  ["1985", "Begins drawing Infinity, Inc. for DC Comics."],
+  ["1987", "Draws The Incredible Hulk with writer Peter David, and Batman: Year Two in Detective Comics."],
+  ["1988", "Takes over The Amazing Spider-Man with writer David Michelinie. Venom makes his first full appearance in #300."],
+  ["1990", "Writes and draws the new Spider-Man #1, one of the best-selling comics ever published."],
+  ["1992", "Co-founds Image Comics with six other artists. Spawn #1 sells about 1.7 million copies."],
+  ["1993", "E.G.O. debuts in Wizard #27 (November 1993)."],
+  ["1994", "Launches the toy company that becomes McFarlane Toys."],
+  ["1995", "The final E.G.O. column runs in Wizard #52 (December 1995)."],
+  ["1997", "Spawn reaches the screen as a live-action film and an Emmy-winning HBO animated series."],
+  ["2019", "Spawn #301 makes Spawn the longest-running creator-owned comic series."]
+];
+function renderTodd() {
+  document.title = "Todd McFarlane · E.G.O. archive";
+  const cols = ISSUES.filter(i => i.kind === "column");
+  $("#app").innerHTML = `
+    <article class="reader profile">
+      <button class="back" id="back">← All issues</button>
+      <header>
+        <div class="kicker">Profile</div>
+        <h2>Todd McFarlane</h2>
+        <div class="sub"><span>Artist · Writer · Publisher</span><span>Co-founder of Image Comics · Creator of Spawn</span></div>
+      </header>
+      <div class="layout">
+        <div class="scans">
+          <figure><a href="#issue-29">${coverHTML(byNo(29))}</a><figcaption>Spawn on the cover of Wizard #29</figcaption></figure>
+          <section class="links"><h3>Links</h3><ul>${TODD_LINKS.map(linkItem).join("")}</ul></section>
+        </div>
+        <div class="text">
+          <h3>Who he is</h3>
+          <div class="column">
+            <p>Todd McFarlane was born in Calgary in 1961 and grew up between Canada and California. He played baseball at Eastern Washington University, and when an injury ended his hopes of a baseball career he put everything into drawing, sending samples to publishers until Marvel and DC started giving him work.</p>
+            <p>By the end of the 1980s he was one of the most popular artists in comics. His run on The Amazing Spider-Man, with its spaghetti webbing and contorted poses, redefined how the character looked, and the Spider-Man #1 he wrote and drew in 1990 sold in the millions.</p>
+            <p>In 1992 he left Marvel with Jim Lee, Rob Liefeld, Marc Silvestri, Erik Larsen, Jim Valentino and Whilce Portacio to start Image Comics, where creators owned what they made. His own book, Spawn, was its biggest hit, and he built a toy company, films and an animated series around it.</p>
+          </div>
+          <h3>The E.G.O. years</h3>
+          <div class="column">
+            <p>From November 1993 to December 1995, McFarlane wrote E.G.O. (Everyone's Got Opinions) for Wizard, the magazine most fans read for news, prices and gossip. These were the years when the speculator boom collapsed, publishers fought over distribution, and Image went from upstart to major publisher. He used the column to take shots at speculators and at Marvel, answer his critics, explain how he ran conventions and toys, and talk shop about the comics he loved as a fan.</p>
+          </div>
+          <h3>Key dates</h3>
+          <ul class="timeline">${TODD_DATES.map(([y, t]) => `<li><b>${y}</b><span>${esc(t)}</span></li>`).join("")}</ul>
+          <h3>His E.G.O. columns</h3>
+          <ul class="col-list">${cols.map(i => `<li><a href="#issue-${i.no}">Wizard #${i.no}${i.title ? ": " + esc(i.title) : ""}</a><br><span>${i.month} ${i.year}</span></li>`).join("")}</ul>
+        </div>
+      </div>
+    </article>`;
+  $("#back").onclick = () => { location.hash = ""; };
+  window.scrollTo(0, 0);
+}
+
+// ---- Profile: Wizard magazine (#wizard) ---------------------------------
+const WIZARD_LINKS = [
+  { src: "Cartoonist Kayfabe · YouTube", title: "Ed Piskor and Jim Rugg's Wizard rereads", url: "https://www.youtube.com/@CartoonistKayfabe/search?query=wizard%20magazine" },
+  { src: "Wikipedia", title: "Wizard (magazine)", url: "https://en.wikipedia.org/wiki/Wizard_(magazine)" },
+  { src: "Internet Archive", title: "Wizard magazine scans", url: "https://archive.org/search?query=wizard+guide+to+comics" }
+];
+// From the staff boxes printed in Wizard #32-#52 (1994-1995). [role, names, note?]
+const WIZARD_CREDITS = [
+  ["Founder, President & Publisher", "Gareb S. Shamus"],
+  ["Editor-in-Chief", "Patrick McCallum"],
+  ["Editor", "Brian Cunningham", "assistant editor in 1994"],
+  ["Managing Editors", "Hank Bordowitz, Joe Yanarella, Scott Gramling", "in turn, 1994-1995"],
+  ["Contributing Editors", "Patrick Daniel O'Neill, Marc Wilkofsky, Rob Samsel"],
+  ["Copy Editors", "Matthew E. Millik, Andrew Kardon"],
+  ["Price Guide", "Stephen Shamus (director), Jon Warren (senior editor), Bob Marshall, Phil Colligan"],
+  ["Research", "Dan Reilly, William A. Christensen, Phil Colligan, Mike Fasolo, Mark Seifert"],
+  ["Art & Design", "Matt Tierney (art director, later creative director), Brad Fountain, Arlene So, Steve Blackwell"],
+  ["Production", "Douglas Goldstein"],
+  ["Administration", "Mercedes Cabo"],
+  ["Contributing Writers", "Sean Aune, Steve Blackwell, Jack Curtin, Dave Galvan, Jeffrey Jacobson, John B. Lacey, Greg McElhatton, Todd McFarlane, Jim McLauchlin, Ruth Morrison, Tom Palmer Jr., Buddy Scalera, John Seals, Michael Searle, Stephen Shamus, Marc Shapiro, Craig Shutt", "from Wizard #43, March 1995"]
+];
+function renderWizard() {
+  document.title = "Wizard magazine · E.G.O. archive";
+  $("#app").innerHTML = `
+    <article class="reader profile">
+      <button class="back" id="back">← All issues</button>
+      <header>
+        <div class="kicker">Profile</div>
+        <h2>Wizard Magazine</h2>
+        <div class="sub"><span>The Guide to Comics</span><span>Wizard Press · Congers, New York</span></div>
+      </header>
+      <div class="layout">
+        <div class="scans">
+          <figure><a href="img/wizard-001-cover.webp" target="_blank" rel="noopener" data-zoom="Wizard #1, September 1991. Cover by Todd McFarlane." aria-label="Open the Wizard #1 cover full size"><div class="cover"><img src="img/wizard-001-cover-sm.webp" srcset="img/wizard-001-cover-sm.webp 400w, img/wizard-001-cover.webp 800w" sizes="360px" alt="Wizard #1 cover, September 1991: Spider-Man in a wizard's robe, drawn by Todd McFarlane"></div></a><figcaption>Wizard #1, September 1991. Cover by Todd McFarlane.</figcaption></figure>
+          <section class="links"><h3>Links</h3><ul>${WIZARD_LINKS.map(linkItem).join("")}</ul></section>
+        </div>
+        <div class="text">
+          <h3>The magazine</h3>
+          <div class="column">
+            <p>Wizard: The Guide to Comics was started by Gareb Shamus, whose family ran a comic and sports card store in New York. The first issue, dated September 1991, had a Todd McFarlane cover of Spider-Man in a wizard's robe and an interview with McFarlane inside. In his E.G.O. column for <a href="#issue-50">Wizard #50</a>, McFarlane remembers drawing it.</p>
+            <p>Wizard arrived just as comics were booming, and it became the magazine fans read every month: news, interviews, previews, a price guide that told collectors what their books were worth, top ten lists of the hottest writers and artists, and a letters page called Magic Words. It was loud, jokey and fan-focused, and for a few years it was where the industry argued with itself in public.</p>
+            <p>That made it the right home for E.G.O., where McFarlane said what he thought about the business from 1993 to 1995. Wizard Press later spun off other magazines and ran the Wizard World conventions, and the print magazine ended in 2011.</p>
+          </div>
+          <h3>Credits</h3>
+          <dl class="credits">${WIZARD_CREDITS.map(([role, names, note]) => `<dt>${esc(role)}</dt><dd>${esc(names)}${note ? ` <span>(${esc(note)})</span>` : ""}</dd>`).join("")}</dl>
+          <p class="note">From the staff boxes printed in Wizard #32 to #52, the issues that carried E.G.O. Staff changed from month to month, so not everyone listed worked on every issue. Missing someone? Use Submit a correction at the bottom of the page.</p>
+        </div>
+      </div>
+    </article>`;
+  $("#back").onclick = () => { location.hash = ""; };
+  window.scrollTo(0, 0);
+}
+
+function route() {
+  const m = location.hash.match(/^#issue-(\d+)$/), todd = location.hash === "#todd", wiz = location.hash === "#wizard";
+  $("#mast").hidden = !!m || todd || wiz;
+  if (m) renderIssue(+m[1]); else if (todd) renderTodd(); else if (wiz) renderWizard(); else renderIndex();
+}
+renderFacts();
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-correct]");
+  if (b) openForm(b.dataset.correct ? Number(b.dataset.correct) : null);
+});
+$("#fix-issue").innerHTML = `<option value="">General / not about one issue</option>` +
+  ISSUES.map(i => `<option value="${i.no}">Wizard #${i.no} (${i.month.slice(0,3)} ${i.year})</option>`).join("");
+$("#fix-form").addEventListener("submit", submitForm);
+$("#fix-cancel").onclick = () => $("#fix").close();
+$("#fix-done").onclick = () => $("#fix").close();
+$("#fix-copy").onclick = async () => {
+  const t = $("#fix-draft");
+  try { await navigator.clipboard.writeText(t.value); $("#fix-copy").textContent = "Copied"; }
+  catch (e) { t.focus(); t.select(); $("#fix-copy").textContent = "Selected, press Ctrl+C"; }
+};
+$("#fix-addr").textContent = EMAIL;
+// ---- Image viewer ---------------------------------------------------------
+// Scans and covers open in a full-window viewer instead of a new tab. Links marked
+// data-zoom take part; Ctrl/Cmd/Shift-click or middle-click still open a new tab.
+const viewer = { list: [], at: 0 };
+function showImage(k) {
+  const n = viewer.list.length;
+  viewer.at = (k + n) % n;
+  const a = viewer.list[viewer.at];
+  $("#v-stage").classList.remove("zoomed");
+  $("#v-zoom").textContent = "Zoom";
+  $("#v-img").src = a.href;
+  $("#v-img").alt = a.dataset.zoom;
+  $("#v-cap").textContent = a.dataset.zoom + (n > 1 ? ` (${viewer.at + 1} of ${n})` : "");
+  $("#v-open").href = a.href;
+  $("#v-prev").hidden = $("#v-next").hidden = n < 2;
+  $("#v-stage").scrollTo(0, 0);
+}
+function toggleZoom() {
+  const z = $("#v-stage").classList.toggle("zoomed");
+  $("#v-zoom").textContent = z ? "Fit" : "Zoom";
+}
+document.addEventListener("click", e => {
+  const a = e.target.closest("a[data-zoom]");
+  if (!a || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+  e.preventDefault();
+  viewer.list = [...document.querySelectorAll("#app a[data-zoom]")];
+  showImage(viewer.list.indexOf(a));
+  $("#viewer").showModal();
+});
+$("#v-prev").onclick = () => showImage(viewer.at - 1);
+$("#v-next").onclick = () => showImage(viewer.at + 1);
+$("#v-zoom").onclick = toggleZoom;
+$("#v-close").onclick = () => $("#viewer").close();
+$("#v-img").onclick = toggleZoom;
+$("#v-stage").onclick = e => { if (e.target.id === "v-stage") $("#viewer").close(); };   // click outside the image
+$("#viewer").addEventListener("keydown", e => {
+  if (e.key === "ArrowLeft" && viewer.list.length > 1) showImage(viewer.at - 1);
+  if (e.key === "ArrowRight" && viewer.list.length > 1) showImage(viewer.at + 1);
+});
+$("#viewer").addEventListener("close", () => { $("#v-img").removeAttribute("src"); });
+
+window.addEventListener("hashchange", route);
+route();
+loadAll();

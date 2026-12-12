@@ -6,8 +6,6 @@ We all know who Todd McFarlane is, right? He's one of the founders of Image Comi
 # Issues
  - Wizard #27 (November 1993) - First E.G.O. column
  - Wizard #52 (December 1995) - Final E.G.O. column
- - Wizard #53 (January 1996) - Letters responding to the final column
- - MISSING: Wizard #44, Wizard #50
 
 # Sources
 - The Internet Archive
