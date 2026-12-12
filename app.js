@@ -731,10 +731,14 @@ window.addEventListener("hashchange", route);
 route();
 loadAll();
 
-// Floating "↑ Top" link: every page, once scrolled past the first screen.
+// Floating buttons, bottom right: "⌂ Home" on every page but the cover grid,
+// "↑ Top" once scrolled past the first screen.
 function updateToTop() {
+  $("#to-home").hidden = !location.hash || location.hash === "#";
   $("#to-top").hidden = !(window.scrollY > window.innerHeight * 0.8);
 }
 $("#to-top").addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+$("#to-home").addEventListener("click", () => { location.hash = ""; });
+updateToTop();
 window.addEventListener("scroll", updateToTop, { passive: true });
 window.addEventListener("hashchange", updateToTop);
