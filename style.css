@@ -16,16 +16,11 @@
   --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
+  :root {
     --paper: #12151b; --card: #1b1f27; --ink: #e9ecf1; --muted: #9aa2b1; --rule: #2c323d;
     --accent: #7ea2ff; --accent-ink: #0d1220; --mark: #6b5a12; --slot: #232833; --slot-ink: #6d7586;
     color-scheme: dark;
   }
-}
-:root[data-theme="dark"] {
-  --paper: #12151b; --card: #1b1f27; --ink: #e9ecf1; --muted: #9aa2b1; --rule: #2c323d;
-  --accent: #7ea2ff; --accent-ink: #0d1220; --mark: #6b5a12; --slot: #232833; --slot-ink: #6d7586;
-  color-scheme: dark;
 }
 * { box-sizing: border-box; }
 body {
@@ -60,7 +55,6 @@ body {
 .scans .links a { font-size: 15px; }
 .links .video { width: 100%; max-width: 400px; aspect-ratio: 16 / 9; background: var(--slot); margin: 4px 0 2px; }
 .links .video iframe { width: 100%; height: 100%; border: 0; display: block; }
-.links .search-more { font: 500 14px var(--narrow); }
 .facts { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 22px; font-family: var(--mono); font-size: 13px; color: var(--muted); }
 .facts b { color: var(--ink); font-weight: 500; }
 

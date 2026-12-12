@@ -50,33 +50,33 @@ const LATER = {
 const CBR = (n, slug) => `https://www.cbr.com/the-guide-to-the-guide-to-comics-wizard-${n}-${slug}/`;
 const CBR_SRC = "CBR · The Guide to the Guide to Comics, by Gene Kendall";
 const LINKS = {
-  27: [{ kind: "article", src: CBR_SRC, title: "Wizard #27 (November 1993)", url: CBR(27, "november-1993"),
+  27: [{ src: CBR_SRC, title: "Wizard #27 (November 1993)", url: CBR(27, "november-1993"),
          note: "Covers McFarlane's debut column, where he calls speculators the “pigs of the industry” and has no sympathy for retailers stuck with unsold Image books." }],
-  28: [{ kind: "article", src: "Chris Pearce (blog)", title: "Thrift store finds: Wizard: The Guide to Comics #28", url: "https://chrispearce.wordpress.com/2012/03/24/thrift-store-finds-wizard-the-guide-to-comics-28/" }],
-  29: [{ kind: "article", src: CBR_SRC, title: "Wizard #29 (January 1994)", url: CBR(29, "january-1994"),
+  28: [{ src: "Chris Pearce (blog)", title: "Thrift store finds: Wizard: The Guide to Comics #28", url: "https://chrispearce.wordpress.com/2012/03/24/thrift-store-finds-wizard-the-guide-to-comics-28/" }],
+  29: [{ src: CBR_SRC, title: "Wizard #29 (January 1994)", url: CBR(29, "january-1994"),
          note: "McFarlane looks back on the good news of 1993: Dark Horse's Legend imprint, Topps publishing Jack Kirby, and Marvel keeping its Spider-Man and X-Men lines relevant." }],
-  30: [{ kind: "article", src: CBR_SRC, title: "Wizard #30 (February 1994)", url: CBR(30, "february-1994"),
+  30: [{ src: CBR_SRC, title: "Wizard #30 (February 1994)", url: CBR(30, "february-1994"),
          note: "Mentions McFarlane's shoe-store analogy, which John Byrne later revised, and his reply to Peter David's “But I Digress” using Spawn's sales chart positions." }],
-  33: [{ kind: "article", src: CBR_SRC, title: "Wizard #33 (May 1994)", url: CBR(33, "may-1994") }],
-  34: [{ kind: "article", src: CBR_SRC, title: "Wizard #34 (June 1994)", url: CBR(34, "june-1994") }],
-  36: [{ kind: "article", src: CBR_SRC, title: "Wizard #36 (August 1994)", url: CBR(36, "august-1994"),
+  33: [{ src: CBR_SRC, title: "Wizard #33 (May 1994)", url: CBR(33, "may-1994") }],
+  34: [{ src: CBR_SRC, title: "Wizard #34 (June 1994)", url: CBR(34, "june-1994") }],
+  36: [{ src: CBR_SRC, title: "Wizard #36 (August 1994)", url: CBR(36, "august-1994"),
          note: "McFarlane asks readers how to improve his convention autograph system of one ticket, one signature." }],
-  37: [{ kind: "article", src: CBR_SRC, title: "Wizard #37 (September 1994)", url: CBR(37, "september-1994"),
+  37: [{ src: CBR_SRC, title: "Wizard #37 (September 1994)", url: CBR(37, "september-1994"),
          note: "McFarlane responds to the claim that female action figures don't sell, and points to his upcoming Angela figure." }],
-  38: [{ kind: "article", src: CBR_SRC, title: "Wizard #38 (October 1994)", url: CBR(38, "october-1994"),
+  38: [{ src: CBR_SRC, title: "Wizard #38 (October 1994)", url: CBR(38, "october-1994"),
          note: "McFarlane draws a cartoon mocking a Ralph Macchio editorial that praised fans for avoiding Marvel's competitors “like the plague.”" }],
-  40: [{ kind: "article", src: CBR_SRC, title: "Wizard #40 (December 1994)", url: CBR(40, "december-1994") }],
-  41: [{ kind: "article", src: "Palmer's Picks", title: "Wizard #41: The Best of 1994", url: "https://www.palmerspicks.com/wizard-41-best-of-1994/" }],
-  42: [{ kind: "article", src: CBR_SRC, title: "Wizard #42 (February 1995)", url: CBR(42, "february-1995") }],
-  43: [{ kind: "article", src: CBR_SRC, title: "Wizard #43 (March 1995)", url: CBR(43, "march-1995"),
+  40: [{ src: CBR_SRC, title: "Wizard #40 (December 1994)", url: CBR(40, "december-1994") }],
+  41: [{ src: "Palmer's Picks", title: "Wizard #41: The Best of 1994", url: "https://www.palmerspicks.com/wizard-41-best-of-1994/" }],
+  42: [{ src: CBR_SRC, title: "Wizard #42 (February 1995)", url: CBR(42, "february-1995") }],
+  43: [{ src: CBR_SRC, title: "Wizard #43 (March 1995)", url: CBR(43, "march-1995"),
          note: "In the letters page, Joe Quesada teases McFarlane for turning E.G.O. into a monthly ad for McFarlane products, while plugging his own book, Ash." }],
-  46: [{ kind: "article", src: CBR_SRC, title: "Wizard #46 (June 1995)", url: CBR(46, "june-1995") }],
-  47: [{ kind: "article", src: CBR_SRC, title: "Wizard #47 (July 1995)", url: CBR(47, "july-1995"),
+  46: [{ src: CBR_SRC, title: "Wizard #46 (June 1995)", url: CBR(46, "june-1995") }],
+  47: [{ src: CBR_SRC, title: "Wizard #47 (July 1995)", url: CBR(47, "july-1995"),
          note: "McFarlane offers Spawn merchandise for the best reader letter praising their favorite comic shop." }],
-  48: [{ kind: "article", src: CBR_SRC, title: "Wizard #48 (August 1995)", url: CBR(48, "august-1995"),
+  48: [{ src: CBR_SRC, title: "Wizard #48 (August 1995)", url: CBR(48, "august-1995"),
          note: "With distribution splitting between Marvel/Heroes World and DC/Diamond, McFarlane invites worried independent creators to join Jeff Smith at Image." }],
-  50: [{ kind: "article", src: CBR_SRC, title: "Wizard #50 (October 1995)", url: CBR(50, "october-1995") }],
-  51: [{ kind: "article", src: CBR_SRC, title: "Wizard #51 (November 1995)", url: CBR(51, "november-1995") }]
+  50: [{ src: CBR_SRC, title: "Wizard #50 (October 1995)", url: CBR(50, "october-1995") }],
+  51: [{ src: CBR_SRC, title: "Wizard #51 (November 1995)", url: CBR(51, "november-1995") }]
 };
 // ---- Corrections --------------------------------------------------------
 // The form builds an email to the editor; nothing is stored on the site.
@@ -85,8 +85,8 @@ const EMAIL = "davidtkeogh@gmail.com";
 // Images:  img/wizard-027-cover.webp (+ -cover-sm.webp for the grid, -cover-spread.webp for gatefolds),
 //          img/wizard-027-ego-1.webp, img/wizard-030-letters-1.webp ... (made from the PNG archive in images/)
 // Text:    text/wizard-027-ego-1.txt, text/wizard-030-letters-1.txt ...
-// The page looks for ego-1, ego-2, ... and letters-1, letters-2, ... on its own, so adding
-// files is all it takes. A text file starts with the title on its own line, then a blank line,
+// pages.json lists each issue's pages: after adding or removing files, run make_manifest.py.
+// A text file starts with the title on its own line, then a blank line,
 // then paragraphs separated by blank lines (what ocr_pages.py writes).
 const IMG_DIR = "img/", TXT_DIR = "text/", MAX_PAGES = 8;
 const SPREADS = new Set([31, 38, 39, 40, 42, 43, 45]);   // gatefold covers: -cover-spread.webp exists
@@ -97,7 +97,6 @@ for (let n = 27; n <= 52; n++) {
   const pad = String(n).padStart(3, "0");
   ISSUES.push({
     no: n, month: MONTHS[m], year: y, pad,
-    kind: "column",
     note: NOTES[n] || "",
     cover: `${IMG_DIR}wizard-${pad}-cover.webp`,
     coverSm: `${IMG_DIR}wizard-${pad}-cover-sm.webp`,
@@ -197,8 +196,8 @@ function status(i) {
 
 // ---- Views --------------------------------------------------------------
 function renderFacts() {
-  const cols = ISSUES.filter(i => i.kind === "column").length;
-  const done = ISSUES.filter(i => i.kind === "column" && i.egoSearch).length;
+  const cols = ISSUES.length;
+  const done = ISSUES.filter(i => i.egoSearch).length;
   $("#facts").innerHTML =
     `<span><b>${cols}</b> columns</span><span><b>#27–#52</b> Nov 1993 – Dec 1995</span>` +
     `<span><b>${state.allLoaded ? done : "…"}/${cols}</b> transcribed</span>`;
@@ -277,7 +276,7 @@ function renderSearch(body, list, q) {
   $("#count").textContent = `${hits.length} match${hits.length === 1 ? "" : "es"} for “${q}”`;
   body.innerHTML = hits.length
     ? `<div class="results">${hits.map(h => `<button class="hit" data-no="${h.i.no}"><span class="no">#${h.i.no}</span><span><span class="meta"><span>${h.where} · ${h.i.month} ${h.i.year}</span></span><p>${h.html}</p></span></button>`).join("")}</div>`
-    : `<p class="empty">Nothing matches “${esc(q)}” yet. Only transcribed issues are searchable; ${ISSUES.filter(i => i.kind === "column" && !i.egoSearch).length} columns are still waiting for text.</p>`;
+    : `<p class="empty">Nothing matches “${esc(q)}” yet. Only transcribed issues are searchable; ${ISSUES.filter(i => !i.egoSearch).length} columns are still waiting for text.</p>`;
   body.querySelectorAll(".hit").forEach(b => b.addEventListener("click", () => { location.hash = "issue-" + b.dataset.no; }));
 }
 
@@ -379,16 +378,13 @@ function renderIssue(n, toLetters = false) {   // toLetters: #issue-N-letters, s
     const letterText = i.letterPages.flatMap(p => p.paras);
     const answers = next && next.loaded && next.letterPages.some(p => p.paras.length) ? next : null;
     const loading = `<p class="pending">Loading…</p>`;
-    let column = "";
-    if (i.kind === "column") {
-      column = `<h3>The column</h3>` + (!i.loaded ? loading : egoText.length
-        ? `<div class="column">${paras(egoText)}</div>`
-        : `<p class="pending">The column text for this issue hasn't been transcribed yet.${i.egoPages.some(p => p.img) ? " The page scans are on the left." : ""}</p>`);
-    }
+    const column = `<h3>The column</h3>` + (!i.loaded ? loading : egoText.length
+      ? `<div class="column">${paras(egoText)}</div>`
+      : `<p class="pending">The column text for this issue hasn't been transcribed yet.${i.egoPages.some(p => p.img) ? " The page scans are on the left." : ""}</p>`);
     let letters = "";
     if (i.loaded && i.letterPages.length) {
       letters = `<div class="letters" id="letters"><h3>Letters in this issue</h3>` +
-        (!i.loaded ? loading : letterText.length ? `<div class="column">${paras(letterText)}</div>` : `<p class="pending">None of the letters in this issue mention Todd or E.G.O., so they aren't transcribed. The Magic Words pages are with the scans.</p>`) + `</div>`;
+        (letterText.length ? `<div class="column">${paras(letterText)}</div>` : `<p class="pending">None of the letters in this issue mention Todd or E.G.O., so they aren't transcribed. The Magic Words pages are with the scans.</p>`) + `</div>`;
     }
     $("#app").innerHTML = `
     <article class="reader">
@@ -535,7 +531,7 @@ function renderToddLetters() {
 }
 function renderTodd(scrollTop = true) {
   document.title = "Todd McFarlane · E.G.O. archive";
-  const cols = ISSUES.filter(i => i.kind === "column");
+  const cols = ISSUES;
   $("#app").innerHTML = `
     <article class="reader profile">
       <button class="back" id="back">← All issues</button>
