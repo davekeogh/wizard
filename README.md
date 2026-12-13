@@ -4,8 +4,8 @@ The complete archive of Todd McFarlane's E.G.O. (Everyone's Got Opinions) column
 We all know who Todd McFarlane is, right? He's one of the founders of Image Comics, creator of Spawn, and he drew some of the coolest Spider-Man comics of all time before that too. 
 
 # Issues
- - Wizard #27 (November 1993) - First E.G.O. column
- - Wizard #52 (December 1995) - Final E.G.O. column
+ - Wizard #27 (November 1993) · First E.G.O. column
+ - Wizard #52 (December 1995) · Final E.G.O. column
 
 # Sources
 - The Internet Archive

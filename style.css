@@ -76,10 +76,9 @@ body {
 .issue:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
 .cover {
   aspect-ratio: 8 / 10.9; max-width: 100%; background: var(--slot); position: relative; overflow: hidden;
-  box-shadow: 0 1px 0 var(--rule), 4px 4px 0 var(--ink);
-  transition: transform .15s ease, box-shadow .15s ease;
 }
-.issue:hover .cover { transform: translate(-2px, -2px); box-shadow: 0 1px 0 var(--rule), 6px 6px 0 var(--accent); }
+/* One image style everywhere: ink border, blue offset shadow */
+.cover, .pagebox, .scans .photo img, .mast-art img { border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--accent); }
 .cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 .slot { position: absolute; inset: 0; display: grid; align-content: space-between; padding: 10px; color: var(--slot-ink); }
 .slot .w { font-family: var(--display); font-size: 22px; letter-spacing: .02em; }
@@ -109,7 +108,6 @@ mark.current { outline: 2px solid var(--accent); outline-offset: 1px; }
 
 /* Reading view */
 .reader { padding-block: 20px 0; }
-.back { all: unset; }
 .reader header { display: grid; gap: 6px; padding-block: 18px; border-bottom: 2px solid var(--ink); }
 .reader h2 { font-family: var(--display); font-weight: 400; font-size: clamp(36px, 7vw, 64px); line-height: 1; margin: 0; }
 .reader .sub { font-family: var(--mono); font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 18px; }
@@ -124,7 +122,6 @@ mark.current { outline: 2px solid var(--accent); outline-offset: 1px; }
 }
 .scans { display: grid; gap: 14px; align-content: start; }
 .scans figure { margin: 0; display: grid; gap: 6px; }
-.scans .cover { box-shadow: 4px 4px 0 var(--ink); }
 .scans figcaption { font-family: var(--mono); font-size: 12px; color: var(--muted); }
 .pagebox { aspect-ratio: 8 / 10.9; max-width: 100%; background: var(--slot); display: grid; place-items: center; text-align: center; padding: 16px; font-family: var(--mono); font-size: 12px; color: var(--slot-ink); }
 .pagebox img { width: 100%; height: 100%; object-fit: contain; }
@@ -167,10 +164,10 @@ footer p { margin: 0; max-width: 72ch; }
 
 /* Every link, and every button that acts like one, looks and behaves the same:
    blue, no underline until hovered, the site's focus outline from the keyboard. */
-a, .back, .nav button, .link-btn { color: var(--accent); text-decoration: none; cursor: pointer; }
-a:hover, .back:hover, .nav button:hover, .link-btn:hover { text-decoration: underline; text-underline-offset: 3px; }
-.back:focus-visible, .nav button:focus-visible, .link-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-.back, .nav button, .link-btn { font: 700 14px var(--narrow); text-transform: uppercase; letter-spacing: .05em; }
+a, .nav button, .link-btn { color: var(--accent); text-decoration: none; cursor: pointer; }
+a:hover, .nav button:hover, .link-btn:hover { text-decoration: underline; text-underline-offset: 3px; }
+.nav button:focus-visible, .link-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.nav button, .link-btn { font: 700 14px var(--narrow); text-transform: uppercase; letter-spacing: .05em; }
 .foot-actions { display: flex; gap: 6px 18px; align-items: center; flex-wrap: wrap; max-width: none; }
 dialog#fix { border: 2px solid var(--ink); background: var(--card); color: var(--ink); padding: 22px; width: min(560px, calc(100vw - 32px)); max-height: calc(100vh - 32px); overflow: auto; }
 dialog#fix::backdrop { background: rgba(10, 12, 18, .55); }
@@ -181,7 +178,6 @@ dialog#fix::backdrop { background: rgba(10, 12, 18, .55); }
 .fix-row { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; margin-top: 18px; }
 .fix-note { font-family: var(--read); font-size: 15px; color: var(--muted); margin: 6px 0; }
 #fix-status { font: 500 13px var(--mono); color: var(--muted); }
-@media (prefers-reduced-motion: reduce) { .cover { transition: none; } }
 
 /* Image viewer: scans and covers open here, over the page. */
 dialog#viewer { --accent: #9db8ff; width: 100vw; height: 100vh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0;
@@ -224,20 +220,22 @@ dialog#viewer::backdrop { background: #0b0d12; }
 .column h2 { font: 700 13px var(--narrow); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 28px 0 10px; }
 .column h2:first-child { margin-top: 0; }
 /* Masthead art: McFarlane's Wizard #1 cover */
-.mast { position: relative; }
-.mast-art { float: right; width: 280px; margin: 0 0 16px 40px; transform: rotate(2.5deg); display: grid; gap: 10px; text-decoration: none; }
-.mast-art img { width: 100%; aspect-ratio: 8 / 10.9; object-fit: cover; display: block; border: 2px solid var(--ink);
-  box-shadow: 8px 8px 0 var(--accent); transition: transform .15s, box-shadow .15s; }
+/* Text on the left; the cover fills the space to its right, as tall as the text (app.js sets --art-h) */
+.mast[hidden] { display: none; }
+.mast { display: grid; grid-template-columns: minmax(0, 640px) minmax(220px, 1fr); column-gap: 40px; }
+.mast-text { grid-column: 1; grid-row: 1; }
+.mast-art { grid-column: 2; grid-row: 1; justify-self: end; align-self: start; display: grid; gap: 10px; text-decoration: none;
+  width: min(100%, calc(var(--art-h, 380px) * 8 / 10.9)); }
+.mast-art img { width: 100%; aspect-ratio: 8 / 10.9; object-fit: cover; display: block; }
 .mast-art:hover { text-decoration: none; }
-.mast-art:hover img { transform: translate(-3px, -3px); box-shadow: 11px 11px 0 var(--accent); }
 .mast-art span { font: 11px var(--mono); color: var(--muted); text-align: right; }
-.mast::after { content: ""; display: block; clear: both; }
 @media (max-width: 760px) {
-  .mast-art { width: 120px; margin: 0 0 10px 16px; transform: rotate(3deg); }
-  .mast-art img { box-shadow: 5px 5px 0 var(--accent); }
+  .mast { display: block; }
+  .mast-art { float: right; width: 120px; margin: 0 0 10px 16px; }
+  .mast::after { content: ""; display: block; clear: both; }
   .mast-art span { display: none; }
 }
-.scans .photo img { width: 100%; display: block; border: 2px solid var(--ink); box-shadow: 6px 6px 0 var(--accent); }
+.scans .photo img { width: 100%; display: block; }
 .fix-x { position: absolute; top: 12px; right: 14px; font-size: 20px; line-height: 1; padding: 4px 6px; background: none; border: 0; }
 .fix-x:hover { text-decoration: none; color: var(--ink); }
 #fix h2 { padding-right: 32px; }
@@ -250,3 +248,4 @@ dialog#viewer::backdrop { background: #0b0d12; }
   border: 0; background: none; color: var(--accent); font-size: 18px; line-height: 1; cursor: pointer; }
 .search-x:hover { color: var(--ink); }
 .search-x[hidden] { display: none; }
+.column .byline { font: 700 14px var(--narrow); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 0 0 16px; }

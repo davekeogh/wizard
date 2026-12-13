@@ -1,7 +1,6 @@
 // ---- Data ---------------------------------------------------------------
 // ---- Wording used in more than one place: change it here --------------------
 const WORDS = {
-  back: "← All issues",
   notWritten: "Not written yet.",
   fixNote: "Notice any errors? Submit them to improve the archive.",
   fixButton: "Submit a correction",
@@ -11,11 +10,13 @@ const WORDS = {
 };
 const SRC = { kayfabe: "Cartoonist Kayfabe · YouTube", archive: "Internet Archive", wikipedia: "Wikipedia" };
 const WIKI_WIZARD = { src: SRC.wikipedia, title: "Wizard (magazine)", url: "https://en.wikipedia.org/wiki/Wizard_(magazine)" };
-const backButton = () => `<button class="back" id="back">${WORDS.back}</button>`;
 const notWritten = (cls = "") => `<p class="pending${cls ? " " + cls : ""}">${WORDS.notWritten}</p>`;
 const sideFix = (no = "") => `<section class="side-fix"><p>${WORDS.fixNote}</p><button class="btn" data-correct="${no}">${WORDS.fixButton}</button></section>`;
-function wireBack(scrollTop = true) {   // after drawing a page: the back button, and start at the top
-  $("#back").onclick = () => { location.hash = ""; };
+const SITE_TITLE = document.title;   // from <title> in index.html
+function setTitle(page) {            // "Page · site title", or just the site title on the cover grid
+  document.title = page ? `${page} · ${SITE_TITLE}` : SITE_TITLE;
+}
+function toTop(scrollTop = true) {   // after drawing a page: start at the top
   if (scrollTop) window.scrollTo(0, 0);
 }
 
@@ -47,12 +48,12 @@ const KAYFABE = {
   41: [["tRd0OVTG89Q", "Wizard 41 January 1995"]],
   42: [["-QuJPxfscmY", "Wizard Magazine 42, February 1995"]],
   43: [["H_0BTx9YpjU", "Wizard 43 March 1995"]],
-  44: [["75aJiYmHOv0", "Wizard 44 - April 1995: Ed Talks about his time at the Joe Kubert School, Gen13, Scud, Birthquake"]],
+  44: [["75aJiYmHOv0", "Wizard 44 · April 1995: Ed Talks about his time at the Joe Kubert School, Gen13, Scud, Birthquake"]],
   45: [["Dl1UWYc_VMU", "Wizard Magazine 45, The April Fools Issue, 1995"]],
   46: [["Ij9SiqGVi5E", "Wizard Magazine issue 46. May 1995! The Comic Boom Officially Goes BUST!"]],
   47: [["5cY0klhoQwk", "The Sandman movie cast! John Byrne's Wonder Woman! Dredd! Ryan Ottley's Maxx! Wizard 47, June 1995"]],
   48: [["32e3Na1yvpY", "Wizard Magazine 48, August 1995"]],
-  49: [["E_wi-WRlApk", "Wizard 49 - Sep 1995: X-Men, Joe Madureira, Deodato, Vertigo writers, and artist portfolios"]],
+  49: [["E_wi-WRlApk", "Wizard 49 · Sep 1995: X-Men, Joe Madureira, Deodato, Vertigo writers, and artist portfolios"]],
   50: [["TzwpuH7lwfQ", "Wizard Magazine issue 50, October 1995. Victory Lap or Flop? Cartoonist Kayfabe 4th Anniversary!"]],
   51: [["yru74c-cnyc", "Comic Books Are Dying in November 1995 -- Wizard 51"]],
   52: [["vIfKMTBRUe4", "Wizard 52, December 1995, X-Files, Pitt, Alan Moore, Batman"]]
@@ -148,7 +149,10 @@ function parseText(raw, kind, k) {
     if (/^\[TITLE NOT DETECTED\]$/i.test(first)) blocks.shift();
     else if (kind === "ego" && k === 1 && first.length <= 100 && !/[.!?”"]$/.test(first) && blocks.length > 1) title = blocks.shift();
   }
-  return { title, paras: blocks };
+  // "by Todd McFarlane" on its own line after the title: shown as a byline, not a paragraph
+  let byline = "";
+  if (title && blocks.length > 1 && /^by\s+\S/i.test(blocks[0]) && blocks[0].length <= 60) byline = blocks.shift();
+  return { title, byline, paras: blocks };
 }
 // pages.json (made by make_manifest.py) lists which pages each issue has, so the site
 // doesn't have to ask for page 1, 2, 3... until one is missing. Without it, it probes.
@@ -176,7 +180,8 @@ function loadIssue(i) {
   if (!i.promise) i.promise = Promise.all([discover(i, "ego"), discover(i, "letters")]).then(([ego, letters]) => {
     i.egoPages = ego; i.letterPages = letters;
     i.title = (ego[0] && ego[0].title) || "";
-    i.egoSearch = ego.map(p => p.paras.join("\n")).join("\n");
+    i.byline = (ego[0] && ego[0].byline) || "";
+    i.egoSearch = [i.byline, ...ego.map(p => p.paras.join("\n"))].filter(Boolean).join("\n");
     i.lettersSearch = letters.map(p => p.paras.join("\n")).join("\n");
     i.hasText = !!(i.egoSearch || i.lettersSearch);
     i.loaded = true;
@@ -224,7 +229,7 @@ function renderFacts() {
 }
 
 function renderIndex() {
-  document.title = "E.G.O. archive";
+  setTitle();
   const app = $("#app");
   app.innerHTML = `
     <div class="bar">
@@ -388,7 +393,7 @@ function showMatches(first) {
 function renderIssue(n, toLetters = false) {   // toLetters: #issue-N-letters, scroll to the letters
   const i = byNo(n);
   if (!i) { location.hash = ""; return; }
-  document.title = `Wizard #${i.no} · E.G.O. archive`;
+  setTitle(`Wizard #${i.no}`);
   const prev = byNo(n - 1), next = byNo(n + 1);
   let scrolledToLetters = false;
   const draw = first => {
@@ -397,7 +402,7 @@ function renderIssue(n, toLetters = false) {   // toLetters: #issue-N-letters, s
     const answers = next && next.loaded && next.letterPages.some(p => p.paras.length) ? next : null;
     const loading = `<p class="pending">Loading…</p>`;
     const column = `<h3>The column</h3>` + (!i.loaded ? loading : egoText.length
-      ? `<div class="column">${paras(egoText)}</div>`
+      ? `<div class="column">${i.byline ? `<p class="byline">${esc(i.byline)}</p>` : ""}${paras(egoText)}</div>`
       : `<p class="pending">The column text for this issue hasn't been transcribed yet.${i.egoPages.some(p => p.img) ? " The page scans are on the left." : ""}</p>`);
     let letters = "";
     if (i.loaded && i.letterPages.length) {
@@ -406,7 +411,6 @@ function renderIssue(n, toLetters = false) {   // toLetters: #issue-N-letters, s
     }
     $("#app").innerHTML = `
     <article class="reader">
-      ${backButton()}
       <header>
         <div class="kicker">E.G.O. column</div>
         <h2>Wizard #${i.no}${i.title ? ": " + hl(esc(i.title)) : ""}</h2>
@@ -435,7 +439,6 @@ function renderIssue(n, toLetters = false) {   // toLetters: #issue-N-letters, s
         <button id="next" ${next ? "" : "disabled"}>#${next ? next.no : ""} →</button>
       </nav>
     </article>`;
-    wireBack(false);
     if (prev) $("#prev").onclick = () => { location.hash = "issue-" + prev.no; };
     if (next) $("#next").onclick = () => { location.hash = "issue-" + next.no; };
     if (first && !toLetters) window.scrollTo(0, 0);
@@ -544,10 +547,9 @@ function toddLettersHTML() {
     </div>`).join("");
 }
 function renderToddLetters() {
-  document.title = `${WORDS.toddLetters} · E.G.O. archive`;
+  setTitle(WORDS.toddLetters);
   $("#app").innerHTML = `
     <article class="reader profile tl-page">
-      ${backButton()}
       <header>
         <div class="kicker">${WORDS.afterEgo}</div>
         <h2>${WORDS.toddLetters}</h2>
@@ -563,14 +565,13 @@ function renderToddLetters() {
       </div>
       </div>
     </article>`;
-  wireBack();
+  toTop();
 }
 function renderTodd(scrollTop = true) {
-  document.title = "Todd McFarlane · E.G.O. archive";
+  setTitle("Todd McFarlane");
   const cols = ISSUES;
   $("#app").innerHTML = `
     <article class="reader profile">
-      ${backButton()}
       <header>
         <div class="kicker">Profile</div>
         <h2>Todd McFarlane</h2>
@@ -592,7 +593,7 @@ function renderTodd(scrollTop = true) {
         </div>
       </div>
     </article>`;
-  wireBack(scrollTop);
+  toTop(scrollTop);
 }
 
 // ---- Profile: Wizard magazine (#wizard) ---------------------------------
@@ -617,10 +618,9 @@ const WIZARD_CREDITS = [
   ["Contributing Writers", "Sean Aune, Steve Blackwell, Jack Curtin, Dave Galvan, Jeffrey Jacobson, John B. Lacey, Greg McElhatton, Todd McFarlane, Jim McLauchlin, Ruth Morrison, Tom Palmer Jr., Buddy Scalera, John Seals, Michael Searle, Stephen Shamus, Marc Shapiro, Craig Shutt", "from Wizard #43, March 1995"]
 ];
 function renderWizard() {
-  document.title = "Wizard magazine · E.G.O. archive";
+  setTitle("Wizard magazine");
   $("#app").innerHTML = `
     <article class="reader profile">
-      ${backButton()}
       <header>
         <div class="kicker">Profile</div>
         <h2>Wizard Magazine</h2>
@@ -640,7 +640,7 @@ function renderWizard() {
         </div>
       </div>
     </article>`;
-  wireBack();
+  toTop();
 }
 
 // ---- Sources -----------------------------------------------------------------
@@ -652,10 +652,9 @@ const SOURCES = [
   { src: "Tesseract OCR", title: "Used to transcribe the pages", url: "https://github.com/tesseract-ocr/tesseract" }
 ];
 function renderSources() {
-  document.title = "Sources · E.G.O. archive";
+  setTitle("Sources");
   $("#app").innerHTML = `
     <article class="reader profile sources">
-      ${backButton()}
       <header>
         <div class="kicker">${WORDS.aboutArchive}</div>
         <h2>Sources</h2>
@@ -665,22 +664,21 @@ function renderSources() {
         <section class="links"><h3>Sources used</h3><ul>${SOURCES.map(linkItem).join("")}</ul></section>
       </div>
     </article>`;
-  wireBack();
+  toTop();
 }
 
 // ---- Notes (#notes): content/notes.md -----------------------------------------
 function renderNotes() {
-  document.title = "Notes · E.G.O. archive";
+  setTitle("Notes");
   $("#app").innerHTML = `
     <article class="reader profile sources">
-      ${backButton()}
       <header>
         <div class="kicker">${WORDS.aboutArchive}</div>
         <h2>Notes</h2>
       </header>
       <div class="text">${content.notes.trim() ? `<div class="column notes">${mdHTML(content.notes)}</div>` : notWritten()}</div>
     </article>`;
-  wireBack();
+  toTop();
 }
 
 function route() { CONTENT.then(routeNow); }
@@ -755,6 +753,13 @@ $("#viewer").addEventListener("close", () => { $("#v-img").removeAttribute("src"
 window.addEventListener("hashchange", route);
 route();
 loadAll();
+
+// Masthead cover: as tall as the text beside it (the caption sits underneath)
+{
+  const mast = $("#mast"), text = $(".mast-text"), cap = $(".mast-art span");
+  const fit = () => mast.style.setProperty("--art-h", Math.max(240, text.offsetHeight - cap.offsetHeight - 10) + "px");
+  new ResizeObserver(fit).observe(text);
+}
 
 // Floating buttons, bottom right: "⌂ Home" on every page but the cover grid,
 // "↑ Top" once scrolled past the first screen.
