@@ -105,11 +105,11 @@ const EMAIL = "davidtkeogh@gmail.com";
 // ---- Issues and where their files live ---------------------------------
 // Images:  img/wizard-027-cover.webp (+ -cover-sm.webp for the grid, -cover-spread.webp for gatefolds),
 //          img/wizard-027-ego-1.webp, img/wizard-030-letters-1.webp ... (made from the PNG archive in images/)
-// Text:    text/wizard-027-ego-1.txt, text/wizard-030-letters-1.txt ...
-// pages.json lists each issue's pages: after adding or removing files, run make_manifest.py.
-// A text file starts with the title on its own line, then a blank line,
-// then paragraphs separated by blank lines (what ocr_pages.py writes).
-const IMG_DIR = "img/", TXT_DIR = "text/", MAX_PAGES = 8;
+// Text:    content/wizard-027-ego.md (the column) and content/wizard-027-letters.md, one file per
+//          issue, in Markdown: "# Title", an optional "*by Todd McFarlane*" line, then the text.
+//          (text/ holds the raw OCR for history; the site doesn't read it.)
+// pages.json lists each issue's page images and text files: after adding or removing one, run make_manifest.py.
+const IMG_DIR = "img/", CONTENT_DIR = "content/", MAX_PAGES = 8;
 const SPREADS = new Set([31, 38, 39, 40, 42, 43, 45]);   // gatefold covers: -cover-spread.webp exists
 const ISSUES = [];
 for (let n = 27; n <= 52; n++) {
@@ -125,8 +125,9 @@ for (let n = 27; n <= 52; n++) {
     links: [...(LINKS[n] || []), ...kayfabe(n)],
     source: `https://archive.org/download/wizard-magazine/Wizard%20Magazine%20${pad}.cbz`,
     loaded: false,
-    egoPages: [], letterPages: [],      // filled by loadIssue(): { k, img, title, paras }
-    title: "", hasText: false, egoSearch: "", lettersSearch: ""
+    egoPages: [], letterPages: [],      // filled by loadIssue(): page images, { k, img }
+    title: "", byline: "", egoHTML: "", lettersHTML: "",   // and the text, from content/*.md
+    hasText: false, egoSearch: "", lettersSearch: ""
   });
 }
 
@@ -140,49 +141,44 @@ async function getText(src) {
     return /^\s*<(!doctype|html)/i.test(t) ? null : t;   // a server's "not found" page, not a text file
   } catch (e) { return null; }
 }
-function parseText(raw, kind, k) {
-  if (raw === null) return { title: "", paras: [] };
-  const blocks = raw.replace(/\r/g, "").split(/\n\s*\n/).map(b => b.replace(/\s*\n\s*/g, " ").trim()).filter(Boolean);
-  let title = "";
-  if (blocks.length) {
-    const first = blocks[0];
-    if (/^\[TITLE NOT DETECTED\]$/i.test(first)) blocks.shift();
-    else if (kind === "ego" && k === 1 && first.length <= 100 && !/[.!?”"]$/.test(first) && blocks.length > 1) title = blocks.shift();
-  }
-  // "by Todd McFarlane" on its own line after the title: shown as a byline, not a paragraph
-  let byline = "";
-  if (title && blocks.length > 1 && /^by\s+\S/i.test(blocks[0]) && blocks[0].length <= 60) byline = blocks.shift();
-  return { title, byline, paras: blocks };
+// An issue's Markdown: "# Title", then an optional "by ..." line (plain or *in italics*), then the text.
+function parseArticle(md) {
+  if (md === null) return { title: "", byline: "", html: "", plain: "" };
+  let body = md.replace(/\r/g, "").trim(), title = "", byline = "", m;
+  if ((m = body.match(/^#[ \t]+(.+)\n*/))) { title = plainOf(marked.parseInline(m[1])); body = body.slice(m[0].length); }
+  if ((m = body.match(/^([*_]?)(by\s+[^\n*_]{1,60})\1[ \t]*(\n\s*\n|$)/i))) { byline = m[2].trim(); body = body.slice(m[0].length); }
+  const html = body ? marked.parse(body) : "";
+  return { title, byline, html, plain: plainOf(html) };
 }
-// pages.json (made by make_manifest.py) lists which pages each issue has, so the site
-// doesn't have to ask for page 1, 2, 3... until one is missing. Without it, it probes.
+function plainOf(html) {   // the words, one block per line, for search
+  const t = document.createElement("template"); t.innerHTML = html;
+  return [...t.content.childNodes].map(n => n.textContent.trim()).filter(Boolean).join("\n");
+}
+// pages.json (made by make_manifest.py) lists each issue's page images and which of its two
+// Markdown files exist, so the site doesn't have to ask for each. Without it, it probes.
 const MANIFEST = fetch("pages.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : null).catch(() => null);
-async function discover(i, kind) {
-  const out = [];
+async function discover(i, kind) {   // page images: [{ k, img }]
   const manifest = await MANIFEST;
-  if (manifest) {
-    for (const p of (manifest[i.no] || {})[kind] || []) {
-      const base = `wizard-${i.pad}-${kind}-${p.k}`;
-      const raw = p.txt ? await getText(`${TXT_DIR}${base}.txt`) : null;
-      out.push({ k: p.k, img: p.img ? `${IMG_DIR}${base}.webp` : "", ...parseText(raw, kind, p.k) });
-    }
-    return out;
-  }
+  if (manifest) return ((manifest[i.no] || {})[kind] || []).map(k => ({ k, img: `${IMG_DIR}wizard-${i.pad}-${kind}-${k}.webp` }));
+  const out = [];
   for (let k = 1; k <= MAX_PAGES; k++) {
-    const base = `wizard-${i.pad}-${kind}-${k}`;
-    const [hasImg, raw] = await Promise.all([imgOK(`${IMG_DIR}${base}.webp`), getText(`${TXT_DIR}${base}.txt`)]);
-    if (!hasImg && raw === null) break;
-    out.push({ k, img: hasImg ? `${IMG_DIR}${base}.webp` : "", ...parseText(raw, kind, k) });
+    const img = `${IMG_DIR}wizard-${i.pad}-${kind}-${k}.webp`;
+    if (!(await imgOK(img))) break;
+    out.push({ k, img });
   }
   return out;
 }
+async function article(i, kind) {
+  const manifest = await MANIFEST;
+  if (manifest && !((manifest[i.no] || {}).text || []).includes(kind)) return parseArticle(null);
+  return parseArticle(await getText(`${CONTENT_DIR}wizard-${i.pad}-${kind}.md`));
+}
 function loadIssue(i) {
-  if (!i.promise) i.promise = Promise.all([discover(i, "ego"), discover(i, "letters")]).then(([ego, letters]) => {
+  if (!i.promise) i.promise = Promise.all([discover(i, "ego"), discover(i, "letters"), article(i, "ego"), article(i, "letters")]).then(([ego, letters, col, let_]) => {
     i.egoPages = ego; i.letterPages = letters;
-    i.title = (ego[0] && ego[0].title) || "";
-    i.byline = (ego[0] && ego[0].byline) || "";
-    i.egoSearch = [i.byline, ...ego.map(p => p.paras.join("\n"))].filter(Boolean).join("\n");
-    i.lettersSearch = letters.map(p => p.paras.join("\n")).join("\n");
+    i.title = col.title; i.byline = col.byline; i.egoHTML = col.html; i.lettersHTML = let_.html;
+    i.egoSearch = [col.byline, col.plain].filter(Boolean).join("\n");
+    i.lettersSearch = let_.plain;
     i.hasText = !!(i.egoSearch || i.lettersSearch);
     i.loaded = true;
   });
@@ -312,7 +308,21 @@ function hl(html) {
   if (esc(q) !== q) return html.replace(re, m => `<mark>${m}</mark>`);   // the search itself has & ' " < >
   return html.split(/(&[#\w]+;)/).map((part, k) => k % 2 ? part : part.replace(re, m => `<mark>${m}</mark>`)).join("");
 }
-function paras(list) { return list.map(p => `<p>${hl(esc(p))}</p>`).join(""); }
+// Highlight the current search in rendered HTML: only in the words, never inside tags.
+function hlHTML(html) {
+  const q = state.q.trim();
+  if (!q) return html;
+  const re = new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi");
+  const t = document.createElement("template"); t.innerHTML = html;
+  const walk = document.createTreeWalker(t.content, NodeFilter.SHOW_TEXT), nodes = [];
+  while (walk.nextNode()) nodes.push(walk.currentNode);
+  for (const n of nodes) {
+    const parts = n.data.split(new RegExp(`(${re.source})`, "gi"));
+    if (parts.length < 2) continue;
+    n.replaceWith(...parts.map((p, k) => { if (k % 2 === 0) return p; const m = document.createElement("mark"); m.textContent = p; return m; }));
+  }
+  return t.innerHTML;
+}
 function pageFig(p, label) {
   if (!p.img) return "";
   return `<figure><a href="${p.img}" target="_blank" rel="noopener" data-zoom="${esc(label)} · Wizard #${p.no}" aria-label="Open the ${esc(label)} scan full size"><div class="pagebox"><img src="${p.img}" alt="${esc(label)} scan" loading="lazy"></div></a><figcaption>${esc(label)}</figcaption></figure>`;
@@ -397,17 +407,15 @@ function renderIssue(n, toLetters = false) {   // toLetters: #issue-N-letters, s
   const prev = byNo(n - 1), next = byNo(n + 1);
   let scrolledToLetters = false;
   const draw = first => {
-    const egoText = i.egoPages.flatMap(p => p.paras);
-    const letterText = i.letterPages.flatMap(p => p.paras);
-    const answers = next && next.loaded && next.letterPages.some(p => p.paras.length) ? next : null;
+    const answers = next && next.loaded && next.lettersHTML ? next : null;
     const loading = `<p class="pending">Loading…</p>`;
-    const column = `<h3>The column</h3>` + (!i.loaded ? loading : egoText.length
-      ? `<div class="column">${i.byline ? `<p class="byline">${esc(i.byline)}</p>` : ""}${paras(egoText)}</div>`
+    const column = (!i.loaded ? loading : i.egoHTML
+      ? `<div class="column">${i.byline ? `<p class="byline">${hl(esc(i.byline))}</p>` : ""}${hlHTML(i.egoHTML)}</div>`
       : `<p class="pending">The column text for this issue hasn't been transcribed yet.${i.egoPages.some(p => p.img) ? " The page scans are on the left." : ""}</p>`);
     let letters = "";
     if (i.loaded && i.letterPages.length) {
       letters = `<div class="letters" id="letters"><h3>Letters in this issue</h3>` +
-        (letterText.length ? `<div class="column">${paras(letterText)}</div>` : `<p class="pending">None of the letters in this issue mention Todd or E.G.O., so they aren't transcribed. The Magic Words pages are with the scans.</p>`) + `</div>`;
+        (i.lettersHTML ? `<div class="column">${hlHTML(i.lettersHTML)}</div>` : `<p class="pending">None of the letters in this issue mention Todd or E.G.O., so they aren't transcribed. The Magic Words pages are with the scans.</p>`) + `</div>`;
     }
     $("#app").innerHTML = `
     <article class="reader">
@@ -469,7 +477,6 @@ const TODD_LINKS = [
 //   home.md, footer.md, todd-letters.md, notes.md   the text as it is (## headings allowed)
 //   todd.md, wizard.md, sources.md        sections, each starting with a "## Heading" line.
 //       A section with nothing under its heading shows "Not written yet".
-const CONTENT_DIR = "content/";
 const content = {};
 const mdHTML = md => marked.parse(md || "");
 function sections(md) {   // "## Heading" sections -> [{ heading, body }]
