@@ -9,4 +9,5 @@ Why should a book like Shaman’s Tears be halted while Rob Liefeld gets to draw
 I am completely boycotting Image comics and am going to encourage everyone I know to do the same. As far as Mr. Grell, Mr. Johnson, Mr. Stroma, Mr. Gordan, Mr. Ordway, Mr. Griffen, and their respective creative staffs. I'll be sure to follow you, and hopefully your wonderful creations, to whichever companies are lucky enough to get you.
 
 Jeffery J. LaJauala
+
 Lafayette, La.
