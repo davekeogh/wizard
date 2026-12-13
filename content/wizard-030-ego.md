@@ -1,13 +1,13 @@
-by Tadd McFarlane In response to Peter Dovid and George Perez’ Above Feter David’s column “But! Digress “ shows a.
+*by Todd McFarlane*
 
-Hutk punching Spawn through a 7 George Pérez drawing of the cement wall as Lf Sachs from. Perera Sachs ond Violens fooks on oe aEAD 11 #13
+ In response to Peter David and George Perez’s comments in Comics Buyers Guide #1042, my response is such
+
+ [Image showing Spawn as the top selling comic book]
+
+A few pages, and many books later
+
+[Image showing Sachs & Violens by David and Perez is selling poorly]
 
 Now we’re even!
 
-PS Taal the retatlers that I affended »n Wizord #27’s EG O column, I went back and reread it, and found 1 did not make my point clear as ta what retarlers I was colling “pigs \* Use tis as yaur barometer of what a “pig” 1s to Todd McFarlane Go up to yaur focal dealer of comics, and ask them if they’ve gat any Jack Kirby comics. If they soy, \*Who” then they are pigs The equotian is simple: Todd’s “pigs” =”Jack who8”
-
-Any industry professionel who wishes to respond to the oplmens stoled here, should wate to
-
-£GO,?9 Box 5001, Monsey, NY 10957-8001 z’s comments in Comics Buyer’s Guide #1042, my response is such DRACULA VS ZORRO #1 LEGHEO.N 93 #61 BLOODRUSH #1 TEENAGE MUTANT NINJA TU OUTSIDERS #2 PINHEAD-MARSHAL CLASSIC STAR WARS #14 ST AR CORPS #2 SACHS & VIOLENS #2
-
-FEOAUARY 1994 209
+P.S. To all the retailers that offended in Wizard #27’s E.G.O. column, I went back and reread it, and found I did not make my point clear as to what retailers I was calling "pigs." Use this as your barometer of what a "pig" is to Todd McFarlane. Go up to your local dealer of comics, and ask them if they’ve got any Jack Kirby comics. If they say, "Who" then they are pigs. The equation is simple: Todd’s "pigs" = "Jack who?"
