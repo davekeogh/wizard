@@ -107,7 +107,7 @@ mark.current { outline: 2px solid var(--accent); outline-offset: 1px; }
 .empty { font-family: var(--read); color: var(--muted); padding-block: 24px; }
 
 /* Reading view */
-.reader { padding-block: 20px 0; }
+.reader { padding-block: 20px 40px; }
 .reader header { display: grid; gap: 6px; padding-block: 18px; border-bottom: 2px solid var(--ink); }
 .reader h2 { font-family: var(--display); font-weight: 400; font-size: clamp(36px, 7vw, 64px); line-height: 1; margin: 0; }
 .reader .sub { font-family: var(--mono); font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 18px; }
@@ -147,9 +147,6 @@ mark.current { outline: 2px solid var(--accent); outline-offset: 1px; }
 .col-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 6px 18px; max-width: 70ch; }
 .col-list a { font: 700 15px var(--narrow); text-decoration: none; }
 .col-list span { font: 400 13px var(--mono); color: var(--muted); }
-.nav { display: flex; justify-content: space-between; gap: 12px; margin-top: 32px; padding-bottom: 18px; }
-.nav button { all: unset; }
-.nav button[disabled] { visibility: hidden; }
 .source { font-family: var(--mono); font-size: 12px; }
 
 footer { border-top: 2px solid var(--ink); padding-block: 22px 40px; font-family: var(--read); font-size: 14px; color: var(--muted); display: grid; gap: 10px; }
@@ -164,10 +161,10 @@ footer p { margin: 0; max-width: 72ch; }
 
 /* Every link, and every button that acts like one, looks and behaves the same:
    blue, no underline until hovered, the site's focus outline from the keyboard. */
-a, .nav button, .link-btn { color: var(--accent); text-decoration: none; cursor: pointer; }
-a:hover, .nav button:hover, .link-btn:hover { text-decoration: underline; text-underline-offset: 3px; }
-.nav button:focus-visible, .link-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-.nav button, .link-btn { font: 700 14px var(--narrow); text-transform: uppercase; letter-spacing: .05em; }
+a, .link-btn { color: var(--accent); text-decoration: none; cursor: pointer; }
+a:hover, .link-btn:hover { text-decoration: underline; text-underline-offset: 3px; }
+.link-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.link-btn { font: 700 14px var(--narrow); text-transform: uppercase; letter-spacing: .05em; }
 .foot-actions { display: flex; gap: 6px 18px; align-items: center; flex-wrap: wrap; max-width: none; }
 dialog#fix { border: 2px solid var(--ink); background: var(--card); color: var(--ink); padding: 22px; width: min(560px, calc(100vw - 32px)); max-height: calc(100vh - 32px); overflow: auto; }
 dialog#fix::backdrop { background: rgba(10, 12, 18, .55); }

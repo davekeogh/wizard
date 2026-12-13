@@ -404,7 +404,7 @@ function renderIssue(n, toLetters = false) {   // toLetters: #issue-N-letters, s
   const i = byNo(n);
   if (!i) { location.hash = ""; return; }
   setTitle(`Wizard #${i.no}`);
-  const prev = byNo(n - 1), next = byNo(n + 1);
+  const next = byNo(n + 1);
   let scrolledToLetters = false;
   const draw = first => {
     const answers = next && next.loaded && next.lettersHTML ? next : null;
@@ -442,13 +442,7 @@ function renderIssue(n, toLetters = false) {   // toLetters: #issue-N-letters, s
           ${(LATER[i.no] || []).length ? `<div class="letters later"><h3>Later responses</h3>${LATER[i.no].map(r => `<p class="later-src">Wizard #${r.no}, ${r.date} · “${esc(r.heading)}”</p><div class="column">${r.text.map(t => `<p>${hl(esc(t))}</p>`).join("")}<p class="from">${esc(r.from)}</p><p class="reply">${esc(r.reply)}</p></div>`).join("")}</div>` : ""}
         </div>
       </div>
-      <nav class="nav">
-        <button id="prev" ${prev ? "" : "disabled"}>← #${prev ? prev.no : ""}</button>
-        <button id="next" ${next ? "" : "disabled"}>#${next ? next.no : ""} →</button>
-      </nav>
     </article>`;
-    if (prev) $("#prev").onclick = () => { location.hash = "issue-" + prev.no; };
-    if (next) $("#next").onclick = () => { location.hash = "issue-" + next.no; };
     if (first && !toLetters) window.scrollTo(0, 0);
     showMatches(first && !toLetters);
     if (toLetters && !scrolledToLetters && $("#letters")) {
@@ -768,14 +762,21 @@ loadAll();
   new ResizeObserver(fit).observe(text);
 }
 
-// Floating buttons, bottom right: "⌂ Home" on every page but the cover grid,
-// "↑ Top" once scrolled past the first screen.
+// Floating buttons, bottom right: "← #N" and "#N →" on issue pages,
+// "⌂ Home" on every page but the cover grid, "↑ Top" once scrolled past the first screen.
 function updateToTop() {
+  const m = location.hash.match(/^#issue-(\d+)/);
+  const prev = m && byNo(+m[1] - 1), next = m && byNo(+m[1] + 1);
+  $("#to-prev").hidden = !prev;
+  $("#to-next").hidden = !next;
+  if (prev) { $("#to-prev").textContent = `← #${prev.no}`; $("#to-prev").dataset.no = prev.no; $("#to-prev").setAttribute("aria-label", `Previous issue, Wizard #${prev.no}`); }
+  if (next) { $("#to-next").textContent = `#${next.no} →`; $("#to-next").dataset.no = next.no; $("#to-next").setAttribute("aria-label", `Next issue, Wizard #${next.no}`); }
   $("#to-home").hidden = !location.hash || location.hash === "#";
   $("#to-top").hidden = !(window.scrollY > window.innerHeight * 0.8);
 }
 $("#to-top").addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
 $("#to-home").addEventListener("click", () => { location.hash = ""; });
+for (const id of ["#to-prev", "#to-next"]) $(id).addEventListener("click", e => { location.hash = "issue-" + e.currentTarget.dataset.no; });
 updateToTop();
 window.addEventListener("scroll", updateToTop, { passive: true });
 window.addEventListener("hashchange", updateToTop);
