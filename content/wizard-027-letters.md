@@ -6,7 +6,7 @@ I have been a big fan of Image from the very beginning. I enjoyed WildCA Ts, Pit
 
 Why should a book like Shaman’s Tears be halted while Rob Liefeld gets to draw nothing but splash pages of recycled characters with absolutely no story?
 
-I am completely boycotting Image comics and am going to encourage everyone I know to do the same. As far as Mr. Grell, Mr. Johnson, Mr. Stroma, Mr. Gordan, Mr. Ordway, Mr. Griffen, and their respective creative staffs. I'll be sure to follow you, and hopefully your wonderful creations, to whichever companies are lucky enough to get you.
+I am completely boycotting Image comics and am going to encourage everyone I know to do the same. As far as Mr. Grell, Mr. Johnson, Mr. Stroma, Mr. Gordon, Mr. Ordway, Mr. Griffen, and their respective creative staffs. I'll be sure to follow you, and hopefully your wonderful creations, to whichever companies are lucky enough to get you.
 
 Jeffery J. LaJauala
 
