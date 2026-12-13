@@ -10,7 +10,7 @@ or an issue's Markdown file in content/.
 
 (text/ holds the raw OCR for history; the site doesn't read it, so it isn't listed.)
 
-Usage: python make_manifest.py            (run from the project folder)
+Usage: python scripts/make_manifest.py           (run from the project folder)
 
 Output, per issue number:
   {"27": {"ego": [1], "letters": [1, 2], "text": ["ego", "letters"]}, ...}
@@ -19,7 +19,7 @@ import json
 import re
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent
 PAGE = re.compile(r"^wizard-(\d{3})-(ego|letters)-(\d+)\.webp$")
 TEXT = re.compile(r"^wizard-(\d{3})-(ego|letters)\.md$")
 

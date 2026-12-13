@@ -13,8 +13,8 @@ Only rule-based fixes, so the wording is never changed:
 The first block of a column's first page is its title and is left alone.
 Re-running it is safe: text that is already clean is not changed.
 
-  python clean_text.py text            # clean every text/*.txt in place
-  python clean_text.py text --dry-run  # report what would change
+  python scripts/clean_text.py text            # clean every text/*.txt in place
+  python scripts/clean_text.py text --dry-run  # report what would change
 Needs pyspellchecker (pip install pyspellchecker) for split words.
 """
 import argparse

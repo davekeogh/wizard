@@ -7,7 +7,7 @@ the new index.html with the old app.js. This rewrites each local link, e.g.
 where the version is a fingerprint of the file's contents: it changes only when the file does.
 
 Runs automatically before every commit (.git/hooks/pre-commit, set up by
-"python3 stamp_assets.py --install"). Run it by hand any time: python3 stamp_assets.py
+"python3 scripts/stamp_assets.py --install"). Run it by hand any time: python3 scripts/stamp_assets.py
 """
 import hashlib
 import re
@@ -15,12 +15,12 @@ import stat
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent
 PAGE = ROOT / "index.html"
 LINK = re.compile(r'(<(?:link|script)\b[^>]*\b(?:href|src)=")([^"?#:]+\.(?:css|js))(?:\?v=[0-9a-f]*)?(")')
 HOOK = """#!/bin/sh
 # Keep the ?v= versions in index.html in step with style.css and the JS files.
-python3 stamp_assets.py --quiet && git add index.html
+python3 scripts/stamp_assets.py --quiet && git add index.html
 """
 
 

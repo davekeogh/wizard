@@ -20,8 +20,8 @@ Needs pdfimages and pdfinfo (also part of Poppler) for the per-page sizing;
 without them it falls back to --dpi.
 
 Usage:
-  python pdf2pages.py path/to/pdf-folder path/to/output
-  python pdf2pages.py pdfs out --jobs 6 --first 27 --last 53 --pages
+  python scripts/pdf2pages.py path/to/pdf-folder path/to/output
+  python scripts/pdf2pages.py pdfs out --jobs 6 --first 27 --last 53 --pages
 
 Output:
   out/wizard-027/p001.png, p002.png, ...
