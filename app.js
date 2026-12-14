@@ -20,14 +20,6 @@ function toTop(scrollTop = true) {   // after drawing a page: start at the top
 }
 
 const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
-const NOTES = {
-  27: "First E.G.O. column. Gatefold cover by Jim Lee (WildC.A.T.S.).",
-  28: "Bartman cover.",
-  29: "Also: Wizard Profile on Stan Lee.",
-  43: "Cover art by Scott Clark & Sal Regla.",
-  50: "Spider-Man cover.",
-  52: "Final E.G.O. column.",
-};
 // Cartoonist Kayfabe (Ed Piskor and Jim Rugg) video on each issue: [YouTube id, video title]
 const KAYFABE = {
   27: [["W9N5_8uL1D8", "Wizard Magazine 27, November 1993"]],
@@ -59,42 +51,26 @@ const KAYFABE = {
 };
 const kayfabe = n => (KAYFABE[n] || []).map(([id, title]) =>
   ({ kind: "video", src: SRC.kayfabe, title, id, url: `https://www.youtube.com/watch?v=${id}` }));
-// Other links, per issue: { src, title, url, note? }. Kayfabe videos are added from KAYFABE above.
-// Letters about a column printed after the run ended (shown on that column's page).
-// text: the letter, then from and reply as printed.
-const LATER = {
-  49: [{ no: 54, date: "February 1996", img: "img/wizard-054-response.webp", heading: "You Said It",
-    text: ["Dear Wizard,", "In his “E.G.O.” column in issue #49, Todd McFarlane said he’s “a little bit terrified of dying.” Why? Dying isn’t bad. Unless you were a total ass in life, you’re happy for eternity."],
-    from: "Philip Rodrigues, Antioch, CA", reply: "No comment." }]
-};
+// Other links, per issue: { src, title, url }. Kayfabe videos are added from KAYFABE above.
 const CBR = (n, slug) => `https://www.cbr.com/the-guide-to-the-guide-to-comics-wizard-${n}-${slug}/`;
 const CBR_SRC = "CBR · The Guide to the Guide to Comics, by Gene Kendall";
 const LINKS = {
-  27: [{ src: CBR_SRC, title: "Wizard #27 (November 1993)", url: CBR(27, "november-1993"),
-         note: "Covers McFarlane's debut column, where he calls speculators the “pigs of the industry” and has no sympathy for retailers stuck with unsold Image books." }],
+  27: [{ src: CBR_SRC, title: "Wizard #27 (November 1993)", url: CBR(27, "november-1993") }],
   28: [{ src: "Chris Pearce (blog)", title: "Thrift store finds: Wizard: The Guide to Comics #28", url: "https://chrispearce.wordpress.com/2012/03/24/thrift-store-finds-wizard-the-guide-to-comics-28/" }],
-  29: [{ src: CBR_SRC, title: "Wizard #29 (January 1994)", url: CBR(29, "january-1994"),
-         note: "McFarlane looks back on the good news of 1993: Dark Horse's Legend imprint, Topps publishing Jack Kirby, and Marvel keeping its Spider-Man and X-Men lines relevant." }],
-  30: [{ src: CBR_SRC, title: "Wizard #30 (February 1994)", url: CBR(30, "february-1994"),
-         note: "Mentions McFarlane's shoe-store analogy, which John Byrne later revised, and his reply to Peter David's “But I Digress” using Spawn's sales chart positions." }],
+  29: [{ src: CBR_SRC, title: "Wizard #29 (January 1994)", url: CBR(29, "january-1994") }],
+  30: [{ src: CBR_SRC, title: "Wizard #30 (February 1994)", url: CBR(30, "february-1994") }],
   33: [{ src: CBR_SRC, title: "Wizard #33 (May 1994)", url: CBR(33, "may-1994") }],
   34: [{ src: CBR_SRC, title: "Wizard #34 (June 1994)", url: CBR(34, "june-1994") }],
-  36: [{ src: CBR_SRC, title: "Wizard #36 (August 1994)", url: CBR(36, "august-1994"),
-         note: "McFarlane asks readers how to improve his convention autograph system of one ticket, one signature." }],
-  37: [{ src: CBR_SRC, title: "Wizard #37 (September 1994)", url: CBR(37, "september-1994"),
-         note: "McFarlane responds to the claim that female action figures don't sell, and points to his upcoming Angela figure." }],
-  38: [{ src: CBR_SRC, title: "Wizard #38 (October 1994)", url: CBR(38, "october-1994"),
-         note: "McFarlane draws a cartoon mocking a Ralph Macchio editorial that praised fans for avoiding Marvel's competitors “like the plague.”" }],
+  36: [{ src: CBR_SRC, title: "Wizard #36 (August 1994)", url: CBR(36, "august-1994") }],
+  37: [{ src: CBR_SRC, title: "Wizard #37 (September 1994)", url: CBR(37, "september-1994") }],
+  38: [{ src: CBR_SRC, title: "Wizard #38 (October 1994)", url: CBR(38, "october-1994") }],
   40: [{ src: CBR_SRC, title: "Wizard #40 (December 1994)", url: CBR(40, "december-1994") }],
   41: [{ src: "Palmer's Picks", title: "Wizard #41: The Best of 1994", url: "https://www.palmerspicks.com/wizard-41-best-of-1994/" }],
   42: [{ src: CBR_SRC, title: "Wizard #42 (February 1995)", url: CBR(42, "february-1995") }],
-  43: [{ src: CBR_SRC, title: "Wizard #43 (March 1995)", url: CBR(43, "march-1995"),
-         note: "In the letters page, Joe Quesada teases McFarlane for turning E.G.O. into a monthly ad for McFarlane products, while plugging his own book, Ash." }],
+  43: [{ src: CBR_SRC, title: "Wizard #43 (March 1995)", url: CBR(43, "march-1995") }],
   46: [{ src: CBR_SRC, title: "Wizard #46 (June 1995)", url: CBR(46, "june-1995") }],
-  47: [{ src: CBR_SRC, title: "Wizard #47 (July 1995)", url: CBR(47, "july-1995"),
-         note: "McFarlane offers Spawn merchandise for the best reader letter praising their favorite comic shop." }],
-  48: [{ src: CBR_SRC, title: "Wizard #48 (August 1995)", url: CBR(48, "august-1995"),
-         note: "With distribution splitting between Marvel/Heroes World and DC/Diamond, McFarlane invites worried independent creators to join Jeff Smith at Image." }],
+  47: [{ src: CBR_SRC, title: "Wizard #47 (July 1995)", url: CBR(47, "july-1995") }],
+  48: [{ src: CBR_SRC, title: "Wizard #48 (August 1995)", url: CBR(48, "august-1995") }],
   50: [{ src: CBR_SRC, title: "Wizard #50 (October 1995)", url: CBR(50, "october-1995") }],
   51: [{ src: CBR_SRC, title: "Wizard #51 (November 1995)", url: CBR(51, "november-1995") }]
 };
@@ -106,6 +82,7 @@ const EMAIL = "davidtkeogh@gmail.com";
 //          img/wizard-027-ego-1.webp, img/wizard-030-letters-1.webp ... (made from the PNG archive in images/)
 // Text:    content/wizard-027-ego.md (the column) and content/wizard-027-letters.md, one file per
 //          issue, in Markdown: "# Title", an optional "*by Todd McFarlane*" line, then the text.
+//          content/wizard-049-later.md: letters about the column printed after the run (see letterSections).
 //          (text/ holds the raw OCR for history; the site doesn't read it.)
 // pages.json lists each issue's page images and text files: after adding or removing one, run make_manifest.py.
 const IMG_DIR = "img/", CONTENT_DIR = "content/", MAX_PAGES = 8;
@@ -117,7 +94,6 @@ for (let n = 27; n <= 52; n++) {
   const pad = String(n).padStart(3, "0");
   ISSUES.push({
     no: n, month: MONTHS[m], year: y, pad,
-    note: NOTES[n] || "",
     cover: `${IMG_DIR}wizard-${pad}-cover.webp`,
     coverSm: `${IMG_DIR}wizard-${pad}-cover-sm.webp`,
     coverFull: `${IMG_DIR}wizard-${pad}-cover${SPREADS.has(n) ? "-spread" : ""}.webp`,
@@ -167,17 +143,19 @@ async function discover(i, kind) {   // page images: [{ k, img }]
   }
   return out;
 }
-async function article(i, kind) {
+async function issueText(i, kind) {   // content/wizard-NNN-kind.md, if pages.json lists it
   const manifest = await MANIFEST;
-  if (manifest && !((manifest[i.no] || {}).text || []).includes(kind)) return parseArticle(null);
-  return parseArticle(await getText(`${CONTENT_DIR}wizard-${i.pad}-${kind}.md`));
+  if (manifest && !((manifest[i.no] || {}).text || []).includes(kind)) return null;
+  return getText(`${CONTENT_DIR}wizard-${i.pad}-${kind}.md`);
 }
+const article = async (i, kind) => parseArticle(await issueText(i, kind));
 function loadIssue(i) {
-  if (!i.promise) i.promise = Promise.all([discover(i, "ego"), discover(i, "letters"), article(i, "ego"), article(i, "letters")]).then(([ego, letters, col, let_]) => {
+  if (!i.promise) i.promise = Promise.all([discover(i, "ego"), discover(i, "letters"), article(i, "ego"), article(i, "letters"), issueText(i, "later")]).then(([ego, letters, col, let_, later]) => {
     i.egoPages = ego; i.letterPages = letters;
     i.title = col.title; i.byline = col.byline; i.egoHTML = col.html; i.lettersHTML = let_.html;
     i.egoSearch = [col.byline, col.plain].filter(Boolean).join("\n");
-    i.lettersSearch = let_.plain;
+    i.later = letterSections(later).sections;
+    i.lettersSearch = [let_.plain, ...i.later.map(s => s.heading + "\n" + s.plain)].filter(Boolean).join("\n");
     i.hasText = !!(i.egoSearch || i.lettersSearch);
     i.loaded = true;
   });
@@ -187,6 +165,7 @@ const state = { q: "", allLoaded: false };
 async function loadAll(limit = 4) {
   const queue = ISSUES.slice();
   await Promise.all(Array.from({ length: limit }, async () => { while (queue.length) await loadIssue(queue.shift()); }));
+  await CONTENT;   // the "Todd in the letters" tile reads content/todd-letters.md
   state.allLoaded = true;
   renderFacts();
   if (!location.hash || location.hash === "#") renderBody();
@@ -266,11 +245,12 @@ function renderBody() {
         <div class="meta">${status(i)}${badge(i)}</div>
       </button>`).join("")}</div></section>`;
   }).join("");
+  const tl = toddLetters().sections;
   body.insertAdjacentHTML("beforeend", `<section class="year"><h2>${WORDS.afterEgo}<span>1996–2002</span></h2><div class="grid">
       <button class="issue" data-go="todd-letters" aria-label="Open ${WORDS.toddLetters}">
         <div class="cover"><img src="img/wizard-077-p019-sm.webp" alt="Wizard #77 letters page with Todd McFarlane's letter" loading="lazy"></div>
         <div class="meta"><b>${WORDS.toddLetters}</b></div>
-        <div class="meta"><span>${TODD_LETTERS.length} pages · #${TODD_LETTERS[0].no}–#${TODD_LETTERS.at(-1).no}</span></div>
+        <div class="meta"><span>${tl.length} pages${tl.length ? ` · #${tl[0].no}–#${tl.at(-1).no}` : ""}</span></div>
       </button></div></section>`);
   body.querySelectorAll(".issue").forEach(b => b.addEventListener("click", () => { location.hash = b.dataset.go || "issue-" + b.dataset.no; }));
 }
@@ -279,8 +259,8 @@ function renderSearch(body, list, q) {
   const re = new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi");
   const hits = [];
   list.forEach(i => {
-    [["Column", i.title + "\n" + i.egoSearch], ["Letters", i.lettersSearch], ["Notes", i.note],
-     ["Further reading", i.links.map(l => l.title + ". " + (l.note || "")).join(" ")]].forEach(([where, t]) => {
+    [["Column", i.title + "\n" + i.egoSearch], ["Letters", i.lettersSearch],
+     ["Further reading", i.links.map(l => l.title).join(". ")]].forEach(([where, t]) => {
       if (!t) return;
       re.lastIndex = 0;
       const m = re.exec(t);
@@ -332,7 +312,7 @@ function linkItem(l) {
     <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${esc(l.id)}" title="${esc(l.title)}" loading="lazy"
       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
     <a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.title)} ↗</a></li>`;
-  return `<li><span class="src">${esc(l.src)}</span><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.title)} ↗</a>${l.note ? `<p>${esc(l.note)}</p>` : ""}</li>`;
+  return `<li><span class="src">${esc(l.src)}</span><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.title)} ↗</a></li>`;
 }
 function linksHTML(i) {
   return i.links.length ? `<section class="links"><h3>Links</h3><ul>${i.links.map(linkItem).join("")}</ul></section>` : "";
@@ -414,14 +394,14 @@ function renderIssue(n, toLetters = false) {   // toLetters: #issue-N-letters, s
     let letters = "";
     if (i.loaded && i.letterPages.length) {
       letters = `<div class="letters" id="letters"><h3>Letters in this issue</h3>` +
-        (i.lettersHTML ? `<div class="column">${hlHTML(i.lettersHTML)}</div>` : `<p class="pending">None of the letters in this issue mention Todd or E.G.O., so they aren't transcribed. The Magic Words pages are with the scans.</p>`) + `</div>`;
+        (i.lettersHTML ? `<div class="column">${hlHTML(i.lettersHTML)}</div>` : `<p class="pending">None of the letters in this issue seem tomention Todd or E.G.O., so they aren't transcribed.</p>`) + `</div>`;
     }
     $("#app").innerHTML = `
     <article class="reader">
       <header>
         <div class="kicker">E.G.O. column</div>
         <h2>Wizard #${i.no}${i.title ? ": " + hl(esc(i.title)) : ""}</h2>
-        <div class="sub"><span>${i.month} ${i.year}</span>${i.note ? `<span>${esc(i.note)}</span>` : ""}</div>
+        <div class="sub"><span>${i.month} ${i.year}</span></div>
         <div class="hl-bar" id="hl-bar" hidden></div>
       </header>
       <div class="layout issue-layout">
@@ -429,7 +409,7 @@ function renderIssue(n, toLetters = false) {   // toLetters: #issue-N-letters, s
           <figure class="cover-fig"><a href="${i.coverFull}" target="_blank" rel="noopener" data-zoom="Cover · Wizard #${i.no}${SPREADS.has(i.no) ? " (gatefold)" : ""}" aria-label="Open the Wizard #${i.no} cover full size">${coverHTML(i)}</a><figcaption>Cover · Wizard #${i.no}${SPREADS.has(i.no) ? " · gatefold, open for the full spread" : ""}</figcaption></figure>
           ${i.egoPages.map(p => pageFig({ ...p, no: i.no }, `E.G.O. page ${p.k}`)).join("")}
           ${i.letterPages.map(p => pageFig({ ...p, no: i.no }, `Letters page ${p.k}`)).join("")}
-          ${(LATER[i.no] || []).map(r => `<figure><a href="${r.img}" target="_blank" rel="noopener" data-zoom="Letters page · Wizard #${r.no}, ${r.date}" aria-label="Open the Wizard #${r.no} letters page full size"><div class="pagebox"><img src="${r.img}" alt="Wizard #${r.no} letters page scan" loading="lazy"></div></a><figcaption>Letters page · Wizard #${r.no}</figcaption></figure>`).join("")}
+          ${(i.later || []).map(letterFig).join("")}
           <span class="source"><a href="${i.source}" target="_blank" rel="noopener">Source scan (Internet Archive)</a></span>
           ${linksHTML(i)}
           ${sideFix(i.no)}
@@ -438,7 +418,7 @@ function renderIssue(n, toLetters = false) {   // toLetters: #issue-N-letters, s
           ${column}
           ${letters}
           ${answers ? `<div class="letters"><h3>Responses printed in #${next.no}</h3><p><a href="#issue-${next.no}-letters">Read the letters in Wizard #${next.no} →</a></p></div>` : ""}
-          ${(LATER[i.no] || []).length ? `<div class="letters later"><h3>Later responses</h3>${LATER[i.no].map(r => `<p class="later-src">Wizard #${r.no}, ${r.date} · “${esc(r.heading)}”</p><div class="column">${r.text.map(t => `<p>${hl(esc(t))}</p>`).join("")}<p class="from">${esc(r.from)}</p><p class="reply">${esc(r.reply)}</p></div>`).join("")}</div>` : ""}
+          ${i.later && i.later.length ? `<div class="letters later"><h3>Later responses</h3>${i.later.map(s => letterHTML(s, hlHTML)).join("")}</div>` : ""}
         </div>
       </div>
     </article>`;
@@ -483,79 +463,44 @@ function proseHTML(md) {
     ? `<div class="column">${mdHTML(body)}</div>`
     : notWritten())).join("");
 }
-// ---- Todd in the letters after E.G.O. -------------------------------------------
-// Letters and editor's notes about Todd in Wizard's "Magic Words" after the column ended,
-// typed from the scans. page: the scan in img/. Each item: from (writer, as printed),
-// text (paragraphs), reply (Wizard's answer). An item with no from is an editor's note.
-const letterLabel = e => `Wizard #${e.no}, ${e.date}`;
-const TODD_LETTERS = [
-  { no: 61, date: "September 1996", page: "wizard-061-p013", items: [
-    { text: ["So there you have it. The real story. I’d like to hear what Mr. McFarlane thinks now that I’ve uncovered the secret of his best-selling comic book!"],
-      from: "Greg DeSantis, Cranston, RI", reply: ["Todd McFarlane could not be reached for comment. I think he was too busy sweatin’ to the oldies."],
-      note: "The end of a letter claiming that fitness guru Richard Simmons is Spawn’s twin brother." }] },
-  { no: 63, date: "November 1996", page: "wizard-063-p009", items: [
-    { text: ["Another thing I’m seeing a lot of lately is a call to oust Todd McFarlane himself from our “Top 10 Hottest Artists” list due to the fact that he has no regular art assignment these days. However, our statistically determined survey tells us that he’s still king o’ the heap, regardless. Any thoughts? Lemme know."] }] },
-  { no: 64, date: "December 1996", page: "wizard-064-p011", items: [
-    { text: ["Do guys who draw and stuff like Todd McFarlane, Jim Lee, Chris Bachalo and Greg Capullo get invited to big rich parties at mansions or something?"],
-      from: "Joseph Jeffers, Lodi, CA", reply: ["It looks like the comic set is not exactly the jet set. Says Jim Lee: “No. The only guy I know with a mansion is John Byrne, and he never invites me over.” …", "Todd McFarlane could not be reached for comment. I think he was at a big rich party at a mansion or something."] },
-    { text: ["Is it just me, or does Todd McFarlane bear an uncanny resemblance to geeky, super-lame comedian Bob Saget from “America’s Funniest Home Videos”?"],
-      from: "Caleb Porter, Yucaipa, CA", reply: ["Yeah, there is a bit of a resemblance there. You ever notice that “America’s Funniest Home Videos” is very highly rated, even though it’s really nothing more than a half-hour of cup shots? Maybe that’s what Spawn needs—more cup shots."] }] },
-  { no: 67, date: "March 1997", page: "wizard-067-p012", items: [
-    { text: ["How come Todd McFarlane can never be reached for comment?"],
-      from: "Frank Koshel, Sanford, FL", reply: ["I tried to reach Todd McFarlane for comment, but he could not be reached for comment on why he can never be reached for comment. Seriously."] }] },
-  { no: 68, date: "April 1997", page: "wizard-068-p015", items: [
-    { text: ["Well, according to Lady Death creator Brian Pulido: “I’m fairly reluctant to do crossovers, but I must admit that there’s a little piece of me that would probably consider Lady Death and Spawn. But I would only do it under the condition that I arm-wrestle Todd McFarlane, with the winner of the match choosing which character would win the battle. My money’s on the Lady.”",
-            "But Spawn creator Todd McFarlane, who could finally be reached for comment, said, “No. Because the next Spawn crossover will be huge. Huge. And people will just have to figure out what that means.”"],
-      note: "Wizard’s answer to a reader asking about a Lady Death/Spawn crossover." }] },
-  { no: 68, date: "April 1997", page: "wizard-068-p165", items: [
-    { text: ["Really wanna talk to the pros? Come online with Wizard World on America Online. Plus, Online E.G.O. heats up in March with Peter Bagge (Hate) and in April with Colleen Doran (A Distant Soil). They write the editorial—you tell them what you think!"],
-      note: "From a Wizard World advertisement, not the letters page." }] },
-  { no: 77, date: "January 1998", page: "wizard-077-p019", items: [
-    { text: ["Jim,", "I’d bet that 75 percent of us who read comics and read Wizard have been into comics for a long time. We’re the believers. We’re the hard-cores. But we don’t last forever. We’ve got to get new people continually coming in to grow. I’m at a bit of a loss as to how to cultivate new comic fans. Where do new comic readers come from? That’s what I want to know.",
-            "Whoever has the answer to this question are the people who have become comic readers in the last year or two. I want to hear from you. I want to know what got you in so we can do more of it. Maybe if this industry gets enough response, we can put two and two together and figure out how to get more people reading and enjoying comics.",
-            "I know there are a few new readers out there. I’d like to make that into an army of new readers. So write in and let me know how."],
-      from: "Todd McFarlane, President, Todd McFarlane Productions",
-      reply: ["Sounds interesting. So to all you newbies out there who are new to the comic scene: Write to “Magic Words” and let us know what drew you into comics. As per usual, I’ll read all your letters. And I’ll pass along any letters addressing this topic to Mr. McFarlane so he can get your thoughts also. Todd’s lookin’ forward to them and even promises “a really neat autographed Spawny thing” to 10 randomly selected readers whose letters he pulls. So grab a drawin’ stick and let us know today."],
-      note: "Todd’s own letter, in “Hey, I Know That Guy!”, a year-end letters page written by comics professionals." }] },
-  { no: 80, date: "April 1998", page: "wizard-080-p012", items: [
-    { text: ["… center stage was grabbed by a simple letter written by Spawn creator Todd McFarlane. In this letter, the Toddler asked why people read comics, and how we can get more people reading. As per my promise, I’ve been forwarding those letters to McFarlane so we can all hopefully learn a thing or two. …", "Ya’d better watch out, or we just might change our tag to Wizard: The Todd Magazine."],
-      note: "From the introduction to “Blood, Sweat…and Todd?”" }] },
-  { no: 80, date: "April 1998", page: "wizard-080-p013", items: [
-    { text: ["If Spawn creator Todd McFarlane was asked to return to Spider-Man in a “Heroes Reborn” kind of deal where he could make all the creative decisions and make lots of money, would he do it?"],
-      from: "Sean Moore, Inverness, FL", reply: ["Hmmm. Good question. We asked Mr. McFarlane himself, who says, “No. Marvel on the whole is something in my past. I think of Spider-Man like I think of high school. I went there and I had a good time, but I’ve moved beyond it. I don’t go to high school reunions, either.”"] }] },
-  { no: 87, date: "November 1998", page: "wizard-087-p022", items: [
-    { text: ["How can an ordinary guy like me get a hold of Todd McFarlane?"],
-      from: "Kyle Saubert, Lake Zurich, IL", reply: ["There are many ways. A sleeper hold is always good. Hammer locks also work nicely when you’re looking to get a hold of someone. But I’d recommend the step-over toe hold. It’s easy to apply to someone, and if they give ya any lip, you can break their ankle from this position. Give it a try and let me know how it went."] }] },
-  { no: 117, date: "June 2001", page: "wizard-117-p018", items: [
-    { text: ["Praise to the almighty Joe Quesada for calling Todd McFarlane out [“Magic Words,” Wizard #115]. McFarlane should be drawing or writing comics, not buying baseballs."],
-      from: "Toney Tapia" }] },
-  { no: 125, date: "February 2002", page: "wizard-125-p014", items: [
-    { text: ["Just saw Barry Bonds hit home run No. 73.", "I bet Todd McFarlane could use that $1,100 I offered him now!"],
-      from: "Joe Quesada, Editor-in-Chief, Marvel Comics",
-      reply: ["Nah. Todd McFarlane—who spent $3 million on Mark McGwire’s 70th home run ball—needs more money like Mariah Carey needs “Glitter 2.”"] }] }
-];
-function toddLettersHTML() {
-  return TODD_LETTERS.map(e => `<div class="tl-entry">
-      <p class="later-src">${letterLabel(e)} · <a href="img/${e.page}.webp" target="_blank" rel="noopener" data-zoom="${letterLabel(e)}">See the page</a></p>
-      ${e.items.map(it => `<div class="column">${it.note ? `<p class="tl-note">${esc(it.note)}</p>` : ""}${it.text.map(t => `<p>${esc(t)}</p>`).join("")}${it.from ? `<p class="from">${esc(it.from)}</p>` : ""}${(it.reply || []).map(t => `<p class="reply">${esc(t)}</p>`).join("")}</div>`).join("")}
-    </div>`).join("");
+// ---- Letters in Markdown ---------------------------------------------------
+// content/todd-letters.md (an intro, then the letters after E.G.O.) and content/wizard-049-later.md
+// (letters printed after the column ran). One "## Wizard #54 · February 1996" section per scanned
+// page: the first image in it is the scan for the sidebar, then the letter, the writer in italics,
+// and Wizard's reply as a "> " quote. "---" separates two letters on one page.
+function letterSections(md) {
+  const parts = (md || "").split(/^## +/m);
+  return { intro: parts[0].trim(), sections: parts.slice(1).map(part => {
+    const [head, ...rest] = part.split("\n");
+    let img = "", alt = "";
+    const body = rest.join("\n").replace(/!\[([^\]]*)\]\(([^)\s]+)\)\s*/, (m, a, src) => { alt = a; img = src; return ""; });
+    const html = marked.parse(body.trim());
+    return { heading: head.trim(), no: +((head.match(/#(\d+)/) || [])[1] || 0), date: head.split(" · ")[1] || "", img, alt, html, plain: plainOf(html) };
+  }) };
 }
+const letterFig = s => s.img ? `<figure><a href="${esc(s.img)}" target="_blank" rel="noopener" data-zoom="${esc(s.heading)}" aria-label="Open the ${esc(s.heading)} page full size"><div class="pagebox"><img src="${esc(s.img)}" alt="${esc(s.alt || s.heading)}" loading="lazy"></div></a><figcaption>${esc(s.heading)}</figcaption></figure>` : "";
+const letterHTML = (s, mark = h => h) => `<div class="tl-entry">
+      <p class="later-src">${esc(s.heading)}${s.img ? ` · <a href="${esc(s.img)}" target="_blank" rel="noopener" data-zoom="${esc(s.heading)}">See the page</a>` : ""}</p>
+      <div class="column">${mark(s.html)}</div>
+    </div>`;
+const toddLetters = () => letterSections(content["todd-letters"]);
 function renderToddLetters() {
   setTitle(WORDS.toddLetters);
+  const { intro, sections } = toddLetters(), first = sections[0], last = sections.at(-1);
   $("#app").innerHTML = `
     <article class="reader profile tl-page">
       <header>
         <div class="kicker">${WORDS.afterEgo}</div>
         <h2>${WORDS.toddLetters}</h2>
-        <div class="sub"><span>Wizard #${TODD_LETTERS[0].no}–#${TODD_LETTERS.at(-1).no}</span><span>${TODD_LETTERS[0].date} – ${TODD_LETTERS.at(-1).date}</span></div>
+        ${first ? `<div class="sub"><span>Wizard #${first.no}–#${last.no}</span><span>${first.date} – ${last.date}</span></div>` : ""}
       </header>
       <div class="layout">
       <div class="scans">
-        ${TODD_LETTERS.map(e => `<figure><a href="img/${e.page}.webp" target="_blank" rel="noopener" data-zoom="${letterLabel(e)}" aria-label="Open the Wizard #${e.no} page full size"><div class="pagebox"><img src="img/${e.page}.webp" alt="Wizard #${e.no} letters page scan" loading="lazy"></div></a><figcaption>Wizard #${e.no} · ${e.date}</figcaption></figure>`).join("")}
+        ${sections.map(letterFig).join("")}
       </div>
       <div class="text">
-        ${content["todd-letters"] ? `<div class="column tl-intro">${mdHTML(content["todd-letters"])}</div>` : notWritten("tl-intro")}
-        <div class="letters later tl">${toddLettersHTML()}</div>
+        ${intro ? `<div class="column tl-intro">${mdHTML(intro)}</div>` : notWritten("tl-intro")}
+        <div class="letters later tl">${sections.map(s => letterHTML(s)).join("")}</div>
       </div>
       </div>
     </article>`;
@@ -581,7 +526,7 @@ function renderTodd(scrollTop = true) {
           <h3>His E.G.O. columns</h3>
           <ul class="col-list">${cols.map(i => `<li><a href="#issue-${i.no}">Wizard #${i.no}${i.title ? ": " + esc(i.title) : ""}</a><br><span>${i.month} ${i.year}</span></li>`).join("")}</ul>
           <h3>${WORDS.toddLetters} after E.G.O.</h3>
-          <p><a href="#todd-letters">Letters and notes about Todd from Wizard #61–#125 →</a></p>
+          <p><a href="#todd-letters">Letters and to Wizard replying to Todd or E.G.O.</a></p>
         </div>
       </div>
     </article>`;

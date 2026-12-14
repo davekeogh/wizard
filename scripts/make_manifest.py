@@ -7,6 +7,7 @@ or an issue's Markdown file in content/.
 
   img/wizard-027-ego-1.webp, img/wizard-027-letters-2.webp ...   the page scans
   content/wizard-027-ego.md, content/wizard-027-letters.md      the column and letters text
+  content/wizard-049-later.md                                   letters printed after the run
 
 (text/ holds the raw OCR for history; the site doesn't read it, so it isn't listed.)
 
@@ -21,7 +22,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGE = re.compile(r"^wizard-(\d{3})-(ego|letters)-(\d+)\.webp$")
-TEXT = re.compile(r"^wizard-(\d{3})-(ego|letters)\.md$")
+TEXT = re.compile(r"^wizard-(\d{3})-(ego|letters|later)\.md$")
 
 issues = {}
 def issue(n):
@@ -37,7 +38,7 @@ for f in (ROOT / "content").glob("wizard-*.md"):
         issue(m.group(1))["text"].add(m.group(2))
 
 lines = [f' "{n}": ' + json.dumps({"ego": sorted(v["ego"]), "letters": sorted(v["letters"]),
-                                    "text": [k for k in ("ego", "letters") if k in v["text"]]}, separators=(",", ":"))
+                                    "text": [k for k in ("ego", "letters", "later") if k in v["text"]]}, separators=(",", ":"))
          for n, v in sorted(issues.items())]   # one issue per line
 (ROOT / "pages.json").write_text("{\n" + ",\n".join(lines) + "\n}\n", encoding="utf-8")
 pages = sum(len(v["ego"]) + len(v["letters"]) for v in issues.values())
