@@ -119,6 +119,12 @@ mark.current { outline: 2px solid var(--accent); outline-offset: 1px; }
   .layout > .text { order: -1; }
   .scans { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-top: 24px; border-top: 1px solid var(--rule); }
   .scans > .source, .scans > .links { grid-column: 1 / -1; }
+  /* Issue pages: the cover, then the text, then the rest of the sidebar. The sidebar box
+     is dissolved so its items sit in the page grid, around the text. */
+  .issue-layout { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .issue-layout > .scans { display: contents; }
+  .issue-layout .cover-fig { order: -2; grid-column: 1 / -1; width: min(100%, 280px); }
+  .issue-layout > .text { order: -1; grid-column: 1 / -1; margin-block: 16px 10px; padding-bottom: 24px; border-bottom: 1px solid var(--rule); }
 }
 .scans { display: grid; gap: 14px; align-content: start; }
 .scans figure { margin: 0; display: grid; gap: 6px; }

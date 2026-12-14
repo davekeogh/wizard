@@ -425,9 +425,9 @@ function renderIssue(n, toLetters = false) {   // toLetters: #issue-N-letters, s
         <div class="sub"><span>${i.month} ${i.year}</span>${i.note ? `<span>${esc(i.note)}</span>` : ""}</div>
         <div class="hl-bar" id="hl-bar" hidden></div>
       </header>
-      <div class="layout">
+      <div class="layout issue-layout">
         <div class="scans">
-          <figure><a href="${i.coverFull}" target="_blank" rel="noopener" data-zoom="Cover · Wizard #${i.no}${SPREADS.has(i.no) ? " (gatefold)" : ""}" aria-label="Open the Wizard #${i.no} cover full size">${coverHTML(i)}</a><figcaption>Cover · Wizard #${i.no}${SPREADS.has(i.no) ? " · gatefold, open for the full spread" : ""}</figcaption></figure>
+          <figure class="cover-fig"><a href="${i.coverFull}" target="_blank" rel="noopener" data-zoom="Cover · Wizard #${i.no}${SPREADS.has(i.no) ? " (gatefold)" : ""}" aria-label="Open the Wizard #${i.no} cover full size">${coverHTML(i)}</a><figcaption>Cover · Wizard #${i.no}${SPREADS.has(i.no) ? " · gatefold, open for the full spread" : ""}</figcaption></figure>
           ${i.egoPages.map(p => pageFig({ ...p, no: i.no }, `E.G.O. page ${p.k}`)).join("")}
           ${i.letterPages.map(p => pageFig({ ...p, no: i.no }, `Letters page ${p.k}`)).join("")}
           ${(LATER[i.no] || []).map(r => `<figure><a href="${r.img}" target="_blank" rel="noopener" data-zoom="Letters page · Wizard #${r.no}, ${r.date}" aria-label="Open the Wizard #${r.no} letters page full size"><div class="pagebox"><img src="${r.img}" alt="Wizard #${r.no} letters page scan" loading="lazy"></div></a><figcaption>Letters page · Wizard #${r.no}</figcaption></figure>`).join("")}
