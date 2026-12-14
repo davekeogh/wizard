@@ -144,12 +144,6 @@ mark.current { outline: 2px solid var(--accent); outline-offset: 1px; }
 .reader.profile { padding-bottom: 40px; }
 .profile h3 { font: 700 13px var(--narrow); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 32px 0 10px; }
 .profile h3:first-child { margin-top: 0; }
-.credits { margin: 0; display: grid; grid-template-columns: minmax(0, 220px) 1fr; gap: 8px 18px; max-width: 70ch; font-family: var(--read); font-size: 16px; }
-.credits dt { font: 700 13px var(--narrow); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); padding-top: 3px; }
-.credits dd { margin: 0; }
-.credits dd span { font: 400 13px var(--mono); color: var(--muted); }
-.profile .note { font-family: var(--read); font-size: 14px; color: var(--muted); max-width: 66ch; margin: 12px 0 0; }
-@media (max-width: 560px) { .credits { grid-template-columns: 1fr; gap: 2px; } .credits dd { margin-bottom: 10px; } }
 .col-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 6px 18px; max-width: 70ch; }
 .col-list a { font: 700 15px var(--narrow); text-decoration: none; }
 .col-list span { font: 400 13px var(--mono); color: var(--muted); }
@@ -199,7 +193,6 @@ dialog#viewer::backdrop { background: #0b0d12; }
 
 /* Sources page: one column, no scans sidebar */
 .reader.sources .text { max-width: 640px; padding-top: 24px; }
-.reader.sources .links { margin-top: 36px; }
 
 /* Later responses: letters printed after the column ended */
 .later-src { font: 700 13px var(--narrow); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 0 0 .8em; }

@@ -8,8 +8,7 @@ const WORDS = {
   toddLetters: "Todd in the letters",
   aboutArchive: "About this archive",
 };
-const SRC = { kayfabe: "Cartoonist Kayfabe · YouTube", archive: "Internet Archive", wikipedia: "Wikipedia" };
-const WIKI_WIZARD = { src: SRC.wikipedia, title: "Wizard (magazine)", url: "https://en.wikipedia.org/wiki/Wizard_(magazine)" };
+const SRC = { kayfabe: "Cartoonist Kayfabe · YouTube" };
 const notWritten = (cls = "") => `<p class="pending${cls ? " " + cls : ""}">${WORDS.notWritten}</p>`;
 const sideFix = (no = "") => `<section class="side-fix"><p>${WORDS.fixNote}</p><button class="btn" data-correct="${no}">${WORDS.fixButton}</button></section>`;
 const SITE_TITLE = document.title;   // from <title> in index.html
@@ -458,17 +457,11 @@ function renderIssue(n, toLetters = false) {   // toLetters: #issue-N-letters, s
 }
 
 // ---- Profile: Todd McFarlane (#todd) ------------------------------------
-const TODD_LINKS = [
-  { src: "Official site", title: "Todd McFarlane", url: "https://mcfarlane.com/" },
-  { src: "Official site", title: "Spawn", url: "https://www.spawn.com/" },
-  { src: "Publisher", title: "Image Comics", url: "https://imagecomics.com/" },
-  { src: "Wikipedia", title: "Todd McFarlane", url: "https://en.wikipedia.org/wiki/Todd_McFarlane" }
-];
 // ---- Written text: content/*.md -------------------------------------------
 // All the site's own writing is in Markdown files in content/, turned into HTML by
 // Marked (js/marked.min.js). Links: [Todd McFarlane](#todd), [Wizard #49](#issue-49),
 // [Image](https://imagecomics.com/). Italics: *Spawn*. Bold: **Rights.**
-//   home.md, footer.md, todd-letters.md, notes.md   the text as it is (## headings allowed)
+//   home.md, footer.md, todd-letters.md   the text as it is (## headings allowed)
 //   todd.md, wizard.md, sources.md        sections, each starting with a "## Heading" line.
 //       A section with nothing under its heading shows "Not written yet".
 const content = {};
@@ -479,7 +472,7 @@ function sections(md) {   // "## Heading" sections -> [{ heading, body }]
     return { heading: first.trim(), body: rest.join("\n").trim() };
   });
 }
-const CONTENT = Promise.all(["home", "footer", "todd-letters", "todd", "wizard", "sources", "notes"].map(name =>
+const CONTENT = Promise.all(["home", "footer", "todd-letters", "todd", "wizard", "sources"].map(name =>
   getText(`${CONTENT_DIR}${name}.md`).then(t => { content[name] = t || ""; })
 )).then(() => {
   $("#home-intro").innerHTML = mdHTML(content.home);
@@ -576,13 +569,11 @@ function renderTodd(scrollTop = true) {
       <header>
         <div class="kicker">Profile</div>
         <h2>Todd McFarlane</h2>
-        <div class="sub"><span>Artist · Writer · Publisher</span><span>Co-founder of Image Comics · Creator of Spawn</span></div>
       </header>
       <div class="layout">
         <div class="scans">
           <figure class="photo"><a href="img/todd-mcfarlane-spawn.webp" target="_blank" rel="noopener" data-zoom="Todd McFarlane at Fan Expo Canada, 2019. Photo: GabboT, CC BY-SA 2.0" aria-label="Open the photo of Todd McFarlane full size"><img src="img/todd-mcfarlane-spawn-sm.webp" srcset="img/todd-mcfarlane-spawn-sm.webp 400w, img/todd-mcfarlane-spawn.webp 800w" sizes="360px" alt="Todd McFarlane at his signing table at Fan Expo Canada, holding up a Spawn comic, with a Spawn banner behind him"></a>
             <figcaption>Todd McFarlane at Fan Expo Canada, 2019. Photo: <a href="https://commons.wikimedia.org/wiki/File:Todd_McFarlane_01_(48685903808).jpg" target="_blank" rel="noopener">GabboT</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener">CC BY-SA 2.0</a>, via Wikimedia Commons</figcaption></figure>
-          <section class="links"><h3>Links</h3><ul>${TODD_LINKS.map(linkItem).join("")}</ul></section>
           ${sideFix()}
         </div>
         <div class="text">
@@ -598,26 +589,6 @@ function renderTodd(scrollTop = true) {
 }
 
 // ---- Profile: Wizard magazine (#wizard) ---------------------------------
-const WIZARD_LINKS = [
-  { src: SRC.kayfabe, title: "Ed Piskor and Jim Rugg's Wizard rereads", url: "https://www.youtube.com/@CartoonistKayfabe/search?query=wizard%20magazine" },
-  WIKI_WIZARD,
-  { src: SRC.archive, title: "Wizard magazine scans", url: "https://archive.org/search?query=wizard+guide+to+comics" }
-];
-// From the staff boxes printed in Wizard #32-#52 (1994-1995). [role, names, note?]
-const WIZARD_CREDITS = [
-  ["Founder, President & Publisher", "Gareb S. Shamus"],
-  ["Editor-in-Chief", "Patrick McCallum"],
-  ["Editor", "Brian Cunningham", "assistant editor in 1994"],
-  ["Managing Editors", "Hank Bordowitz, Joe Yanarella, Scott Gramling", "in turn, 1994-1995"],
-  ["Contributing Editors", "Patrick Daniel O'Neill, Marc Wilkofsky, Rob Samsel"],
-  ["Copy Editors", "Matthew E. Millik, Andrew Kardon"],
-  ["Price Guide", "Stephen Shamus (director), Jon Warren (senior editor), Bob Marshall, Phil Colligan"],
-  ["Research", "Dan Reilly, William A. Christensen, Phil Colligan, Mike Fasolo, Mark Seifert"],
-  ["Art & Design", "Matt Tierney (art director, later creative director), Brad Fountain, Arlene So, Steve Blackwell"],
-  ["Production", "Douglas Goldstein"],
-  ["Administration", "Mercedes Cabo"],
-  ["Contributing Writers", "Sean Aune, Steve Blackwell, Jack Curtin, Dave Galvan, Jeffrey Jacobson, John B. Lacey, Greg McElhatton, Todd McFarlane, Jim McLauchlin, Ruth Morrison, Tom Palmer Jr., Buddy Scalera, John Seals, Michael Searle, Stephen Shamus, Marc Shapiro, Craig Shutt", "from Wizard #43, March 1995"]
-];
 function renderWizard() {
   setTitle("Wizard magazine");
   $("#app").innerHTML = `
@@ -625,19 +596,14 @@ function renderWizard() {
       <header>
         <div class="kicker">Profile</div>
         <h2>Wizard Magazine</h2>
-        <div class="sub"><span>The Guide to Comics</span><span>Wizard Press · Congers, New York</span></div>
       </header>
       <div class="layout">
         <div class="scans">
           <figure><a href="img/wizard-001-cover.webp" target="_blank" rel="noopener" data-zoom="Wizard #1, September 1991. Cover by Todd McFarlane." aria-label="Open the Wizard #1 cover full size"><div class="cover"><img src="img/wizard-001-cover-sm.webp" srcset="img/wizard-001-cover-sm.webp 400w, img/wizard-001-cover.webp 800w" sizes="360px" alt="Wizard #1 cover, September 1991: Spider-Man in a wizard's robe, drawn by Todd McFarlane"></div></a><figcaption>Wizard #1, September 1991. Cover by Todd McFarlane.</figcaption></figure>
-          <section class="links"><h3>Links</h3><ul>${WIZARD_LINKS.map(linkItem).join("")}</ul></section>
           ${sideFix()}
         </div>
         <div class="text">
           ${proseHTML(content.wizard)}
-          <h3>Credits</h3>
-          <dl class="credits">${WIZARD_CREDITS.map(([role, names, note]) => `<dt>${esc(role)}</dt><dd>${esc(names)}${note ? ` <span>(${esc(note)})</span>` : ""}</dd>`).join("")}</dl>
-          <p class="note">From the staff boxes printed in Wizard #32 to #52, the issues that carried E.G.O. Staff changed from month to month, so not everyone listed worked on every issue. Missing someone? Use Submit a correction on the left.</p>
         </div>
       </div>
     </article>`;
@@ -645,13 +611,6 @@ function renderWizard() {
 }
 
 // ---- Sources -----------------------------------------------------------------
-const SOURCES = [
-  { src: SRC.archive, title: "Wizard Magazine collection (the scans of #27–#52)", url: "https://archive.org/details/wizard-magazine" },
-  { src: SRC.kayfabe, title: "Ed Piskor and Jim Rugg's Wizard videos", url: "https://www.youtube.com/@CartoonistKayfabe" },
-  { src: CBR_SRC, title: "Starting with Wizard #27 (November 1993)", url: CBR(27, "november-1993") },
-  WIKI_WIZARD,
-  { src: "Tesseract OCR", title: "Used to transcribe the pages", url: "https://github.com/tesseract-ocr/tesseract" }
-];
 function renderSources() {
   setTitle("Sources");
   $("#app").innerHTML = `
@@ -662,31 +621,16 @@ function renderSources() {
       </header>
       <div class="text">
         ${proseHTML(content.sources)}
-        <section class="links"><h3>Sources used</h3><ul>${SOURCES.map(linkItem).join("")}</ul></section>
       </div>
-    </article>`;
-  toTop();
-}
-
-// ---- Notes (#notes): content/notes.md -----------------------------------------
-function renderNotes() {
-  setTitle("Notes");
-  $("#app").innerHTML = `
-    <article class="reader profile sources">
-      <header>
-        <div class="kicker">${WORDS.aboutArchive}</div>
-        <h2>Notes</h2>
-      </header>
-      <div class="text">${content.notes.trim() ? `<div class="column notes">${mdHTML(content.notes)}</div>` : notWritten()}</div>
     </article>`;
   toTop();
 }
 
 function route() { CONTENT.then(routeNow); }
 function routeNow() {
-  const m = location.hash.match(/^#issue-(\d+)(-letters)?$/), todd = location.hash === "#todd", wiz = location.hash === "#wizard", src = location.hash === "#sources", tl = location.hash === "#todd-letters", notes = location.hash === "#notes";
-  $("#mast").hidden = !!m || todd || wiz || src || tl || notes;
-  if (m) renderIssue(+m[1], !!m[2]); else if (todd) renderTodd(); else if (wiz) renderWizard(); else if (src) renderSources(); else if (tl) renderToddLetters(); else if (notes) renderNotes(); else renderIndex();
+  const m = location.hash.match(/^#issue-(\d+)(-letters)?$/), todd = location.hash === "#todd", wiz = location.hash === "#wizard", src = location.hash === "#sources", tl = location.hash === "#todd-letters";
+  $("#mast").hidden = !!m || todd || wiz || src || tl;
+  if (m) renderIssue(+m[1], !!m[2]); else if (todd) renderTodd(); else if (wiz) renderWizard(); else if (src) renderSources(); else if (tl) renderToddLetters(); else renderIndex();
 }
 renderFacts();
 document.addEventListener("click", e => {
