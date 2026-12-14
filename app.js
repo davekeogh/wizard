@@ -7,6 +7,7 @@ const WORDS = {
   afterEgo: "After E.G.O.",
   toddLetters: "Todd in the letters",
   aboutArchive: "About this archive",
+  wizardOne: "Wizard #1, September 1991. Cover by Todd McFarlane"
 };
 const SRC = { kayfabe: "Cartoonist Kayfabe · YouTube" };
 const notWritten = (cls = "") => `<p class="pending${cls ? " " + cls : ""}">${WORDS.notWritten}</p>`;
@@ -544,7 +545,7 @@ function renderWizard() {
       </header>
       <div class="layout">
         <div class="scans">
-          <figure><a href="img/wizard-001-cover.webp" target="_blank" rel="noopener" data-zoom="Wizard #1, September 1991. Cover by Todd McFarlane." aria-label="Open the Wizard #1 cover full size"><div class="cover"><img src="img/wizard-001-cover-sm.webp" srcset="img/wizard-001-cover-sm.webp 400w, img/wizard-001-cover.webp 800w" sizes="360px" alt="Wizard #1 cover, September 1991: Spider-Man in a wizard's robe, drawn by Todd McFarlane"></div></a><figcaption>Wizard #1, September 1991. Cover by Todd McFarlane.</figcaption></figure>
+          <figure><a href="img/wizard-001-cover.webp" target="_blank" rel="noopener" data-zoom="${WORDS.wizardOne}" aria-label="Open the Wizard #1 cover full size"><div class="cover"><img src="img/wizard-001-cover-sm.webp" srcset="img/wizard-001-cover-sm.webp 400w, img/wizard-001-cover.webp 800w" sizes="360px" alt="${WORDS.wizardOne}"></div></a><figcaption>${WORDS.wizardOne}</figcaption></figure>
           ${sideFix()}
         </div>
         <div class="text">

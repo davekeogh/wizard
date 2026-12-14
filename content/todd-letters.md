@@ -54,12 +54,6 @@ Well, according to Lady Death creator Brian Pulido: "I'm fairly reluctant to do 
 
 But Spawn creator Todd McFarlane, who could finally be reached for comment, said, "No. Because the next Spawn crossover will be huge. Huge. And people will just have to figure out what that means."
 
-## Wizard #68 · April 1997
-
-![Wizard #68 page](img/wizard-068-p165.webp)
-
-Really wanna talk to the pros? Come online with Wizard World on America Online. Plus, Online E.G.O. heats up in March with Peter Bagge (Hate) and in April with Colleen Doran (A Distant Soil). They write the editorial—you tell them what you think!
-
 ## Wizard #77 · January 1998
 
 ![Wizard #77 page](img/wizard-077-p019.webp)
