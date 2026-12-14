@@ -118,6 +118,6 @@ Likes: Spawn, X-Force,
 
 Likes: Spawn, Cybertorce,
 
-Venam, Aliens
+Venom, Aliens
 
 Deadpoot

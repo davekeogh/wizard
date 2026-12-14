@@ -1,31 +1,29 @@
-n this month's column, I'm turning to comic readers everywhere to help me aul with o problem that! ve had for the kasi three or four yeors. Every hme I ga te o convention..I have a sel way of irying to autograph Items for as many pecple os possible Rut there's always a very vocal minor ty thai a unhappy with my system
+# A Conventional Method
 
-What I'm gelng to da here ds create a contest }'ll give oway same Spawn knickknacks to the grand prize (and only) winner signed cones, some hordtofind Hot Wheels Spawnmabiles and other ossorted goodies How do you win? Well first ll explain how I de a convention and why I do that way Then I want you to lat me know how you wauid occammodate more fons, speed up the process, ond moke psople g hitle bit happier
+*by Todd McFarlane*
 
-My alttude has chways been this I'd rother grve 100 people one auiograph each insieod of ging 10 people 10-aukgrophs opiece even thaugh it adds up to the some numbe: of autographs I try to accommodole as many people wha collect my work os possible I have o systam row where I con de 300 signatures an how and I usually sgn for am n mum of seven hours. I nenther break for lunch per ga to the:-bathroom: rarely do I sven trove a drink of water I sign nonstop
+In this month's column, I'm turning to comic readers everywhere to help me out with a problem that I've had for the last three or four years. Every time I go to a convention... I have a set way of trying to autograph items for as many people as possible. But there's always a very vocal minority that is unhappy with my system.
 
-Wherl I ga to conventians, the prontthe show I get the promoter fo issue hickets numbered fom 1 to 2,100 because "equals 2 100 autographs, with each one gong fo 0 separate person I never charge pramoters for appearances a! fans for signatures Somehmes though, when people pay an odmission fee te oltend o show The opinions exprescad in this column ara rei necesserdy these of Wizers'- The Guide te Comics, fts edfocint staff, ar mags Comics, where I'm signing they believe thei the edmissian fee is the castof a licket fo receive my aulograph Those paeple don reahzs that they have to pay on odmission fee whether I oltend o show or nat
+What I'm going to do here is create a contest. I'll give away same Spawn knickknacks to the grand prize (and only) winner: signed comics, some hard-to-find Hot Wheels Spawnmobiles and other assorted goodies. How do you win? Well first i'll explain how I do a convention and why I do it that way. Then I want you to let me know how you would accommodate more fans, speed up the process, and moke people a little bit happier.
 
-After we give aut the 2, FOO tickets, we usuclly ollaw o maximum af 100 tg 200 people to standifriine al any given time If you hove hcket Na 1,A§0, you prabably wan t gst an avtograph gnlll abou! 3 o'clock In the ofternaan, even tf you enter the convention ot IOam Why stand in jing ol! day when you ra quor enteed an autograph and a spot in |ine? In the meantime you con go to the othe: tobles choi with othe: creators, buy some camic porophemalo, soak up sun if It's J e nice day and then came back at' around 3 o'clock when we call for the 1,700s to get on line
+My attitude has always been this: I'd rather give 100 people one autograph each instead of giving 10 people 10 autographs apiece, even though it adds up to the some number of autographs. I try to accommodate as many people who collect my work as possible. I have a system now where I can do 300 signatures an hour, and I usually sign for a minimum of seven hours. I neither break for lunch nor go to the bathroom, rarely do I even have a drink of water. I sign nonstop.
 
-The b ggest prablem with this system is that mas people bring mare than ane item to sign beacause they're used to creators autographing « hondful of books at time Unfortunately I cant even sign two books per person! Thai wauld cul the number of people wha could get autoerties beooms the property of Wizerd Precs, ond none will people recerving signatures it would anly be the responsibility of the prize winnor Me cash equivutent amount to obau! 7 100
+When I go to conventions, the promoter usually knows when I'm going to be at the show. I get the promoter to issue tickets numbered fom 1 to 2,100 because 300 autographs an hour time seven hours equals 2,100 autographs, with each one going to a separate person. I never charge promoters for appearances or fans for signatures. Sometimes though, when people pay an admission fee to attend a show where I'm signing, they believe that the admission fee is the cost of a ticket to receive my autograph. Those people don't realize that they have to pay on admission fee whether I attend a show or not.
 
-Despite my efforts to satishy es moriy people os passible, this process is undicceplable to some Some sill bellyache "Why cont I get more thon one ayiograph?" "Why dal have wait unhi my number's called?" "Why Ihe?" "Why thai" So am I missing same févolution- Ory New way to occommodate more people? I hape sameone aut there who s besn to a canvenlian andhos hod to stond in line for o signature can figure oul
+After we give out the 2,1OO tickets, we usually allow a maximum of 100 to 200 people to stand in line at any given time. If you have ticket No. 1,750, you probably won't get an autograph until about 3 o'clock in the afternoon, even if you enter the convention at 10 am. Why stand in line all day when you're guaranteed an autograph and a spot in line? In the meantime you can go to the other tables, chat with other creators, buy some comic paraphernalia, soak up sun if it's a nice day and then came back at around 3 o'clock when we call for the 1,700s to get on line.
 
-Again, my poinl 5 this I om looking for Ihe bes! way fo occammodate the mos! people at a conventian and keap them hoppy
+The biggest problem with this system is that most people bring more than one item to sign because they're used to creators autographing a handful of books at time. Unfortunately I can't even sign two books per person! That would cut the number of people who could get autographs each day in half. Instead of 2,100 people receiving signatures, it would only amount to about 1,100.
 
-Jat down your suggestions legibly on lined paper ar type them neatly \[typed ant esare preferred\] and send them to
+Despite my efforts to satisfy as many people as possible, this process is unacceptable to some. Some sill bellyache "Why cant I get more than one autograph?" "Why do I have wait until my number's called?" "Why this?" "Why that?" So am I missing same revolutionary wnw way to accommodate more people? I hope someone out there who's been to a convention and has had to stand in line for a signature can figure out something I might be missing.
 
-EGO Contes!
+Again, my point is this. I om looking for the best way to accommodate the most people at a convention and keep them happy.
 
-c/a Wizord Prass
+Jot down your suggestions legibly on lined paper or type them neatly (typed ant entries are preferred) and send them to
 
-151 Wells Ave
+    E.G.O. Contest
+    c/a Wizard Press
+    151 Wells Ave
+    Congers, NY 10920-2064
+    Get your entries in by July 15, 1994
 
-Cangers, NY 10920-2064
-
-Get your eniries in by July 15, 1994 Good luck— m mara than eager to het whai you have to say!
-
-No purchase necossory Contes! '5 opan fo anyone exept ornployees af Wizard Press end Tadd Mcfurlarve, nie ientnte dole fumilles, ene! that Malebelgie ruftten \[net thal we d vow ha suggestions anyway) Pret your aera, surldrars, ity state zip code, lolephens number with aren code, and hive ynu think Tedd con eccommedata the mest people at conventions. If hanswritten prini your sniry neaily on lined you the, Mall each onty ep EGO Conte! o/s Wizard Pros, 151 Wall Ave Comgart NY 10920.20¢4, All or wubstiouie prizes ore offered, The prizes will be awarded In he name of the conten winner and ore tre inarilertthls, Ino manner meannated with the putpdue end rulie her net All enirnet mua be recurved ct contos! heodguerters by fuly misdirected or reviilaied entries, The winning entriy will be lene All doe!stors ere final
-
-For the nome of the winnat wrotable olor Auguw 1 1794, sand @ stomped, selleddrassed envelope is EG O Contes! Winner c/m Witard Precs, 151 Wells Ave, Congort, NY FO920-206d, cc fst heap roading Winordl
+Good luck—I'm more than eager to hear what you have to say!
