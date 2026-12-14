@@ -229,7 +229,7 @@ function renderIndex() {
   const app = $("#app");
   app.innerHTML = `
     <div class="bar">
-      <div class="search"><input id="q" type="search" placeholder="Search the columns and letters (e.g. Spawn, Image, creator rights)" aria-label="Search the archive" value="${esc(state.q)}"><button type="button" class="search-x" id="q-x" aria-label="Clear the search and go back"${state.q ? "" : " hidden"}>✕</button></div>
+      <div class="search"><input id="q" type="search" placeholder="Search the columns and letters (e.g. Spawn, Image, John Byrne, Peter David, Rob Liefeld)" aria-label="Search the archive" value="${esc(state.q)}"><button type="button" class="search-x" id="q-x" aria-label="Clear the search and go back"${state.q ? "" : " hidden"}>✕</button></div>
       <div class="count" id="count"></div>
     </div>
     <div id="body"></div>`;
