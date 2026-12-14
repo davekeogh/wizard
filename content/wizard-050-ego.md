@@ -14,7 +14,7 @@ My greatest experience with Gareb and his family happened directly after the sig
 
 ## The Grift
 
-They wanted to buy some of my artwork and I wanted to buy some sports cards. This was when I realized that Gareb's family was a bunch of sharks. Now, I mean that lovingly because when this family sets out to do something, I they'll do anything it takes to get it done. And we swapped artwork for rare sports cards. When it was all said and done, Gareb and his family owned (and still own) more of my artwork than anyone else. And, at the time, they owned the best work I had done up until that point. One piece they got, that in hindsight I regret losing, was the cover to Spider-Man #1. At the time, I thought I got a good deals. Now I can't believe I did it. Sigh. Then they took me out to supper at a nice Italian restaurant.
+They wanted to buy some of my artwork and I wanted to buy some sports cards. This was when I realized that Gareb's family was a bunch of sharks. Now, I mean that lovingly because when this family sets out to do something, they'll do anything it takes to get it done. And we swapped artwork for rare sports cards. When it was all said and done, Gareb and his family owned (and still own) more of my artwork than anyone else. And, at the time, they owned the best work I had done up until that point. One piece they got, that in hindsight I regret losing, was the cover to Spider-Man #1. At the time, I thought I got a good deal. Now I can't believe I did it. Sigh. Then they took me out to supper at a nice Italian restaurant.
 
 ## The Cover
 
@@ -28,9 +28,10 @@ So my cover to the first issue wasn't really a cover at all. But, hey, it worked
 
 ## The Goods
 
-Before the Shamus family started Wizard, my first thought was that they could be dangerous. They are very focused. They get what they want. They don't take no for an answer. They try to do things differently. And it is that type of attitude when they started Wizard oy explains why it is what it is.
+Before the Shamus family started Wizard, my first thought was that they could be dangerous. They are very focused. They get what they want. They don't take no for an answer. They try to do things differently. And it is that type of attitude when they started Wizard that explains why it is what it is.
 
 Even though we have totally different styles, I admire their conviction to have a goal in life and implement it with no damage to anyone else. On some weird kind of level, Wizard is what it is because of that family unity.
+
 So, congratulations to the Shamus family— I have to applaud them all on reaching 50 issues. Here's to 50 more.
 
 Now if there's only some way I can screw them out of some cards, I might even the score...

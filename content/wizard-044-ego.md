@@ -1,14 +1,14 @@
 # Dream Teams
 
-*by Todd McFarlane
+*by Todd McFarlane*
 
-Definitive teams. They're something that all of us think about during our days of comic collecting. Before I became a comic book professional, I was about as hardcore a fan as anyone, and I used to dream about what the best art teams were on each of the various comics I collected. This month, I thought 'd share these definitive teams with you.
+Definitive teams. They're something that all of us think about during our days of comic collecting. Before I became a comic book professional, I was about as hardcore a fan as anyone, and I used to dream about what the best art teams were on each of the various comics I collected. This month, I thought I'd share these definitive teams with you.
 
 Let's start with the major title characters at Marvel. When someone says Spider-Man, I think of John Romita Sr., who I think was by far the best artist at laying down the definitive Spider-Man. It's his Spidey artwork that's on the toothbrushes and pajamas, and is what parents relate to as "the look" for the character.
 
-As for the Fantastic Four, Jack Kirby defined the look and feel of these characters for a hundred issues, but Joe Sin-not had to be inking him to complete the perfect look. Honorable mention goes to George Pérez and Joe Sinnott, who gave the book a short—but brilliant—run in the late '70s.
+As for the Fantastic Four, Jack Kirby defined the look and feel of these characters for a hundred issues, but Joe Sinnott had to be inking him to complete the perfect look. Honorable mention goes to George Pérez and Joe Sinnott, who gave the book a short—but brilliant—run in the late '70s.
 
-The Hulk was always rendered beautifully by Sal Buscema and Ernie. Chan who drew the character in the mid-to late- '70s. Like I said last month, they made the Hulk look fittingly powerful.
+The Hulk was always rendered beautifully by Sal Buscema and Ernie Chan who drew the character in the mid-to late- '70s. Like I said last month, they made the Hulk look fittingly powerful.
 
 If one thinks of Daredevil, Gene Colan drew a lot of good issues, but it's hard to bet against Frank Miller and his run. Frank really redefined the way you looked at Daredevil, and the way you thought of the character, in and of itself. Anything before Frank almost didn't matter anymore—a reader can start with Miller's work and never read anything before his tenure.
 
@@ -32,15 +32,15 @@ The Flash had a hell of a run out of Carmine Infantino, and I don't think anyone
 
 And speaking of Pérez, his run on The New Teen Titans was absolutely brilliant. When I was younger, that was one of the hot DC books, and it was that book, in fact, which I based as a standard of quality for all DC books.
 
-Keith Giffen and Larry Mahlstedt on legion of Super-Heroes was a great artistic run. They really defined what team superhero comics were all about.
+Keith Giffen and Larry Mahlstedt on Legion of Super-Heroes was a great artistic run. They really defined what team superhero comics were all about.
 
-And, hey, I can't forget my all-time favorite team of Gene Colan and Tom Palmer on Tomb of Dracula. Though not a big superhero title, per se, the pair was the best at setting the mood that writer Marv Wolfman was trying fo pull off.
+And, hey, I can't forget my all-time favorite team of Gene Colan and Tom Palmer on Tomb of Dracula. Though not a big superhero title, per se, the pair was the best at setting the mood that writer Marv Wolfman was trying to pull off.
 
 You've got to remember, I'm a comic product of the mid-'70s to the mid-'80s, and chose the majority of my dream teams from that time period.
 
 At this point, I'd be interested in what you, the readers, think about this. Do you think the Hulk was much more defined when Dale Keown was drawing him? Or the X-Men when Jim Lee drew the team? Or Spider-Man by Steve Ditko? Let me know by writing to:
 
-    E.G.0. Dream Teams
+    E.G.O. Dream Teams
 
     c/o Wizard Press
 
