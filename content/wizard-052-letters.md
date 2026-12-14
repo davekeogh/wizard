@@ -6,7 +6,7 @@ And it's not like I just picked letters from a bunch of angry young geeks, eithe
 
 Hi, Y'all at Wizard, Enclosed is a hug for Jim. Don't worry, I'm over 18.
 
-Well, there's a curveball to start us out—a ray of love in a column of hate. This must be a response to the tagline that ran at the end of "Magic Words" in issue #48. I got a lot of mail-in hugs and I'd like to take this opportunity to thank everyone who sent one in, while also reminding any federal authorities who moy be reading this column that I accepted only the ones that came from consenting adults age |8 and over.
+Well, there's a curveball to start us out—a ray of love in a column of hate. This must be a response to the tagline that ran at the end of "Magic Words" in issue #48. I got a lot of mail-in hugs and I'd like to take this opportunity to thank everyone who sent one in, while also reminding any federal authorities who may be reading this column that I accepted only the ones that came from consenting adults age |8 and over.
 
 We now return to our regularly scheduled hate.
 

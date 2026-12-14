@@ -18,7 +18,7 @@ I always thought Wolverine's last name was "San" because Mariko always called hi
 
 Eric Danner
 
-Harvard, IL Nope. "San" is a Japanese title of respect that essentially means "mister." So when she calls him "Logan-san," she's just saying "Mr. Logan." Kerri}. Parton jonathan Goodgame Christy Lijewski Chris Bion Louise Visagie Nothon Birnley Omid "Odie" Manon Age. 20 Sax, Forde Age: 1? Sex: Male Age 14 Sex. Femole Age: 12 Sex: Male Age: 19 Sea. Fencke age I? Sex. Hole Age. 16 Sex. Mae PC Box 2005 Coemty Rood 63, Rte, 3, Box 248 20311 Middletown Rd, 95 Upton St. 9 Meodow Road 407 Fost 1h 5. BIOS. Loyola Lite Rock AFI, AR 72049 Gocdersiny, Al 35072 Freelond, MD 21053 Seton, MA OTF Mizerion 7441 Mebrocn, LA 5¢551 Tucson, AZ £5210 Dear Wizard,
+Harvard, IL Nope. "San" is a Japanese title of respect that essentially means "mister." So when she calls him "Logan-san," she's just saying "Mr. Logan." Kerri}. Parton jonathan Goodgame Christy Lijewski Chris Bion Louise Visagie Nathan Birnley Amid "Odie" Manon Age. 20 Sax, Forde Age: 1? Sex: Male Age 14 Sex. Female Age: 12 Sex: Male Age: 19 Sea. Fencke age I? Sex. Hole Age. 16 Sex. Mae PC Box 2005 Coemty Rood 63, Rte, 3, Box 248 20311 Middletown Rd, 95 Upton St. 9 Meadow Road 407 Fast 1h 5. BIOS. Loyola Lite Rock AFI, AR 72049 Gocdersiny, Al 35072 Freelond, MD 21053 Seton, MA OTF Mizerion 7441 Mebrocn, LA 5¢551 Tucson, AZ £5210 Dear Wizard,
 
 Hey! Look at the cover of Punisher 2099 #1 and you'll see that Jake Gallows has six fingers on his right hand. Check it out.
 

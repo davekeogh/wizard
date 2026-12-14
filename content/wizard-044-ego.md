@@ -1,22 +1,20 @@
-) ( efinitive teams. They're something
+# Dream Teams
 
-I © that all of us think about during our
+*by Todd McFarlane
 
-I I days of comic collecting. Before I became a comic book professional,
-
-I was about as hardcore a fan as anyone, and I used to dream about what the best art teams were on each of the various comics I collected. This month, I thought 'd share these definitive teams with you.
+Definitive teams. They're something that all of us think about during our days of comic collecting. Before I became a comic book professional, I was about as hardcore a fan as anyone, and I used to dream about what the best art teams were on each of the various comics I collected. This month, I thought 'd share these definitive teams with you.
 
 Let's start with the major title characters at Marvel. When someone says Spider-Man, I think of John Romita Sr., who I think was by far the best artist at laying down the definitive Spider-Man. It's his Spidey artwork that's on the toothbrushes and pajamas, and is what parents relate to as "the look" for the character.
 
 As for the Fantastic Four, Jack Kirby defined the look and feel of these characters for a hundred issues, but Joe Sin-not had to be inking him to complete the perfect look. Honorable mention goes to George Pérez and Joe Sinnott, who gave the book a short—but brilliant—run in the late '70s.
 
-The Hulk was always rendered beavtifully by Sal Buscema and Ernie. Chan who drew the character in the mid-to late- '70s. Like I said last month, they made the Hulk look fittingly powerful.
+The Hulk was always rendered beautifully by Sal Buscema and Ernie. Chan who drew the character in the mid-to late- '70s. Like I said last month, they made the Hulk look fittingly powerful.
 
 If one thinks of Daredevil, Gene Colan drew a lot of good issues, but it's hard to bet against Frank Miller and his run. Frank really redefined the way you looked at Daredevil, and the way you thought of the character, in and of itself. Anything before Frank almost didn't matter anymore—a reader can start with Miller's work and never read anything before his tenure.
 
 The X-Men, without a doubt, would be drawn by John Byrne and Terry Austin.
 
-The Avengers, while drawn by a host of different big-name creators, had a stint drawn by George Pérez and Pablo Marcos that was kinda cosmic and epic, which suited all the great Marvel characiers.
+The Avengers, while drawn by a host of different big-name creators, had a stint drawn by George Pérez and Pablo Marcos that was kinda cosmic and epic, which suited all the great Marvel characters.
 
 To me, Iron Man was always John Romita Jr. inked by Bob Layton. Bob Layton was the guy who actually made Iron Man's costume shine like a '57 Chevy that had just been waxed.
 
@@ -42,10 +40,10 @@ You've got to remember, I'm a comic product of the mid-'70s to the mid-'80s, and
 
 At this point, I'd be interested in what you, the readers, think about this. Do you think the Hulk was much more defined when Dale Keown was drawing him? Or the X-Men when Jim Lee drew the team? Or Spider-Man by Steve Ditko? Let me know by writing to:
 
-E.G.0. Dream Teams
+    E.G.0. Dream Teams
 
-\</o Wizard Press
+    c/o Wizard Press
 
-151 Wells Ave.
+    151 Wells Ave.
 
-Congers, NY 10920-2064 Comics, and is the writer and artist of Spawn.
+    Congers, NY 10920-2064 

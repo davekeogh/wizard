@@ -2,7 +2,7 @@
 
 *by Todd McFarlane*
 
-Aa mos t of you probably know,I ve started a new company that will produce toys to be sold through toy stores and comic shops. I think everyone has been told how a comic book is made so what I'm going to do is walk you through the steps involved in making an action figure.
+Aa most of you probably know, I've started a new company that will produce toys to be sold through toy stores and comic shops. I think everyone has been told how a comic book is made so what I'm going to do is walk you through the steps involved in making an action figure.
 
 First off we created out own company Todd Toys. Once that was settled and we hired the appropriate personnel (toy designers, sculptors, painters and business people), we had to come up with a line of toys. Luckily, in my case, I'm involved in doing comic books which lend themselves to doing toys on different levels. So I just dove into those characters that I'm near and dear to, namely Spawn and his related characters and settings.
 

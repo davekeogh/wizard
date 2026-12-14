@@ -68,7 +68,7 @@ Which item is more powerful, Green Lantern's ring or Thanos's Infinity Gauntlet?
 
 Will Marvel ever put out a good movie?
 
-—K. Osiewicz, East Amherst, NY Pholo Holland. Woke tha Wizord TechmArt ¥ ™ Inc © & Have a question that's bugging the heck out of you and that no one can answer? Heck, the Wizard can answer anything. Just send your stumpers to Ask the Wizard, c/o Wizard Press,
+—K. Osiewicz, East Amherst, NY Pholo Holland. Woke tha Wizard TechmArt ¥ ™ Inc © & Have a question that's bugging the heck out of you and that no one can answer? Heck, the Wizard can answer anything. Just send your stumpers to Ask the Wizard, c/o Wizard Press,
 
 By the way, Jesse, you might try reading the Inferne sometime. You may be surprised that Dante's story was the inspiration for X-Men Annual! #4. You also might want to look into Plato, particularly his Socratic Dialogues. They have, after all, stood the test of time a lot better than the Punisher, whose books, I recall, are being canceled.
 

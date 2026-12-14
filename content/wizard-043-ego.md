@@ -1,4 +1,8 @@
-thought for this month's column, rather than spouting off about something going on in the industry or explaining how to be an inker, I'd give some insight into how I started collecting comic books. I've said in many interviews that I began collecting comics in the 1970s, but I never went into much detail. Let me tell you, for the first time, how it began.
+# Confessions of a Comic Book Junkie
+
+*by Todd McFarlane*
+
+I thought for this month's column, rather than spouting off about something going on in the industry or explaining how to be an inker, I'd give some insight into how I started collecting comic books. I've said in many interviews that I began collecting comics in the 1970s, but I never went into much detail. Let me tell you, for the first time, how it began.
 
 I was 17, going to high school at the time, in early 1978. I'd been a big baseball card collector at that point, long before the big craze that hit years later, and I'd also enjoyed drawing—I had doodles along the side of all my school papers. For some reason, I was walking down a road and I had some change in my pocket; I decided for the first time in about 12 years to go out and purchase a comic book with cold hard cash. I went to the local store where I bought ice cream bars to bring to school every day, and I bought five comics: a Hulk reprint, a Fantastic Four reprint, Dr. Strange #23, Amazing Spider-Man #167, and Black Panther #3 by Jack Kirby. (I thought, "I'm getting in on something hot from the ground floor.")
 
@@ -12,4 +16,4 @@ When the new companies of the early '80s came along (like Pacific Comics and Fir
 
 Unfortunately, what really put a halt to my comic collecting was my eventual breaking into the business as an artist in 1984. Once you put in eight or 10 hours of drawing a comic, the last thing you want to do is go to a comic shop and buy some comics to look at, at least for me.
 
-So, there's my comic book collecting origin, so to speak. My enthusiasm for comics continues today because of the first couple of comics I had picked up. I hope it's true that fans buying the newest issue of Uncanny X-Men, WildC.A.T.s, or Superman will someday sit back and reflect fondly on the first 10 comics they bought. After all, generation through generation, it's that kind of fondness that ensures the future of comics. kx
+So, there's my comic book collecting origin, so to speak. My enthusiasm for comics continues today because of the first couple of comics I had picked up. I hope it's true that fans buying the newest issue of Uncanny X-Men, WildC.A.T.s, or Superman will someday sit back and reflect fondly on the first 10 comics they bought. After all, generation through generation, it's that kind of fondness that ensures the future of comics.

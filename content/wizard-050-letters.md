@@ -134,11 +134,11 @@ less today than I did five years ago. The points below are my opinions on why co
 
 Get in touch with your fellow comic fans! Send your nome, address,
 
-The average price of a comic today is over two age, gender ond three favorite titles to dollars. Am I the only one that remembers 75
+The average price of a comic today is over two age, gender and three favorite titles to dollars. Am I the only one that remembers 75
 
 Pen Pals, c/o the Magic Words address on page 16. NOTE: Please cent comics just a while ago? I can easily walk into wiite your age dearly a comic store today and buy 20 comics (which on the envelope. Hey, moke a friend!
 
-Annalisa Bradshaw ' Joson Domingo Age: 13 Sex: Female. Age 12Sen:Mole Age: 24 Sex: Male Age: 27 Sex: Female "hae: 1\] Sex: Male Age: 13 Sex: Hole "Age: 17 Sex: Male Golesburg, Ml 49053 Montreal, Quebec, (anado H2K 26% The Woodlands, TX 77381 Hazleton, PA 18201-3245 Ho. 3t, MP Prepaton Vashon, WA 98070. Samson, AL 36477 tikes: X-Men, Uncanny X-Men, Gea'? Likes: All X-files, Archie titles, - likes: Nexus, Sandman, Cerebus Likes: Sandmon, Batman, Cofwortan Jokorla, Indonesia Likes: All image titles, X-Men,, bikes: WildCATs, X-Men, doesn't seem like a lot) and come out 40 bucks Mullins, SC comics! Go back to the old school. There's no reason why comics need to be on shiny superpremium paper. The new paper sucks—fingerprints show up easily and the cost has made me
+Annalisa Bradshaw ' Jason Domingo Age: 13 Sex: Female. Age 12Sen:Mole Age: 24 Sex: Male Age: 27 Sex: Female "hae: 1\] Sex: Male Age: 13 Sex: Hole "Age: 17 Sex: Male Golesburg, Ml 49053 Montreal, Quebec, (anado H2K 26% The Woodlands, TX 77381 Hazleton, PA 18201-3245 Ho. 3t, MP Prepaton Vashon, WA 98070. Samson, AL 36477 tikes: X-Men, Uncanny X-Men, Gea'? Likes: All X-files, Archie titles, - likes: Nexus, Sandman, Cerebus Likes: Sandman, Batman, Cofwortan Jokorla, Indonesia Likes: All image titles, X-Men,, bikes: WildCATs, X-Men, doesn't seem like a lot) and come out 40 bucks Mullins, SC comics! Go back to the old school. There's no reason why comics need to be on shiny superpremium paper. The new paper sucks—fingerprints show up easily and the cost has made me
 
 2\) The number of titles for one character. The expression "going to the well one too many times" comes to mind. Why did the Punisher, Ghost Rider'and other formerly great characters get boring? Because they were overexposed, crossing over in every other comic and they had a zillion of their own titles. The bottom line is that there are just too many Bat, mutant, Spider and Superman titles.
 

@@ -1,6 +1,8 @@
-# What Ho YOU
+# What Do You Want From Me?
 
-s a creative producer of comic books, one of the things you must sit down and look at daily is how to keep your audience entertained and keep them buying your books on a regular basis. With the comic book market being in a sort of lull at this point, I'm somewhat confused as to what you, the readers, want out of your comics.
+*by Todd McFarlane*
+
+As a creative producer of comic books, one of the things you must sit down and look at daily is how to keep your audience entertained and keep them buying your books on a regular basis. With the comic book market being in a sort of lull at this point, I'm somewhat confused as to what you, the readers, want out of your comics.
 
 From what I've seen, the major crossovers seem to be a big thing with the readers. A good example of this is the recent "Age of Apocalypse" crossover from Marvel's X-Men titles, which was very popular with the fans (albeit at a higher price, no less). Also big is when a major character either dies, gets maimed, or goes insane and then a new character takes over his or her identity (a la recent stories involving DC's Bat man, Superman, and Green Lantern characters). Readers also seem to buy up variant covers which have the potential to rise in value. Readers seem to respond well to all of these types of examples, quite simply, because you want them. i; Or do you?
 
@@ -16,6 +18,4 @@ I just want to know if there's some resistance to these situations, or if you th
 
 If anybody is willing to give me insight, I'll hear you out. And there's even a bribe in this. (Hey, you don't get nothing for nothing, as the saying goes.) I want to know what keeps you buying on a regular basis. In return, the best responses will get a couple of free signed comics. Write to me in care of the address in the letters page of Spawn.
 
-Comics, and is the writer and artist of Spawn.
-
-ADDENDUM: ©), and by the way. About Marvel Comics announcing that it's distributing exclusively through Heroes World...I told you so.
+ADDENDUM: Oh and by the way. About Marvel Comics announcing that it's distributing exclusively through Heroes World...I told you so.

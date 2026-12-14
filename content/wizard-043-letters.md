@@ -54,9 +54,9 @@ New York, NY Why do you suck? Well, i'm not so sure people have anything against
 
 Want to get mn touch with your fellow comic fans? Or want them to touch you?
 
-Send your name, address, oge, gender, ond three favorite titles to Pen Poks, ¢/o
+Send your name, address, age, gender, and three favorite titles to Pen Poks, ¢/o
 
-Wizord Press, ot Magic Words's address on poge 16. Hey, moke a friend!
+Wizard Press, at Magic Words's address on page 16. Hey, moke a friend!
 
 artists draw their women with no clothes? to revitalize a plot that was wrapped up years ago.
 

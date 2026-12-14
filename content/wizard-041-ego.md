@@ -1,10 +1,12 @@
-his column comes near the tail end of 1994, which was, once again, a strange year, albeit in a different way from 1993.
+# 1994-A Strange Year
 
-1993 had the advent of the speculators, the glut, the crash of the market, and the big events going on with both Superman and Batman, bringing national attention to comic books. 1994 was more of a period of settling down. The industry is still trying to settle down and find out exactly where everyone's going to land from a publishing, distributing, and retailing perspective. We've managed to keep our hard-core base of fans yaround, which is quite a feat, considyering how the industry could have lost "them with last year's glut.
+*by Todd McFarlane*
 
-From my point of view, the events Zthat shaped 1994 were not so much based upon comic books, but based 4 upon the characters in the comics them- 5 selves. What we had were spin-offs of characters into other arenas, some in the mass market and some in the diverz sification of product that publishers sell within the direct market. Retailers are currently more conservative, because ¥ they are unsure of what's going to sell, Zand being conservative is the route to take right now. Also, diversification is another key direction that publishers seem to be going in to insure that if the industry goes toward an upward or downward swing, we don't have to go on a roller coaster ride as quickly. WN IS A REGI:
+This column comes near the tail end of 1994, which was, once again, a strange year, albeit in a different way from 1993. 1993 had the advent of the speculators, the glut, the crash of the market, and the big events going on with both Superman and Batman, bringing national attention to comic books. 1994 was more of a period of settling down. The industry is still trying to settle down and find out exactly where everyone's going to land from a publishing, distributing, and retailing perspective. We've managed to keep our hard-core base of fans around, which is quite a feat, considering how the industry could have lost "them with last year's glut.
 
-There were a lot of things happening on the other side of comics this year, #namely in films and toys. First off, we saw The Crow, based upon James O'Barr's haunting comic, which wasn't a mega-blockbuster, yet it had a flair and a style that set it apart from other film adaptations of comic book characters. The film also brought attention and notoriety to independent and small press comic books, which is good for the entire industry.
+From my point of view, the events that shaped 1994 were not so much based upon comic books, but based 4 upon the characters in the comics them- 5 selves. What we had were spin-offs of characters into other arenas, some in the mass market and some in the diversification of product that publishers sell within the direct market. Retailers are currently more conservative, because they are unsure of what's going to sell, and being conservative is the route to take right now. Also, diversification is another key direction that publishers seem to be going in to insure that if the industry goes toward an upward or downward swing, we don't have to go on a roller coaster ride as quickly.
+
+There were a lot of things happening on the other side of comics this year, namely in films and toys. First off, we saw The Crow, based upon James O'Barr's haunting comic, which wasn't a mega-blockbuster, yet it had a flair and a style that set it apart from other film adaptations of comic book characters. The film also brought attention and notoriety to independent and small press comic books, which is good for the entire industry.
 
 There was also, of course, The Mask, based upon the Dark Horse Comics character and comic books, which was a huge runaway success. Domestically, it made over $100 million, even though it was made with about a $17 million budget. The Mask led to spin-off merchandising, which widened its appeal, and brought more attention to comics.
 
@@ -16,8 +18,4 @@ The proliferation of toys, Todd Toys included, is starting to get fans excited a
 
 So, you see, instead of just licking our wounds from '93 in 1994, and trying to piece things back together, we did all of that, and were able to expand our properties into other venues. With that, the fans—publishers included—could enjoy comics in other media, which in turn reminds us of why we like comics in the first place.
 
-Let's hope that 1995 gives us another strange year like the two that preceded it. Thanks for reading, and Happy Holidays! \* sal JACK FROST
-
-ROASTING ON
-
-AN OPEN FIRE...
+Let's hope that 1995 gives us another strange year like the two that preceded it. Thanks for reading, and Happy Holidays!

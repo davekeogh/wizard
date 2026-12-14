@@ -12,7 +12,7 @@ How do Cyclops's glasses work if they're red? Red glass should absorb all colors
 
 Amit Punjabi
 
-Austin, TX Wrong-o, buckaroo! The onus of bad science falls on your shoulders. An object that is red does absorb all colors of light except red. But, the red is reflected back to your eyes, which is why you see the object as red. Similarly, Cyclops's ruby quartz glasses will absorb all colors of light except red, which should be reflected back at him. So, chances are, he's constantly zonking himself with his own eyebeams. And, chances are, it doesn't bother him. Since he and his brother Havok are immune to each other's power, it stands to reason that Cyclops is also immune to his own eyebeams, Dear Wizard,
+Austin, TX Wrong-a, buckaroo! The onus of bad science falls on your shoulders. An object that is red does absorb all colors of light except red. But, the red is reflected back to your eyes, which is why you see the object as red. Similarly, Cyclops's ruby quartz glasses will absorb all colors of light except red, which should be reflected back at him. So, chances are, he's constantly zonking himself with his own eyebeams. And, chances are, it doesn't bother him. Since he and his brother Havok are immune to each other's power, it stands to reason that Cyclops is also immune to his own eyebeams, Dear Wizard,
 
 I think that some of the people that read comics are too critical of them. For example, I have read a lot of the letters that you print in your magazine and a lot of the people are complaining about too much violence or other related subjects.
 
