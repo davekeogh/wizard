@@ -20,3 +20,6 @@ images/
 
 # Editor settings
 .vscode/
+
+# Packaged site (scripts/package_site.py)
+dist/
