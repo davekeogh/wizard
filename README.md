@@ -6,5 +6,7 @@ https://davekeogh.github.io/wizard/
 
 See [content/sources.md](content/sources.md) for details.
 
+All text and images are the property of their respective owners, including Todd McFarlane and Wizard magazine. This is a non-commercial archival project. Any material will be removed at the owner's request.
+
 ---
 *Everyone's Got Opinions
