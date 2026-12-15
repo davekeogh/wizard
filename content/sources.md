@@ -1,9 +1,7 @@
-## Status
+## Sources
 
-- All text has been captured with OCR and uploaded.
-- The articles themselves have been edited by a human.
-- Letters pages are mostly just a dump of OCR text.
+Images of all the issues of Wizard magazine that were used came from the [Internet Archive](https://archive.org). The specific files are linked under the images used on other pages.
 
-## About the text
+[Query for "Wizard: The Guide to Comics"](https://archive.org/search?query=creator%3A%22Wizard%3A+The+Guide+to+Comics%22)
 
-All of the text from Wizard magazine, articles and letters, comes from scanned issues uploaded to the Internet Archive. Tesseract OCR was used to capture the text, which was edited by hand and not AI.
+The images were then processed with Tesseract OCR to get a rough transcription. The first couple of issues were significantly lower resolution and resulted in really rough text. The text was then read and edited by myself.

@@ -8,7 +8,7 @@ Their choice wasn't evi, but it also wasn't the cup of tea for hundreds of thous
 
 Spawn, ah Spawn McFarlane kept h's creation clear of crossovers and mutt-par epics. No fime-traveiing, universe-saving, real ty-altering, overly grandiose sages. Spawn is a story about people, about characters, about side avenues and subplots. Sawn is a slory about betrayal, frusiation, mystery, rage, love, honor and an outcast trying to find his place in the world Spawn is a man of good intentions whose actions are manipulated by forces he has no way of understanding.
 
-Im nat saying ihat the art or weitng ts the best in the business, but there 1s somethng you boys at Wizard fail to comprenend If the story 1s true and if you tap info ideas that str'ke the heart of the reader, the public will forg ve and overiook minor problems McFar lone does al this for £1 95 and does nat force you to spend $39 a month just to keep your gmp on the storyline
+Im nat saying ihat the art or weitng ts the best in the business, but there is somethng you boys at Wizard fail to comprenend If the story is true and if you tap info ideas that str'ke the heart of the reader, the public will forg ve and overiook minor problems McFar lone does al this for £1 95 and does nat force you to spend $39 a month just to keep your gmp on the storyline
 
 Besides al this, Soown runs the most read- SEDTEMBEA 1935 TI
 
@@ -62,7 +62,7 @@ Larooill Bruna Hichollu Pagzkiawice Kevin W King Jordan Pelit Vietor Almodovar
 
 Ae 18 Ser Mala Ma: 21 Sar Ferngie Age: 23 Sax Male ue: 46 Bex: Male oa 16 Sax: Mak 46 Rue Christine de Plean I 3206 W. Ailun Ave. 4830 W. 85th St Margo Lane G dan 47 red Chicago, tl 60613 {nglewnad, CA BOSD Me Minowills, 58 attia at WY 1060s Spider-Man Star Wars: Talos alien Hatiilles, Spider-iilles I Walvarine Babran books, Spanner Dear Wizard,
 
-Hey! ls Clark Kent's middle name really "Jerome," as 'ndicated on on episode of Lois and Clark? And since it was revealed that Doomsday 1s from Krypton, does that mean he 1s vulnerable to Kryptonite?
+Hey! ls Clark Kent's middle name really "Jerome," as 'ndicated on on episode of Lois and Clark? And since it was revealed that Doomsday is from Krypton, does that mean he is vulnerable to Kryptonite?
 
 Jeremy Grossman
 

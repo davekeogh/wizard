@@ -78,7 +78,7 @@ body {
   aspect-ratio: 8 / 10.9; max-width: 100%; background: var(--slot); position: relative; overflow: hidden;
 }
 /* One image style everywhere: ink border, blue offset shadow */
-.cover, .pagebox, .scans .photo img, .mast-art img { border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--accent); }
+.cover, .pagebox, .mast-art img { border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--accent); }
 .cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 .slot { position: absolute; inset: 0; display: grid; align-content: space-between; padding: 10px; color: var(--slot-ink); }
 .slot .w { font-family: var(--display); font-size: 22px; letter-spacing: .02em; }
@@ -144,9 +144,6 @@ mark.current { outline: 2px solid var(--accent); outline-offset: 1px; }
 .reader.profile { padding-bottom: 40px; }
 .profile h3 { font: 700 13px var(--narrow); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 32px 0 10px; }
 .profile h3:first-child { margin-top: 0; }
-.col-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 6px 18px; max-width: 70ch; }
-.col-list a { font: 700 15px var(--narrow); text-decoration: none; }
-.col-list span { font: 400 13px var(--mono); color: var(--muted); }
 .source { font-family: var(--mono); font-size: 12px; }
 
 footer { border-top: 2px solid var(--ink); padding-block: 22px 40px; font-family: var(--read); font-size: 14px; color: var(--muted); display: grid; gap: 10px; }
@@ -233,7 +230,6 @@ dialog#viewer::backdrop { background: #0b0d12; }
   .mast::after { content: ""; display: block; clear: both; }
   .mast-art span { display: none; }
 }
-.scans .photo img { width: 100%; display: block; }
 .fix-x { position: absolute; top: 12px; right: 14px; font-size: 20px; line-height: 1; padding: 4px 6px; background: none; border: 0; }
 .fix-x:hover { text-decoration: none; color: var(--ink); }
 #fix h2 { padding-right: 32px; }

@@ -38,11 +38,11 @@ If you have a copy handy, flip ta page 30 Here we see Dr Doom and Mr Fon tastic 
 
 Now let's travel
 
-The year 1s 2099
+The year is 2099
 
 The place ts Latveria
 
-The comic 1s Doom 2099 #1
+The comic is Doom 2099 #1
 
 Flip to page 3 Here we see Dr Doom appearing in a flash of light He ts in front of his castle and wearing his shredded green costume Hmmm
 

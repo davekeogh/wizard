@@ -7,7 +7,6 @@ const WORDS = {
   afterEgo: "After E.G.O.",
   toddLetters: "Todd in the letters",
   aboutArchive: "About this archive",
-  wizardOne: "Wizard #1, September 1991. Cover by Todd McFarlane"
 };
 const SRC = { kayfabe: "Cartoonist Kayfabe · YouTube" };
 const notWritten = (cls = "") => `<p class="pending${cls ? " " + cls : ""}">${WORDS.notWritten}</p>`;
@@ -170,7 +169,6 @@ async function loadAll(limit = 4) {
   state.allLoaded = true;
   renderFacts();
   if (!location.hash || location.hash === "#") renderBody();
-  else if (location.hash === "#todd") renderTodd(false);   // fill in the column titles
 }
 // ---- Helpers ------------------------------------------------------------
 const $ = (s, el = document) => el.querySelector(s);
@@ -437,15 +435,16 @@ function renderIssue(n, toLetters = false) {   // toLetters: #issue-N-letters, s
   if (!i.loaded || (next && !next.loaded)) Promise.all(pending).then(() => { if (location.hash === `#issue-${n}` || location.hash === `#issue-${n}-letters`) draw(false); });
 }
 
-// ---- Profile: Todd McFarlane (#todd) ------------------------------------
 // ---- Written text: content/*.md -------------------------------------------
 // All the site's own writing is in Markdown files in content/, turned into HTML by
-// Marked (js/marked.min.js). Links: [Todd McFarlane](#todd), [Wizard #49](#issue-49),
+// Marked (js/marked.min.js). Links: [Wizard #49](#issue-49),
 // [Image](https://imagecomics.com/). Italics: *Spawn*. Bold: **Rights.**
 //   home.md, footer.md, todd-letters.md   the text as it is (## headings allowed)
-//   todd.md, wizard.md, sources.md        sections, each starting with a "## Heading" line.
+//   sources.md                            sections, each starting with a "## Heading" line.
 //       A section with nothing under its heading shows "Not written yet".
 const content = {};
+// External links in the Markdown open in a new tab.
+marked.use({ hooks: { postprocess: html => html.replace(/<a href="(https?:)/g, '<a target="_blank" rel="noopener" href="$1') } });
 const mdHTML = md => marked.parse(md || "");
 function sections(md) {   // "## Heading" sections -> [{ heading, body }]
   return (md || "").split(/^##\s+/m).slice(1).map(part => {
@@ -453,7 +452,7 @@ function sections(md) {   // "## Heading" sections -> [{ heading, body }]
     return { heading: first.trim(), body: rest.join("\n").trim() };
   });
 }
-const CONTENT = Promise.all(["home", "footer", "todd-letters", "todd", "wizard", "sources"].map(name =>
+const CONTENT = Promise.all(["home", "footer", "todd-letters", "sources"].map(name =>
   getText(`${CONTENT_DIR}${name}.md`).then(t => { content[name] = t || ""; })
 )).then(() => {
   $("#home-intro").innerHTML = mdHTML(content.home);
@@ -507,55 +506,6 @@ function renderToddLetters() {
     </article>`;
   toTop();
 }
-function renderTodd(scrollTop = true) {
-  setTitle("Todd McFarlane");
-  const cols = ISSUES;
-  $("#app").innerHTML = `
-    <article class="reader profile">
-      <header>
-        <div class="kicker">Profile</div>
-        <h2>Todd McFarlane</h2>
-      </header>
-      <div class="layout">
-        <div class="scans">
-          <figure class="photo"><a href="img/todd-mcfarlane-spawn.webp" target="_blank" rel="noopener" data-zoom="Todd McFarlane at Fan Expo Canada, 2019. Photo: GabboT, CC BY-SA 2.0" aria-label="Open the photo of Todd McFarlane full size"><img src="img/todd-mcfarlane-spawn-sm.webp" srcset="img/todd-mcfarlane-spawn-sm.webp 400w, img/todd-mcfarlane-spawn.webp 800w" sizes="360px" alt="Todd McFarlane at his signing table at Fan Expo Canada, holding up a Spawn comic, with a Spawn banner behind him"></a>
-            <figcaption>Todd McFarlane at Fan Expo Canada, 2019. Photo: <a href="https://commons.wikimedia.org/wiki/File:Todd_McFarlane_01_(48685903808).jpg" target="_blank" rel="noopener">GabboT</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener">CC BY-SA 2.0</a>, via Wikimedia Commons</figcaption></figure>
-          ${sideFix()}
-        </div>
-        <div class="text">
-          ${proseHTML(content.todd)}
-          <h3>His E.G.O. columns</h3>
-          <ul class="col-list">${cols.map(i => `<li><a href="#issue-${i.no}">Wizard #${i.no}${i.title ? ": " + esc(i.title) : ""}</a><br><span>${i.month} ${i.year}</span></li>`).join("")}</ul>
-          <h3>${WORDS.toddLetters} after E.G.O.</h3>
-          <p><a href="#todd-letters">Letters and to Wizard replying to Todd or E.G.O.</a></p>
-        </div>
-      </div>
-    </article>`;
-  toTop(scrollTop);
-}
-
-// ---- Profile: Wizard magazine (#wizard) ---------------------------------
-function renderWizard() {
-  setTitle("Wizard magazine");
-  $("#app").innerHTML = `
-    <article class="reader profile">
-      <header>
-        <div class="kicker">Profile</div>
-        <h2>Wizard Magazine</h2>
-      </header>
-      <div class="layout">
-        <div class="scans">
-          <figure><a href="img/wizard-001-cover.webp" target="_blank" rel="noopener" data-zoom="${WORDS.wizardOne}" aria-label="Open the Wizard #1 cover full size"><div class="cover"><img src="img/wizard-001-cover-sm.webp" srcset="img/wizard-001-cover-sm.webp 400w, img/wizard-001-cover.webp 800w" sizes="360px" alt="${WORDS.wizardOne}"></div></a><figcaption>${WORDS.wizardOne}</figcaption></figure>
-          ${sideFix()}
-        </div>
-        <div class="text">
-          ${proseHTML(content.wizard)}
-        </div>
-      </div>
-    </article>`;
-  toTop();
-}
-
 // ---- Sources -----------------------------------------------------------------
 function renderSources() {
   setTitle("Sources");
@@ -574,9 +524,9 @@ function renderSources() {
 
 function route() { CONTENT.then(routeNow); }
 function routeNow() {
-  const m = location.hash.match(/^#issue-(\d+)(-letters)?$/), todd = location.hash === "#todd", wiz = location.hash === "#wizard", src = location.hash === "#sources", tl = location.hash === "#todd-letters";
-  $("#mast").hidden = !!m || todd || wiz || src || tl;
-  if (m) renderIssue(+m[1], !!m[2]); else if (todd) renderTodd(); else if (wiz) renderWizard(); else if (src) renderSources(); else if (tl) renderToddLetters(); else renderIndex();
+  const m = location.hash.match(/^#issue-(\d+)(-letters)?$/), src = location.hash === "#sources", tl = location.hash === "#todd-letters";
+  $("#mast").hidden = !!m || src || tl;
+  if (m) renderIssue(+m[1], !!m[2]); else if (src) renderSources(); else if (tl) renderToddLetters(); else renderIndex();
 }
 renderFacts();
 document.addEventListener("click", e => {
