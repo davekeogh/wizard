@@ -26,10 +26,10 @@ Setup:
      optional: pip install pyspellchecker      (for --spell)
 
 Usage:
-  python scripts/ocr_pages.py page.png -o text/
-  python scripts/ocr_pages.py out/wizard-027/p229.png out/wizard-028/p213.png -o text/
-  python scripts/ocr_pages.py ego-pages/ -o text/ --jobs 4          (every image in a folder)
-  python scripts/ocr_pages.py page.png -o text/ --debug --mark      (see what it decided)
+  python scripts/ocr_pages.py page.png -o ego/text/
+  python scripts/ocr_pages.py out/wizard-027/p229.png out/wizard-028/p213.png -o ego/text/
+  python scripts/ocr_pages.py ego-pages/ -o ego/text/ --jobs 4          (every image in a folder)
+  python scripts/ocr_pages.py page.png -o ego/text/ --debug --mark      (see what it decided)
 
 Per page it writes, into the output folder:
   NAME.txt          title, then the column text, one paragraph per blank-line block

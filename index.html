@@ -2,84 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>E.G.O. Archive · All of Todd McFarlane's articles from Wizard magazine</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<meta name="claude:search" content="An archive of Todd McFarlane's E.G.O. (Everyone's Got Opinions) column from Wizard magazine, issues 27 to 52, with the letters pages that answered it. Browse a grid of magazine covers, open an issue to read the column and its responses, and search the full text. Looks like a back-issue box of 1990s comics magazines.">
-<link rel="icon" href="favicon.ico" sizes="48x48">
-<link rel="icon" href="img/icon-32.png" type="image/png" sizes="32x32">
-<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo+Narrow:wght@500;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="style.css?v=22021241">
+<title>E.G.O. Archive</title>
+<!-- The archive moved to ego/: send visitors there, keeping any #issue-N in the link -->
+<script>location.replace("ego/" + location.hash);</script>
+<meta http-equiv="refresh" content="0; url=ego/">
 </head>
 <body>
-<div class="wrap">
-  <section class="mast" id="mast">
-    <a class="mast-art" href="img/wizard-001-cover.webp" target="_blank" rel="noopener" data-zoom="Wizard #1, September 1991. Cover by Todd McFarlane." aria-label="Open the Wizard #1 cover by Todd McFarlane">
-      <img src="img/wizard-001-cover-sm.webp" srcset="img/wizard-001-cover-sm.webp 400w, img/wizard-001-cover.webp 800w" sizes="(max-width: 760px) 120px, 420px" alt="Wizard #1 cover: Spider-Man in a wizard's robe, drawn by Todd McFarlane">
-      <span>Wizard #1 · cover by Todd McFarlane</span>
-    </a>
-    <div class="mast-text">
-    <div class="kicker">Wizard: The Guide to Comics · 1993–1995</div>
-    <h1>E.G.O<span class="dot">.</span></h1>
-    <p class="expand">Everyone's Got Opinions · Todd McFarlane</p>
-    <div id="home-intro"></div>
-    <div class="facts" id="facts"></div>
-    </div>
-  </section>
-
-  <main id="app"></main>
-
-  <footer>
-    <div class="foot-text" id="foot-text"></div>
-    <p class="foot-actions"><span class="foot-links"><a href="#sources">Sources</a> · <a href="https://github.com/davekeogh/wizard" target="_blank" rel="noopener">GitHub</a></span></p>
-  </footer>
-</div>
-
-<dialog id="fix" aria-labelledby="fix-title">
-  <button type="button" class="link-btn fix-x" id="fix-x" aria-label="Close">✕</button>
-  <form id="fix-form" novalidate>
-    <h2 id="fix-title"></h2>
-    <p class="fix-note" id="fix-note"></p>
-    <label for="fix-issue">Issue</label>
-    <select id="fix-issue"></select>
-    <label for="fix-where">Where</label>
-    <select id="fix-where">
-      <option>Column</option><option>Letters</option><option>Cover or page scan</option><option>Links</option><option>Other</option>
-    </select>
-    <label for="fix-quote">Text as it appears on the site <span class="opt">(optional)</span></label>
-    <textarea id="fix-quote" rows="2" maxlength="2000"></textarea>
-    <label for="fix-text">What it should say, or what's wrong</label>
-    <textarea id="fix-text" rows="4" maxlength="4000" required></textarea>
-    <label for="fix-name">Your name <span class="opt">(optional, for credit)</span></label>
-    <input id="fix-name" type="text" maxlength="120" autocomplete="name">
-    <div class="fix-row"><button type="submit" class="btn">Next: email it</button><button type="button" class="link-btn" id="fix-cancel">Cancel</button><span id="fix-status" role="status"></span></div>
-  </form>
-  <div id="fix-fallback" hidden>
-    <h2>Email your correction</h2>
-    <p class="fix-note">Copy this and email it to <span class="email" id="fix-addr"></span>, or open it in your email app.</p>
-    <textarea id="fix-draft" rows="8" readonly></textarea>
-    <div class="fix-row"><button type="button" class="btn" id="fix-copy">Copy text</button><a id="fix-mail" href="#">Open in your email app</a><button type="button" class="link-btn" id="fix-done">Close</button></div>
-  </div>
-</dialog>
-
-<dialog id="viewer" aria-label="Image viewer">
-  <div class="v-bar">
-    <span id="v-cap"></span>
-    <span class="v-actions">
-      <button type="button" class="link-btn" id="v-prev">← Prev</button>
-      <button type="button" class="link-btn" id="v-next">Next →</button>
-      <button type="button" class="link-btn" id="v-zoom">Zoom</button>
-      <a id="v-open" href="#" target="_blank" rel="noopener">Open in new tab ↗</a>
-      <button type="button" class="link-btn" id="v-close">Close ✕</button>
-    </span>
-  </div>
-  <div class="v-stage" id="v-stage"><img id="v-img" alt=""></div>
-</dialog>
-
-<div class="float-nav"><button class="float-btn link-btn" id="to-prev" hidden></button><button class="float-btn link-btn" id="to-next" hidden></button><button class="float-btn link-btn" id="to-home" hidden aria-label="Back to all issues">⌂ Home</button><button class="float-btn link-btn" id="to-top" hidden aria-label="Back to the top of the page">↑ Top</button></div>
-<script src="js/marked.min.js?v=3e7e7d7f"></script>
-<script src="app.js?v=0286200e"></script>
+<p><a href="ego/">E.G.O. Archive</a></p>
 </body>
 </html>

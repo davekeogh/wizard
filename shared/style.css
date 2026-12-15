@@ -1,4 +1,5 @@
-/* Layout: masthead, then a back-issue grid of covers; an issue opens as a reading view (scans beside transcribed text). */
+/* Shared by every site: a masthead, then a back-issue grid of covers; an issue opens as a
+   reading view, scans beside the transcribed text. */
 :root {
   --paper: #eef0f3;
   --card: #ffffff;
@@ -32,11 +33,23 @@ body {
   padding-left: max(16px, env(safe-area-inset-left, 0px));
   padding-right: max(16px, env(safe-area-inset-right, 0px));
 }
-:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-
-/* Masthead */
-.mast { padding-block: 40px 28px; border-bottom: 2px solid var(--ink); }
 .kicker { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+
+/* Buttons. Every link, and every button that acts like one, looks and behaves the same:
+   blue, no underline until hovered. */
+.btn { font: 700 14px var(--narrow); text-transform: uppercase; letter-spacing: .05em; border: 2px solid var(--ink); background: var(--ink); color: var(--paper); padding: 9px 14px; cursor: pointer; }
+.btn:hover { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.link-btn { all: unset; font: 700 14px var(--narrow); text-transform: uppercase; letter-spacing: .05em; }
+a, .link-btn { color: var(--accent); text-decoration: none; cursor: pointer; }
+a:hover, .link-btn:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* One image style everywhere: ink border, blue offset shadow */
+.cover, .pagebox, .mast-art img { border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--accent); }
+
+/* Masthead: text on the left; the art (optional) fills the space to its right, as tall as the
+   text (app.js sets --art-h) */
+.mast { display: grid; grid-template-columns: minmax(0, 640px) minmax(220px, 1fr); column-gap: 40px; padding-block: 40px 28px; border-bottom: 2px solid var(--ink); }
+.mast[hidden] { display: none; }
 .mast h1 {
   font-family: var(--display); font-weight: 400; line-height: .92;
   font-size: clamp(56px, 12vw, 132px); letter-spacing: -.02em; margin: 10px 0 6px;
@@ -44,41 +57,41 @@ body {
 .mast h1 .dot { color: var(--accent); }
 .expand { font-family: var(--narrow); font-weight: 700; font-size: clamp(18px, 2.6vw, 24px); text-transform: uppercase; letter-spacing: .04em; margin: 0 0 18px; }
 #home-intro p { font-family: var(--read); font-size: 17px; max-width: 62ch; margin: 0 0 12px; text-wrap: pretty; }
-.links { margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--rule); }
-.links ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; max-width: 66ch; }
-.links li { display: grid; gap: 2px; }
-.links .src { font: 700 11px var(--narrow); text-transform: uppercase; letter-spacing: .07em; color: var(--muted); }
-.links a { font: 700 17px var(--narrow); text-decoration: none; }
-.links p { margin: 0; font-family: var(--read); font-size: 15px; color: var(--ink); }
-.scans .links { margin-top: 8px; padding-top: 16px; }
-.scans .links ul { gap: 18px; }
-.scans .links a { font-size: 15px; }
-.links .video { width: 100%; max-width: 400px; aspect-ratio: 16 / 9; background: var(--slot); margin: 4px 0 2px; }
-.links .video iframe { width: 100%; height: 100%; border: 0; display: block; }
 .facts { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 22px; font-family: var(--mono); font-size: 13px; color: var(--muted); }
 .facts b { color: var(--ink); font-weight: 500; }
+.mast-text { grid-column: 1; grid-row: 1; }
+.mast-art { grid-column: 2; grid-row: 1; justify-self: end; align-self: start; display: grid; gap: 10px;
+  width: min(100%, calc(var(--art-h, 380px) * 8 / 10.9)); }
+.mast-art img { width: 100%; aspect-ratio: 8 / 10.9; object-fit: cover; display: block; }
+.mast-art:hover { text-decoration: none; }
+.mast-art span { font: 11px var(--mono); color: var(--muted); text-align: right; }
+@media (max-width: 760px) {
+  .mast { display: block; }
+  .mast-art { float: right; width: 120px; margin: 0 0 10px 16px; }
+  .mast::after { content: ""; display: block; clear: both; }
+  .mast-art span { display: none; }
+}
 
-/* Toolbar */
+/* Search box */
 .bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding-block: 18px; }
 .search { flex: 1 1 280px; position: relative; min-width: 0; }
 .search input {
   width: 100%; font: 500 16px var(--narrow); color: var(--ink); background: var(--card);
-  border: 2px solid var(--ink); border-radius: 0; padding: 10px 12px;
+  border: 2px solid var(--ink); border-radius: 0; padding: 10px 44px 10px 12px;
 }
+.search input::-webkit-search-cancel-button { display: none; }   /* our own ✕ instead */
+.search-x { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); width: 36px; height: 36px;
+  border: 0; background: none; color: var(--accent); font-size: 18px; line-height: 1; cursor: pointer; }
+.search-x:hover { color: var(--ink); }
 .count { font-family: var(--mono); font-size: 13px; color: var(--muted); width: 100%; }
 
-/* Year bands and grid */
+/* Bands (a year of issues, or a page of letters) and the grid of covers */
 .year { display: grid; grid-template-columns: 1fr; gap: 12px; padding-block: 18px 8px; }
 .year h2 { font-family: var(--display); font-weight: 400; font-size: 28px; margin: 0; display: flex; align-items: baseline; gap: 12px; }
 .year h2 span { font-family: var(--mono); font-size: 12px; color: var(--muted); letter-spacing: .06em; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 18px; }
 .issue { all: unset; cursor: pointer; display: grid; gap: 8px; align-content: start; }
-.issue:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
-.cover {
-  aspect-ratio: 8 / 10.9; max-width: 100%; background: var(--slot); position: relative; overflow: hidden;
-}
-/* One image style everywhere: ink border, blue offset shadow */
-.cover, .pagebox, .mast-art img { border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--accent); }
+.cover { aspect-ratio: 8 / 10.9; max-width: 100%; background: var(--slot); position: relative; overflow: hidden; }
 .cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 .slot { position: absolute; inset: 0; display: grid; align-content: space-between; padding: 10px; color: var(--slot-ink); }
 .slot .w { font-family: var(--display); font-size: 22px; letter-spacing: .02em; }
@@ -87,38 +100,59 @@ body {
 .meta { display: flex; justify-content: space-between; gap: 8px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
 .meta b { font-family: var(--narrow); font-size: 16px; color: var(--ink); font-weight: 700; }
 .tag { font: 700 11px var(--narrow); text-transform: uppercase; letter-spacing: .06em; padding: 2px 6px; border: 1.5px solid currentColor;
-  flex: none; align-self: center; white-space: nowrap; line-height: 1.3; }
-.tag.first, .tag.final { color: var(--accent); }
+  flex: none; align-self: center; white-space: nowrap; line-height: 1.3; color: var(--accent); }
 .status { font-family: var(--mono); font-size: 11px; color: var(--muted); }
 .status i { display: inline-block; width: 8px; height: 8px; margin-right: 6px; border: 1.5px solid var(--muted); vertical-align: 0; }
 .status i.on { background: var(--accent); border-color: var(--accent); }
 
-/* Search results */
+/* Search results, and the matches marked on an issue's page */
 .results { display: grid; gap: 12px; padding-block: 8px 24px; }
 .hit { all: unset; cursor: pointer; display: grid; grid-template-columns: 80px 1fr; gap: 14px; background: var(--card); border: 1px solid var(--rule); padding: 12px; }
 .hit:hover { border-color: var(--ink); }
 .hit .no { font-family: var(--display); font-size: 30px; }
 .hit p { margin: 4px 0 0; font-family: var(--read); font-size: 15px; min-width: 0; }
+.empty { font-family: var(--read); color: var(--muted); padding-block: 24px; }
 mark { background: var(--mark); color: inherit; padding: 0 1px; }
 mark.current { outline: 2px solid var(--accent); outline-offset: 1px; }
 .hl-bar { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; margin-top: 12px; padding: 8px 12px;
   background: var(--card); border: 1px solid var(--rule); font: 500 13px var(--mono); color: var(--muted); }
 .hl-bar[hidden] { display: none; }
-.empty { font-family: var(--read); color: var(--muted); padding-block: 24px; }
 
-/* Reading view */
-.reader { padding-block: 20px 40px; }
+/* Reading view. No scroll anchoring: sidebar scans loading after a jump to #letters would
+   otherwise nudge the page off the heading. */
+.reader { padding-block: 20px 40px; overflow-anchor: none; }
 .reader header { display: grid; gap: 6px; padding-block: 18px; border-bottom: 2px solid var(--ink); }
 .reader h2 { font-family: var(--display); font-weight: 400; font-size: clamp(36px, 7vw, 64px); line-height: 1; margin: 0; }
 .reader .sub { font-family: var(--mono); font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 18px; }
 .layout { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 36px; padding-top: 24px; }
+.text { min-width: 0; }
+.text h3 { font: 700 13px var(--narrow); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 0 0 10px; }
+.reader.page .text { max-width: 640px; padding-top: 24px; }   /* a page of text: one column, no sidebar */
+
+/* The sidebar: scans, the source, links and the correction button */
+.scans { display: grid; gap: 14px; align-content: start; }
+.scans figure { margin: 0; display: grid; gap: 6px; }
+.scans figcaption { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.pagebox { aspect-ratio: 8 / 10.9; max-width: 100%; background: var(--slot); display: grid; place-items: center; padding: 16px;
+  text-align: center; font-family: var(--mono); font-size: 12px; color: var(--slot-ink); }   /* the alt text, until the scan loads */
+.pagebox img { width: 100%; height: 100%; object-fit: contain; }
+.source { font-family: var(--mono); font-size: 12px; }
+.links { margin-top: 8px; padding-top: 16px; border-top: 1px solid var(--rule); }
+.links ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; max-width: 66ch; }
+.links li { display: grid; gap: 2px; }
+.links .src { font: 700 11px var(--narrow); text-transform: uppercase; letter-spacing: .07em; color: var(--muted); }
+.links a { font: 700 15px var(--narrow); }
+.links .video { width: 100%; max-width: 400px; aspect-ratio: 16 / 9; background: var(--slot); margin: 4px 0 2px; }
+.links .video iframe { width: 100%; height: 100%; border: 0; display: block; }
+.side-fix { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--rule); }
+.side-fix p { font: 15px/1.5 var(--read); margin: 0 0 12px; }
 @media (max-width: 760px) {
   /* Phones: read first. The text comes straight after the header, then the scans as a
      two-across grid of thumbnails (tap to open full size), then the links. */
   .layout { grid-template-columns: 1fr; }
   .layout > .text { order: -1; }
   .scans { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-top: 24px; border-top: 1px solid var(--rule); }
-  .scans > .source, .scans > .links { grid-column: 1 / -1; }
+  .scans > .source, .scans > .links, .scans > .side-fix { grid-column: 1 / -1; }
   /* Issue pages: the cover, then the text, then the rest of the sidebar. The sidebar box
      is dissolved so its items sit in the page grid, around the text. */
   .issue-layout { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
@@ -126,52 +160,47 @@ mark.current { outline: 2px solid var(--accent); outline-offset: 1px; }
   .issue-layout .cover-fig { order: -2; grid-column: 1 / -1; width: min(100%, 280px); }
   .issue-layout > .text { order: -1; grid-column: 1 / -1; margin-block: 16px 10px; padding-bottom: 24px; border-bottom: 1px solid var(--rule); }
 }
-.scans { display: grid; gap: 14px; align-content: start; }
-.scans figure { margin: 0; display: grid; gap: 6px; }
-.scans figcaption { font-family: var(--mono); font-size: 12px; color: var(--muted); }
-.pagebox { aspect-ratio: 8 / 10.9; max-width: 100%; background: var(--slot); display: grid; place-items: center; text-align: center; padding: 16px; font-family: var(--mono); font-size: 12px; color: var(--slot-ink); }
-.pagebox img { width: 100%; height: 100%; object-fit: contain; }
-.text { min-width: 0; }
-.text h3 { font: 700 13px var(--narrow); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 0 0 10px; }
+
+/* Transcribed text */
 .column { font-family: var(--read); font-size: 18px; line-height: 1.65; max-width: 66ch; }
 .column p { margin: 0 0 1em; }
+.column .byline { font: 700 14px var(--narrow); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 0 0 16px; }
+.column h2 { font: 700 13px var(--narrow); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 28px 0 10px; }
+.column h2:first-child { margin-top: 0; }
+.column ul, .column ol { margin: 0 0 1em; padding-left: 1.3em; }
+.column li { margin-bottom: .35em; }
 .pending { font-family: var(--read); font-style: italic; color: var(--muted); border-left: 3px solid var(--rule); padding: 4px 0 4px 14px; margin: 0 0 28px; max-width: 60ch; }
-#letters { scroll-margin-top: 16px; }
-/* No scroll anchoring on reading pages: sidebar scans loading after a jump to #letters
-   would otherwise nudge the page off the heading. */
-.reader { overflow-anchor: none; }
 .letters { margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--rule); }
-.reader.profile { padding-bottom: 40px; }
-.profile h3 { font: 700 13px var(--narrow); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 32px 0 10px; }
-.profile h3:first-child { margin-top: 0; }
-.source { font-family: var(--mono); font-size: 12px; }
+#letters { scroll-margin-top: 16px; }
+/* Letters in Markdown (letterSections in app.js): the writer is an italic line, Wizard's reply a "> " quote */
+.letter { margin-top: 28px; }
+.letter-head { font: 700 13px var(--narrow); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 0 0 .8em; }
+.letter p:has(> em:only-child) { text-align: right; font-weight: 700; }
+.letter p:has(> em:only-child) em { font-style: normal; }
+.letter blockquote { margin: 0 0 1em; font-style: italic; }
+.letter hr { border: 0; border-top: 1px solid var(--rule); margin: 20px 0; }
+/* A page of letters (SITE.extras) */
+.extra-intro { margin-bottom: 8px; }
+.extra-letters { margin-top: 28px; }
+.extra-letters .letter:first-child { margin-top: 0; }
 
 footer { border-top: 2px solid var(--ink); padding-block: 22px 40px; font-family: var(--read); font-size: 14px; color: var(--muted); display: grid; gap: 10px; }
 footer p { margin: 0; max-width: 72ch; }
-.email { font-family: var(--mono); font-size: 13px; color: var(--ink); user-select: all; }
+.foot-text { display: grid; gap: 10px; }
 
-/* Buttons, correction form */
-.btn { font: 700 14px var(--narrow); text-transform: uppercase; letter-spacing: .05em; border: 2px solid var(--ink); background: var(--ink); color: var(--paper); padding: 9px 14px; cursor: pointer; }
-.btn:hover { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
-.btn[disabled] { opacity: .5; cursor: default; }
-.link-btn { all: unset; }
-
-/* Every link, and every button that acts like one, looks and behaves the same:
-   blue, no underline until hovered, the site's focus outline from the keyboard. */
-a, .link-btn { color: var(--accent); text-decoration: none; cursor: pointer; }
-a:hover, .link-btn:hover { text-decoration: underline; text-underline-offset: 3px; }
-.link-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-.link-btn { font: 700 14px var(--narrow); text-transform: uppercase; letter-spacing: .05em; }
-.foot-actions { display: flex; gap: 6px 18px; align-items: center; flex-wrap: wrap; max-width: none; }
+/* Correction form */
 dialog#fix { border: 2px solid var(--ink); background: var(--card); color: var(--ink); padding: 22px; width: min(560px, calc(100vw - 32px)); max-height: calc(100vh - 32px); overflow: auto; }
 dialog#fix::backdrop { background: rgba(10, 12, 18, .55); }
-#fix h2 { font-family: var(--display); font-weight: 400; font-size: 26px; margin: 0 0 4px; }
+#fix h2 { font-family: var(--display); font-weight: 400; font-size: 26px; margin: 0 0 4px; padding-right: 32px; }
 #fix label { display: block; font: 700 12px var(--narrow); text-transform: uppercase; letter-spacing: .07em; color: var(--muted); margin: 14px 0 4px; }
 #fix input, #fix select, #fix textarea { width: 100%; font: 400 16px var(--read); color: var(--ink); background: var(--paper); border: 2px solid var(--ink); border-radius: 0; padding: 8px 10px; }
+.fix-x { position: absolute; top: 12px; right: 14px; font-size: 20px; line-height: 1; padding: 4px 6px; background: none; border: 0; }
+.fix-x:hover { text-decoration: none; color: var(--ink); }
 .opt { font-weight: 500; text-transform: none; letter-spacing: 0; }
 .fix-row { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; margin-top: 18px; }
 .fix-note { font-family: var(--read); font-size: 15px; color: var(--muted); margin: 6px 0; }
 #fix-status { font: 500 13px var(--mono); color: var(--muted); }
+.email { font-family: var(--mono); font-size: 13px; color: var(--ink); user-select: all; }
 
 /* Image viewer: scans and covers open here, over the page. */
 dialog#viewer { --accent: #9db8ff; width: 100vw; height: 100vh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0;
@@ -188,58 +217,11 @@ dialog#viewer::backdrop { background: #0b0d12; }
 .v-stage.zoomed { display: block; }
 .v-stage.zoomed img { max-width: none; max-height: none; margin: 0 auto; cursor: zoom-out; }
 
-/* Sources page: one column, no scans sidebar */
-.reader.sources .text { max-width: 640px; padding-top: 24px; }
-
-/* Later responses: letters printed after the column ended */
-.later-src { font: 700 13px var(--narrow); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 0 0 .8em; }
-/* Letters in Markdown: the writer is an italic line, Wizard's reply a "> " quote */
-.later p:has(> em:only-child) { text-align: right; font-weight: 700; }
-.later p:has(> em:only-child) em { font-style: normal; }
-.later blockquote { margin: 0 0 1em; font-style: italic; }
-.later .column hr { border: 0; border-top: 1px solid var(--rule); margin: 20px 0; }
-/* Todd in the letters after E.G.O. (Todd page) */
-.tl-entry { margin-top: 28px; }
-.tl-entry .column + .column { margin-top: 20px; }
-.tl-page .tl-intro { margin-bottom: 8px; }
-.tl-page .tl { margin-top: 28px; padding-top: 0; border-top: 0; }
-.tl-page .tl .tl-entry:first-child { margin-top: 0; }
-/* Floating "Home" and "Top" buttons, bottom right */
+/* Floating buttons, bottom right */
 .float-nav { position: fixed; right: 20px; bottom: 20px; z-index: 5; display: flex; gap: 8px; }
 .float-btn { background: var(--card); border: 1px solid var(--rule); padding: 10px 14px; box-shadow: 0 2px 10px rgba(0,0,0,.12); }
 .float-btn[hidden] { display: none; }
-.foot-text { display: grid; gap: 10px; }
-.foot-text p { margin: 0; }
-.column ul, .column ol { margin: 0 0 1em; padding-left: 1.3em; }
-.column li { margin-bottom: .35em; }
-.column h2 { font: 700 13px var(--narrow); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 28px 0 10px; }
-.column h2:first-child { margin-top: 0; }
-/* Masthead art: McFarlane's Wizard #1 cover */
-/* Text on the left; the cover fills the space to its right, as tall as the text (app.js sets --art-h) */
-.mast[hidden] { display: none; }
-.mast { display: grid; grid-template-columns: minmax(0, 640px) minmax(220px, 1fr); column-gap: 40px; }
-.mast-text { grid-column: 1; grid-row: 1; }
-.mast-art { grid-column: 2; grid-row: 1; justify-self: end; align-self: start; display: grid; gap: 10px; text-decoration: none;
-  width: min(100%, calc(var(--art-h, 380px) * 8 / 10.9)); }
-.mast-art img { width: 100%; aspect-ratio: 8 / 10.9; object-fit: cover; display: block; }
-.mast-art:hover { text-decoration: none; }
-.mast-art span { font: 11px var(--mono); color: var(--muted); text-align: right; }
-@media (max-width: 760px) {
-  .mast { display: block; }
-  .mast-art { float: right; width: 120px; margin: 0 0 10px 16px; }
-  .mast::after { content: ""; display: block; clear: both; }
-  .mast-art span { display: none; }
-}
-.fix-x { position: absolute; top: 12px; right: 14px; font-size: 20px; line-height: 1; padding: 4px 6px; background: none; border: 0; }
-.fix-x:hover { text-decoration: none; color: var(--ink); }
-#fix h2 { padding-right: 32px; }
-.side-fix { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--rule); }
-@media (max-width: 760px) { .scans > .side-fix { grid-column: 1 / -1; } }
-.side-fix p { font: 15px/1.5 var(--read); margin: 0 0 12px; }
-.search input { padding-right: 44px; }
-.search input::-webkit-search-cancel-button { display: none; }   /* our own ✕ instead */
-.search-x { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); width: 36px; height: 36px;
-  border: 0; background: none; color: var(--accent); font-size: 18px; line-height: 1; cursor: pointer; }
-.search-x:hover { color: var(--ink); }
-.search-x[hidden] { display: none; }
-.column .byline { font: 700 14px var(--narrow); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 0 0 16px; }
+
+/* Keyboard focus. Last, so it also outlines the buttons reset with "all: unset" above. */
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.issue:focus-visible { outline-offset: 4px; }

@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Package the files the website needs into a zip archive, ready to upload to any static host.
+"""Package the website, every site in it, into a zip archive ready to upload to any static host.
 
     python3 scripts/package_site.py                 writes dist/wizard-site.zip
     python3 scripts/package_site.py out/site.zip    writes it there instead
 
-Before packaging it rebuilds pages.json and the ?v= versions in index.html, so the archive
-matches the files on disk (uncommitted changes included). The site's files sit at the top of
-the archive: unzip it into the web root. Source material (pdfs/, images/, text/, scripts/)
-is left out.
+Before packaging it rebuilds each site's pages.json and the ?v= versions in its index.html, so
+the archive matches the files on disk (uncommitted changes included). The archive is laid out
+like the repository, so unzip it into the web root. Source material (pdfs/, images/, text/,
+scripts/) is left out.
 """
 import subprocess
 import sys
@@ -16,19 +16,20 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_OUT = ROOT / "dist" / "wizard-site.zip"
-
-# What the site loads: the page, its code and styles, the manifest, and these folders.
-FILES = ["index.html", "app.js", "style.css", "pages.json", "favicon.ico", ".nojekyll"]
-FOLDERS = {"js": {".js"}, "content": {".md"}, "img": {".webp", ".png"}}
+TOP = ["index.html", ".nojekyll"]                   # the front page sends visitors on to ego/
+SITE_FILES = {".html", ".js", ".json", ".ico"}          # in a site's own folder: page, settings, icon
+SITE_FOLDERS = {"content": {".md"}, "img": {".webp", ".png"}}
 
 
 def site_files():
-    missing = [name for name in FILES if not (ROOT / name).is_file()]
+    files = [ROOT / name for name in TOP] + sorted((ROOT / "shared").iterdir())   # the code every site uses
+    for site in sorted(p.parent for p in ROOT.glob("*/site.js")):
+        files += sorted(f for f in site.iterdir() if f.is_file() and f.suffix in SITE_FILES)
+        for folder, kinds in SITE_FOLDERS.items():
+            files += sorted(f for f in (site / folder).rglob("*") if f.is_file() and f.suffix.lower() in kinds)
+    missing = [str(f.relative_to(ROOT)) for f in files if not f.is_file()]
     if missing:
         sys.exit(f"missing: {', '.join(missing)}")
-    files = [ROOT / name for name in FILES]
-    for folder, kinds in FOLDERS.items():
-        files += sorted(f for f in (ROOT / folder).rglob("*") if f.is_file() and f.suffix.lower() in kinds)
     return files
 
 

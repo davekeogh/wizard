@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Make web images in img/ from the full-size PNG archive in images/.
+"""Make a site's web images (ego/img/) from its full-size PNG archive (ego/images/).
 
-Usage: python scripts/make_web_images.py images img
+Usage: python scripts/make_web_images.py ego/images ego/img
 
 Covers: -cover.webp (800 px) and -cover-sm.webp (400 px, for the grid). Gatefold
 covers (wider than tall) also get -cover-spread.webp (2400 px), and their front
