@@ -10,7 +10,7 @@ I remember when the first Spider-Man/Superman treasury edition came out, it was 
 
 The greatest Marvel/DC crossover, in my mind, was the X-Men/New Teen Titans crossover, because it paired the right characters, had the right writing, and had the perfect art team. And it was comic sized, not treasury-sized like the previous Marvel/DC collaborations.
 
-Around that time, George Pérez was supposed to draw a Justice League of America/Avengers crossover for Marvel and DC. Unfortunately, it never saw the light of day because of intercompany politics. Since then, there have been a few intercompany crossovers from other publishers like DC, Dark Horse, and Valiant. Some of them have gone off without much of a problem and some of them suffered from *[unknown]*. *[unknown]* a Spawn/Batman crossover with DC Comics and the process can actually be pain-free.
+Around that time, George Pérez was supposed to draw a Justice League of America/Avengers crossover for Marvel and DC. Unfortunately, it never saw the light of day because of intercompany politics. Since then, there have been a few intercompany crossovers from other publishers like DC, Dark Horse, and Valiant. Some of them have gone off without much of a problem and some of them suffered from hitches. But I'm here to say that I just finished doing a Spawn/Batman crossover with DC Comics, and the process can actually be pain-free.
 
 When I first approached DC the simplest way to get a contract signed was to propose that we each do our own stand alone story and that we each get to look at the other guy's stuff to make sure nothing drastic was going to happen.
 
