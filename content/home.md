@@ -4,7 +4,7 @@ We all know who [Todd McFarlane](https://en.wikipedia.org/wiki/Todd_McFarlane) i
 
 Todd provided his unfiltered commentary on a variety of aspects of the comic book industry during one of its most momentous periods: 1994 and 1995, when the comic book market was cratering.
 
-You'll see Todd: address his enemies; talk about his non-comic interests; revel in others' misfortune; write a heartfelt tribute to Jack Kirby; tell us what kind of movies he doesn't like; and defend Rob Liefeld from his various haters.
+You'll see Todd: address his enemies; talk about his non-comic interests; revel in others' misfortune; write a heartfelt tribute to Jack Kirby; tell us what kind of movies he doesn't like; defend Rob Liefeld from his various haters, and even offer advice to young artists.
 
 His column also generated feedback from his peers on occasion, so we've included that too when possible.
 
