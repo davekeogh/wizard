@@ -3,7 +3,7 @@
  "27": {"cover":true,"ego":[1],"letters":[1,2],"text":["ego","letters"]},
  "28": {"cover":true,"ego":[1],"letters":[1,2],"text":["ego"]},
  "29": {"cover":true,"ego":[1],"letters":[1,2],"text":["ego"]},
- "30": {"cover":true,"ego":[1],"letters":[1],"text":["ego","letters"]},
+ "30": {"cover":true,"ego":[1],"ego-fig":[1,2,3],"letters":[1],"text":["ego","letters"]},
  "31": {"cover":true,"spread":true,"ego":[1],"letters":[1,2],"text":["ego","letters"]},
  "32": {"cover":true,"ego":[1,2],"letters":[1],"text":["ego","letters"]},
  "33": {"cover":true,"ego":[1],"letters":[1,2],"text":["ego"]},

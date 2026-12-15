@@ -15,8 +15,9 @@ const SITE = (() => {
     column: "ego",                     // the column's files: content/wizard-027-ego.md, img/wizard-027-ego-1.webp
     email: "davidtkeogh@gmail.com",    // the correction form gives people this address
     words: {
-      kicker: "E.G.O. column",         // above an issue's title
+      kicker: "E.G.O. column",         // an issue's title, until its column is transcribed
       page: "E.G.O. page",             // under a scan of the column: "E.G.O. page 1"
+      picture: "E.G.O. picture",       // under a picture cut from it that the text doesn't show: "E.G.O. picture 1"
       column: "Column",                // in search results and the correction form
       columns: "columns",              // under the masthead: "26 columns"
       noColumn: "The column text for this issue hasn't been transcribed yet.",

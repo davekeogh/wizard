@@ -1,12 +1,14 @@
+## Untitled
+
 *by Todd McFarlane*
 
 In response to Peter David and George Perez's comments in Comics Buyers Guide #1042, my response is such
 
-[Image showing Spawn as the top selling comic book]
+![Image showing Spawn as the top selling comic book](img/wizard-030-ego-fig-2.webp)
 
 A few pages, and many books later
 
-[Image showing Sachs & Violens by David and Perez is selling poorly]
+![Image showing Sachs & Violens by David and Perez is selling poorly](img/wizard-030-ego-fig-3.webp)
 
 Now we're even!
 

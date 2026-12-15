@@ -8,6 +8,7 @@ adding or removing a file to see the change before you commit.
   img/wizard-027-cover.webp           the cover (the grid also uses -cover-sm.webp)
   img/wizard-027-cover-spread.webp    a gatefold cover's full spread
   img/wizard-027-ego-1.webp ...       page scans: wizard-NNN-<kind>-<page>.webp
+  img/wizard-030-ego-fig-1.webp ...   pictures cut from them: wizard-NNN-<kind>-fig-<n>.webp
   content/wizard-027-ego.md ...       the text: wizard-NNN-<kind>.md
 
 Usage: python3 scripts/make_manifest.py [--quiet] [site ...]
@@ -23,7 +24,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 COVER = re.compile(r"^wizard-(\d{3})-cover(-spread)?\.webp$")
-PAGE = re.compile(r"^wizard-(\d{3})-([a-z]+)-(\d+)\.webp$")
+PAGE = re.compile(r"^wizard-(\d{3})-([a-z]+(?:-fig)?)-(\d+)\.webp$")   # kind "ego" or "ego-fig"
 TEXT = re.compile(r"^wizard-(\d{3})-([a-z]+)\.md$")
 
 
@@ -50,9 +51,10 @@ def manifest(site, quiet=False):
     lines = [f' "{n}": {entry(v)}' for n, v in sorted(issues.items())]   # one issue per line
     (site / "pages.json").write_text("{\n" + ",\n".join(lines) + "\n}\n", encoding="utf-8")
     if not quiet:
-        pages = sum(len(p) for v in issues.values() for p in v["pages"].values())
+        def count(figs):
+            return sum(len(p) for v in issues.values() for kind, p in v["pages"].items() if kind.endswith("-fig") == figs)
         texts = sum(len(v["text"]) for v in issues.values())
-        print(f"{site.name}/pages.json: {len(issues)} issues, {pages} page images, {texts} Markdown files")
+        print(f"{site.name}/pages.json: {len(issues)} issues, {count(False)} page images, {count(True)} pictures, {texts} Markdown files")
 
 
 if __name__ == "__main__":

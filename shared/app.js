@@ -12,7 +12,9 @@
 //                  wizard-027-letters.md   the letters in that issue
 //                  wizard-049-later.md     letters about the issue printed later (see letterSections)
 //   img/         wizard-027-cover.webp (-cover-sm.webp for the grid, -cover-spread.webp for a gatefold),
-//                wizard-027-ego-1.webp, wizard-027-letters-1.webp ...: the page scans
+//                wizard-027-ego-1.webp, wizard-027-letters-1.webp ...: the page scans, and pictures
+//                cut from the column's: wizard-030-ego-fig-1.webp. The text can show a picture (see
+//                marked.use below); any it doesn't are shown under the scans.
 
 // ---- Helpers ---------------------------------------------------------------------------------
 const W = SITE.words;
@@ -30,7 +32,7 @@ for (let no = SITE.issues.first; no <= SITE.issues.last; no++) {
   ISSUES.push({
     no, pad: String(no).padStart(3, "0"), month: MONTHS[m % 12], year: SITE.issues.from[0] + Math.floor(m / 12),
     links: SITE.links[no] || [],
-    cover: false, spread: false, columnPages: [], letterPages: [], text: [],   // from pages.json
+    cover: false, spread: false, columnPages: [], pictures: [], letterPages: [], text: [],   // from pages.json
     loaded: false, title: "", byline: "", columnHTML: "", lettersHTML: "", later: [],   // from the text, by loadIssue()
     columnSearch: "", lettersSearch: ""
   });
@@ -53,7 +55,8 @@ async function getText(src) {
 const MANIFEST = fetch("pages.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : {}).catch(() => ({})).then(manifest => {
   for (const i of ISSUES) {
     const m = manifest[i.no] || {}, pages = kind => (m[kind] || []).map(k => ({ k, img: img(i, `${kind}-${k}`) }));
-    Object.assign(i, { cover: !!m.cover, spread: !!m.spread, columnPages: pages(SITE.column), letterPages: pages("letters"), text: m.text || [] });
+    Object.assign(i, { cover: !!m.cover, spread: !!m.spread, columnPages: pages(SITE.column), pictures: pages(`${SITE.column}-fig`), letterPages: pages("letters"),
+      text: m.text || [] });
   }
 });
 const issueText = (i, kind) => i.text.includes(kind) ? getText(`content/wizard-${i.pad}-${kind}.md`) : null;
@@ -83,6 +86,11 @@ async function loadAll(limit = 4) {   // every issue's text, for the search and 
 // Marked turns it into HTML. Links: [Wizard #49](#issue-49), [Image](https://imagecomics.com/)
 // (links off the site open in a new tab). Italics: *Spawn*. Bold: **Rights.** Headings: ## Rights
 marked.use({ hooks: { postprocess: html => html.replace(/<a href="(https?:)/g, '<a target="_blank" rel="noopener" href="$1') } });
+// A picture: ![what it shows](img/wizard-030-ego-fig-2.webp). It opens in the image viewer, like the scans.
+marked.use({ renderer: { image({ href, text }) {
+  const alt = esc(plainOf(marked.parseInline(text)));   // marked leaves quotes in the alt text unescaped
+  return `<a href="${esc(href)}" target="_blank" rel="noopener" data-zoom="${alt}"><img src="${esc(href)}" alt="${alt}"></a>`;
+} } });
 const mdHTML = md => marked.parse(md || "");
 function plainOf(html) {   // the words, one block per line, for search
   const t = document.createElement("template"); t.innerHTML = html;
@@ -260,7 +268,13 @@ function showMatches(first) {
     marks.forEach(m => m.replaceWith(document.createTextNode(m.textContent)));
     bar.hidden = true;
   };
-  if (first) go(0); else $("#hl-pos").textContent = `${marks.length} match${marks.length === 1 ? "" : "es"}`;
+  $("#hl-pos").textContent = `${marks.length} match${marks.length === 1 ? "" : "es"}`;
+  if (first) textSettled().then(() => { if (at === 0 && marks[0].isConnected) go(0); });
+}
+// The text changes height as the web fonts and its pictures load: wait for them before scrolling
+// to something in it.
+function textSettled() {
+  return Promise.all([document.fonts.ready, ...[...document.querySelectorAll("#app .text img")].map(im => im.decode().catch(() => {}))]);
 }
 function renderIssue(n, toLetters = false) {   // toLetters: #issue-N-letters, scroll to the letters
   const i = byNo(n);
@@ -278,12 +292,13 @@ function renderIssue(n, toLetters = false) {   // toLetters: #issue-N-letters, s
     // The scans wait for the text: on a phone they come after it, and drawn before it they would
     // all start loading at once instead of when scrolled to.
     const pageFigs = (pages, label) => pages.map(p => scanFig(p.img, `${label} ${p.k}`, `${label} ${p.k} · Wizard #${i.no}`, `${label} ${p.k} scan`)).join("");
-    const scans = !i.loaded ? "" : pageFigs(i.columnPages, W.page) + pageFigs(i.letterPages, "Letters page") + i.later.map(letterFig).join("");
+    const pictures = i.pictures.filter(p => !i.columnHTML.includes(p.img));   // the ones the text doesn't show
+    const scans = !i.loaded ? "" : pageFigs(i.columnPages, W.page) + pageFigs(pictures, W.picture) + pageFigs(i.letterPages, "Letters page") + i.later.map(letterFig).join("");
     $("#app").innerHTML = `
     <article class="reader">
       <header>
-        <div class="kicker">${esc(W.kicker)}</div>
-        <h2>Wizard #${i.no}${i.title ? ": " + highlight(esc(i.title)) : ""}</h2>
+        <div class="kicker">Wizard #${i.no}</div>
+        <h2>${i.title ? highlight(esc(i.title)) : esc(W.kicker)}</h2>
         <div class="sub"><span>${date(i)}</span></div>
         <div class="hl-bar" id="hl-bar" hidden></div>
       </header>
@@ -306,9 +321,8 @@ function renderIssue(n, toLetters = false) {   // toLetters: #issue-N-letters, s
     if (first && !toLetters) window.scrollTo(0, 0);
     showMatches(first && !toLetters);
     if (toLetters && !scrolledToLetters && $("#letters")) {
-      // wait for the web fonts: until they load, the column text above is a different height
       scrolledToLetters = true;
-      document.fonts.ready.then(() => requestAnimationFrame(() => { const l = $("#letters"); if (l) l.scrollIntoView({ block: "start" }); }));
+      textSettled().then(() => requestAnimationFrame(() => { const l = $("#letters"); if (l) l.scrollIntoView({ block: "start" }); }));
     }
   };
   draw(true);

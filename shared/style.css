@@ -169,6 +169,7 @@ mark.current { outline: 2px solid var(--accent); outline-offset: 1px; }
 .column h2:first-child { margin-top: 0; }
 .column ul, .column ol { margin: 0 0 1em; padding-left: 1.3em; }
 .column li { margin-bottom: .35em; }
+.column img { display: block; max-width: 100%; max-height: 80vh; width: auto; height: auto; }   /* a picture cut from the page */
 .pending { font-family: var(--read); font-style: italic; color: var(--muted); border-left: 3px solid var(--rule); padding: 4px 0 4px 14px; margin: 0 0 28px; max-width: 60ch; }
 .letters { margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--rule); }
 #letters { scroll-margin-top: 16px; }
