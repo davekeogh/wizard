@@ -4,7 +4,7 @@
     python3 scripts/package_site.py                 writes dist/wizard-site.zip
     python3 scripts/package_site.py out/site.zip    writes it there instead
 
-Before packaging it rebuilds each site's pages.json and the ?v= versions in its index.html, so
+Before packaging it rebuilds each site's pages.json, so
 the archive matches the files on disk (uncommitted changes included). The archive is laid out
 like the repository, so unzip it into the web root. Source material (pdfs/, images/, text/,
 scripts/) is left out.
@@ -34,9 +34,8 @@ def site_files():
 
 
 def package(out):
-    for script in ("make_manifest.py", "stamp_assets.py"):
-        subprocess.run([sys.executable, str(ROOT / "scripts" / script)], check=True, cwd=ROOT,
-                       stdout=subprocess.DEVNULL)
+    subprocess.run([sys.executable, str(ROOT / "scripts" / "make_manifest.py")], check=True, cwd=ROOT,
+                   stdout=subprocess.DEVNULL)
     files = site_files()
     out.parent.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:

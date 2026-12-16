@@ -2,8 +2,7 @@
 """Write each site's pages.json: which cover, page images and Markdown files each issue has.
 
 The site reads it to know what to load, instead of asking the server for files that may not
-exist. The pre-commit hook runs this, so every commit has it up to date; run it by hand after
-adding or removing a file to see the change before you commit.
+exist. The pre-commit hook (.git/hooks/pre-commit) runs it, so every commit has it up to date.
 
   img/wizard-027-cover.webp           the cover (the grid also uses -cover-sm.webp)
   img/wizard-027-cover-spread.webp    a gatefold cover's full spread

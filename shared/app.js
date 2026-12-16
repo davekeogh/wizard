@@ -4,8 +4,7 @@
 //                ../shared/marked.min.js, its own site.js, then this file, which adds the
 //                correction form, the image viewer and the floating buttons.
 //   site.js      the site's settings and data: const SITE = { ... } (ego/site.js explains each one)
-//   pages.json   each issue's cover, page images and text files: scripts/make_manifest.py writes it,
-//                and the pre-commit hook runs that
+//   pages.json   each issue's cover, page images and text files: scripts/make_manifest.py writes it
 //   content/     the text, in Markdown: home.md (under the masthead), footer.md, one file for each
 //                of SITE.pages and SITE.extras, and for each issue ("ego" is SITE.column):
 //                  wizard-027-ego.md       the column: "# Title", an optional "*by ...*" line, then the text
